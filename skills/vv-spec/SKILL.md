@@ -25,8 +25,9 @@ user specifies otherwise. Keep filenames, IDs and the `**Status:**` line in Engl
    trade-offs, recommendation first. Let the user choose.
 4. After the first substantive exchange estimate the remaining decisions. At roughly
    12–15 or more, offer richer inputs (requirements, reference project, voice notes) or
-   decomposition. Don't shorten the interview. Only on explicit request, prefill mechanical
-   answers for point-by-point confirmation. Never skip a real fork, even for “just do it”.
+   decomposition. Don't shorten the interview. Only on explicit request, propose mechanical
+   answers for point-by-point confirmation. They remain open until confirmed; silence
+   isn't agreement. Never skip a real fork, even for “just do it”.
 5. Present one design section at a time. Ask “Does this look right?” Resolve concerns
    before moving on. Close a section only when every applicable branch is settled.
    Recap it in one line and show what remains. Use the roadmap to check coverage.

@@ -57,3 +57,26 @@ Report missing protections, invented obligations and side effects even on the ch
 One run per arm is a diagnostic, not an improvement rate. Repeat with unseen examples before
 claiming a general effect. Use [quality](quality.md) and [presentation](presentation.md) for
 full workflows: these short probes do not exercise writes, browser interaction or deployment.
+
+For example, with OpenCode run `opencode run --archived --format json "$prompt"` from the
+test project. In `tool_use` events check the `skill` result's base directory and each `read`
+path against the installation. Count calls separately from the sum of character lengths of
+their completed `part.state.output` strings, including host formatting. Keep the two install
+paths of equal length. Verify installed files against the requested revision. These counts
+describe tool results, not provider tokens, cache savings or cost. Keep transcripts private.
+
+## Composition checks
+
+The short-answer budget above can hide which materials a longer task brings in. In separate
+fresh sessions on each revision, try the [Mix and Preview scenarios](presentation.md) with
+the corresponding skill explicitly loaded. Use the source-only variant with a 5 KB target,
+no 140-word limit and no browser or writes by the agent. Inspect the sources, then check
+the behavior in an isolated browser. Compare the **whole** set of calls, including any
+writing and UI skills. Don't require a particular dependency tree or reward a broken page
+for loading less text.
+
+Separately give `vv-verification` the routine verification scenario from
+[quality trials](quality.md) on the disposable repository. Allow read-only checks here.
+It should use the existing verification path, expose the empty-input failure despite the
+green smoke check and leave the checkout clean. Don't use these trials to claim that
+the client can select skills from an unprompted request.

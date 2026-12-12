@@ -32,10 +32,11 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
 
 ## Choose depth by the decision
 
-For a straightforward rule, the steps above suffice. Open a guide for its specific question,
-not the entire list:
+Start with the guide for the actual decision. Open another only for a separate unresolved
+question. A straightforward rule needs no guide. If the requirement already gives the
+expected result and the boundary fixes the test level, skip oracle and strategy lookups.
 
-- Bootstrapping project checks and `VERIFICATION.md` → [stack setup](references/create-your-verification-stack.md).
+- Setting up a project runner and `VERIFICATION.md` → [stack setup](references/create-your-verification-stack.md).
 - No obvious independent expectation → [oracle selection](references/oracles.md).
 - Choosing between test levels, costs or CI stages → [strategy](references/strategy.md).
 - State machines, concurrency, protocols, permissions, money or distributed flows →
