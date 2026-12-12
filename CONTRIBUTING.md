@@ -30,6 +30,7 @@ to exercise actual decisions. Keep expected answers outside the agent's prompt.
 
 For codebase design, use the [paired design trials](evals/design.md). Run
 `node --test evals/design.test.mjs` to verify the fixture, then evaluate the agent separately.
+See the [design prompt experiment](evals/design-priming.md) for a comparison of wording variants.
 
 ## Versioning
 
