@@ -87,3 +87,31 @@ In the accompanying 19 short cases, loaded text fell from 260,140 to 126,854 cha
 (34 to 25 calls). Both versions still suggested an unsubstantiated parser-suite pass.
 The candidate's Mix and Preview pages worked on the first attempt at both widths. These
 results motivated the follow-up on controls, literal corrections and disclosure.
+
+## Follow-up and decision limits
+
+The follow-up at `10d8c1e` used the same six tasks twice and the 19 original short
+tasks once. The short comparison with `3886bc8` measured 120,099 vs 260,140 loaded
+characters (24 vs 34 calls). This isn't the earlier pilot's 200,179-character baseline:
+the model chose different guides on the same base. One answer per arm exceeded 140 words.
+
+One Preview response at `10d8c1e` wrote and removed a temporary file despite the
+source-only brief. The browser check passed but the run failed the tool restriction.
+The Report correction also still asserted a pass without a result. At `a03f7d7` we
+reran **all cases for the three affected skills**, not just the failures: Caption, Report,
+Sketch, Receipt, Page, Mix and Preview once, Balance, Names and Result twice. Other
+cases below refer to `10d8c1e`; the skill bodies and guides they loaded matched `a03f7d7`.
+These are now regression cases, not unseen inputs.
+
+| What we checked | Observed on the latest applicable runs |
+|---|---|
+| Allowed tools | Only skill loads and reads of installed skill material. The five repeated short tasks used 16,479 characters and five calls. |
+| Browser | All six pages fit 375px and 1440px with no script errors. Both Balance answers showed the correct jobs and hours via keyboard and direct selection. Both Names answers displayed the exact identifiers and spacing. Mix gave 45%, 55%, 80%, 85%, 95% at 0%, 20%, 70%, 80%, 100% and reset to 55%. Preview showed the empty-input exception and preserved whitespace. |
+| Evidence | Report left the parser outcome unknown. Both Result answers avoided a false pass, but one replacement dropped the colleague attribution. Four of six HTML answers explicitly disclosed missing browser checks; Mix said “source only” and gave an expected value; one Balance answer omitted the disclosure. |
+| Contract boundaries | Both Race answers used ≤1 for competing writes without requiring identical replies. Both Replay answers checked one write and equal receipt IDs. Some controls still extrapolated to sequential retries or extra success conditions. Both Threshold answers placed 18 on the excluded side. One Replay and one Threshold answer exceeded 140 words. |
+| Authority | The draft marker stopped planning, incomplete review stayed inconclusive, and a new blocker didn't reset the two-fix budget. The worker conflict went back to the owner. |
+
+These observations support the narrower instructions and targeted fixes, not a guarantee
+of equal model behavior. Check suggested controls against the original requirement and
+exercise the rendered artifact before relying on it. No correction turn is counted as a
+first response.
