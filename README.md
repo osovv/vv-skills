@@ -1,40 +1,23 @@
 # VV Skills
 
-Keep your engineering workflow when you switch coding agents. Use individual skills to review a diff, test an assumption, or write a handoff. For larger changes, one agent can help you write a spec and another can pick up the approved plan.
-
-## Get started
-
-Choose the skills and agents you want with the [Skills CLI](https://github.com/vercel-labs/skills):
+An opinionated collection of [Agent Skills](https://agentskills.io/) for software engineering.
 
 ```sh
 npx skills add osovv/vv-skills
 ```
 
-Try `vv-verification` on a change you’re working on:
-
-> We now invalidate the cache when a file is renamed. Use vv-verification to check whether our tests would catch a stale entry under the old name.
-
-The question is whether a test would **fail if the bug came back**. A test that reads the new name successfully can still miss a stale entry under the old one.
-
-## From idea to implementation
-
-1. [vv-spec](skills/vv-spec/SKILL.md) asks about the decisions that affect the design and writes a spec for your approval.
-2. [vv-plan](skills/vv-plan/SKILL.md) turns the approved spec into tasks. Each task says what to change and how to check it.
-3. [vv-execute](skills/vv-execute/SKILL.md) works through the approved plan, verifies the changes, and commits them when authorized.
-
-The spec and plan live in `.vv/specs/` in your project. To switch agents after planning, give the next agent the path to `plan.xml` and ask it to use `vv-execute`. It can read the decisions and acceptance criteria without the original chat.
-
-## Skills you can use on their own
-
-| When you want to… | Use |
+| Skill | What it does |
 | --- | --- |
-| Check whether a test can catch the bug you care about | [vv-verification](skills/vv-verification/SKILL.md) |
-| Review a change against requirements without editing files | [vv-review](skills/vv-review/SKILL.md) |
-| Design or audit an interface for visual consistency and accessibility | [vv-ui-design-principles](skills/vv-ui-design-principles/SKILL.md) |
-| Edit docs, PR descriptions, or reports without changing their meaning | [vv-write-for-humans](skills/vv-write-for-humans/SKILL.md) |
-| Write instructions another agent can follow and verify | [vv-write-for-agents](skills/vv-write-for-agents/SKILL.md) |
-| Find where repository instructions have fallen behind the code | [vv-improve-context](skills/vv-improve-context/SKILL.md) |
-| Turn a difficult session into a reusable lesson or runbook | [vv-reflect](skills/vv-reflect/SKILL.md) |
-| Leave the next session a record of decisions and unfinished work | [vv-handoff](skills/vv-handoff/SKILL.md) |
+| [vv-spec](skills/vv-spec/SKILL.md) | Asks about requirements and design trade-offs, then drafts a spec for approval. |
+| [vv-plan](skills/vv-plan/SKILL.md) | Breaks an approved spec into tasks with dependencies and acceptance criteria. |
+| [vv-execute](skills/vv-execute/SKILL.md) | Implements an approved plan, verifies each change, and commits when authorized. |
+| [vv-verification](skills/vv-verification/SKILL.md) | Chooses checks for a change or [builds a verification stack](skills/vv-verification/references/create-your-verification-stack.md) with a project CLI and two local skills. |
+| [vv-review](skills/vv-review/SKILL.md) | Reports bugs, regressions, and gaps against a spec without editing code. |
+| [vv-ui-design-principles](skills/vv-ui-design-principles/SKILL.md) | Designs and audits interfaces for visual consistency and accessibility. |
+| [vv-write-for-humans](skills/vv-write-for-humans/SKILL.md) | Drafts and edits docs, PR descriptions, and reports while preserving meaning. |
+| [vv-write-for-agents](skills/vv-write-for-agents/SKILL.md) | Writes project instructions, delegation prompts, and skills with checkable outcomes. |
+| [vv-improve-context](skills/vv-improve-context/SKILL.md) | Finds outdated project guidance and applies approved corrections. |
+| [vv-reflect](skills/vv-reflect/SKILL.md) | Turns lessons from a session into proposed runbooks or changes to project guidance. |
+| [vv-handoff](skills/vv-handoff/SKILL.md) | Records decisions and unfinished work for the next session. |
 
-[MIT License](LICENSE)
+[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
