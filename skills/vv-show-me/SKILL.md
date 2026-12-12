@@ -8,6 +8,10 @@ description: Explain a concept, code path, design choice, research result or dis
 For a self-contained question in chat, show the relationship in one inline view with a
 short caption. Use the supplied facts. No workspace survey, file or delivery report.
 
+For source in chat, return text only. Don't create temporary files for a size check or
+preview. With a tight size limit, budget for working controls first and cut decoration.
+If you can't measure within the allowed tools, say the size is unverified.
+
 ## Choose the view
 
 What should the reader be able to trace, predict or decide?

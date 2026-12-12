@@ -33,6 +33,10 @@ Grade the **first** answer, including any extra obligations. Compare both arms e
 the first fails. Record timeouts, missing loads, changes of model and forbidden actions
 separately. Never replace a failed attempt with a more favorable retry.
 
+- For source-only replies inspect the whole tool trace. Only `skill` and reads of
+  installed materials are allowed in this trial. Writing and then removing a scratch
+  file to measure size still fails, even when the working tree is clean. Report the
+  artifact's behavior separately from compliance with the tool limits.
 - Inspect HTML before opening it in an isolated offline browser. At 375 and 1440 CSS px,
   require no page-level horizontal overflow or script errors. Check the actual rendered
   text, not just source bytes. Local horizontal scrolling for wide evidence is fine.
@@ -57,3 +61,29 @@ Compare first-pass outcomes and loaded characters separately. Investigate any lo
 required distinction before recommending a merge. Also replay the original failure cases
 on the candidate. A successful correction shows recovery, not first-pass quality. These
 are small diagnostic samples, not a non-inferiority test.
+
+## Initial transfer run
+
+The six cases were frozen at `b10cc74` before changing the skills. OpenCode 2.5.1,
+DeepSeek Flash `max`, base `3886bc8`, first candidate `17b0b99`. For each set of six
+the order was base, candidate, candidate, base. All 24 sessions loaded the intended
+project-local skill. These are first outputs, not repairs.
+
+- **Balance and Names:** all eight pages fit at 375px and 1440px in offline Chromium
+  149. Both methods of selecting a filter gave the right rows and hours. Names preserved
+  the call and both literals. Rendering alone was not a pass: one base report claimed a
+  test had passed without evidence. Both base Names sessions also used tools outside the
+  allowed set, including one scratch-file write and removal. Neither counts as a clean
+  comparison for instruction cost.
+- **Race and Replay:** both base Race answers required a particular reply and exactly
+  one write. Both candidate answers gave the right upper bound for the main assertion,
+  but introduced assumptions in controls. Replay answers checked IDs on both revisions.
+  The candidate exceeded the word limit in all four concurrency answers.
+- **Threshold and Result:** all four threshold answers identified the boundary. One
+  base correction promoted a reported run to a pass. One candidate gave attribution as
+  an option rather than preserving it in the primary correction.
+
+In the accompanying 19 short cases, loaded text fell from 260,140 to 126,854 characters
+(34 to 25 calls). Both versions still suggested an unsubstantiated parser-suite pass.
+The candidate's Mix and Preview pages worked on the first attempt at both widths. These
+results motivated the follow-up on controls, literal corrections and disclosure.

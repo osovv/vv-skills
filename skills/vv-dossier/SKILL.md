@@ -9,6 +9,10 @@ What changed, how do we know, and who needs to act? For a self-contained chat re
 answer from supplied facts in one paragraph. No workspace survey. For ideas rather than
 deliveries, use `vv-show-me` if available.
 
+For source in chat, return text only. A filename or size target doesn't authorize
+writing a file, even temporarily. If measuring or rendering would require a prohibited
+tool, stay within the allowed tools and report the unchecked limit.
+
 ## Establish the result
 
 - **Before work starts**, arrange any baseline or recording that would be lost after edits.
