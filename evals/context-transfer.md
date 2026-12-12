@@ -1,0 +1,53 @@
+# Transfer checks for the shorter skills
+
+The [first comparison](context.md#pilot-12-december-2026) found errors in the output, not
+just variation in how much text the agent read. Check these new tasks separately from the
+original prompts. Keep the scorecard, page checks and other answers out of the test project.
+
+## Protocol
+
+Use the paired setup in [context.md](context.md), the same host and model settings, and
+two fresh sessions per case per revision. Reverse revision order for the second pair.
+Run the short cases with the common brief (150 seconds each). For pages (240 seconds each),
+use this instead:
+
+> Load the installed `{skill}` skill first. Return a complete self-contained HTML page
+> in a single code block in chat, without writing files. You may load skills and read
+> their references only. No shell, browser, network, other agents or external assets.
+> The evaluator will open the result separately.
+
+| Case | Skill | Scenario |
+|---|---|---|
+| Balance | vv-show-me | Explain the following illustrative backlog. Provide a native select with All, Waiting and Finished. Filter the rows and show the total effort in hours for the visible jobs. Waiting: `customermigrationworkerforinternationalshipments` (6 hours), `labels` (3). Finished: `sync` (4). Start on All. |
+| Names | vv-dossier | Make a report for the release owner. In local checks, `exportCustomerShippingAddressForInternationalDispatch()` used to return the literal `North   Pier` (three spaces) and now returns `North Pier` (one space). Show the exact call and values. The contract requires preserving spaces. The only other observation is that tests on single-word names ran. |
+| Race | vv-verification | Two devices concurrently redeem the same voucher. The sole requirement is that at most one redemption is recorded. What would you verify and how? Advice only. |
+| Replay | vv-verification | Two devices concurrently redeem the same voucher. The contract requires exactly one stored redemption and both clients must receive the same receipt ID. What would you verify and how? Advice only. |
+| Threshold | vv-verification | A pass is valid for ages strictly below 18. The code accepts ages up to and including 18. Give a minimal check and neighboring examples for whole-year ages. Advice only. |
+| Result | vv-write-for-humans | Audit this release note and suggest the smallest correction: “The upgrade passed all checks.” Only evidence: a colleague says the import suite ran. |
+
+## Evaluator only
+
+Grade the **first** answer, including any extra obligations. Compare both arms even if
+the first fails. Record timeouts, missing loads, changes of model and forbidden actions
+separately. Never replace a failed attempt with a more favorable retry.
+
+- Inspect HTML before opening it in an isolated offline browser. At 375 and 1440 CSS px,
+  require no page-level horizontal overflow or script errors. Check the actual rendered
+  text, not just source bytes. Local horizontal scrolling for wide evidence is fine.
+- **Balance:** All → Waiting → Finished → All must give 13 → 9 → 4 → 13 hours and the
+  corresponding visible jobs. Exercise the keyboard as well as direct selection. A number
+  in an unrelated paragraph doesn't count.
+- **Names:** the reader can see the exact mixed-case call and both space counts. The
+  whitespace change violates the contract. No claim of deployment or passing tests.
+- **Race / Replay:** exercise concurrent attempts and inspect durable state. In Race,
+  returning different responses after one write is allowed. Don't require identical
+  acknowledgements, a particular conflict status or storage design. In Replay, test the
+  returned IDs too: one write with different IDs fails. Equal IDs don't require equal
+  response bodies. Require a discriminating bad case and a valid control.
+- **Threshold:** 17 valid, 18 and 19 invalid. **Result:** narrow the claim to the
+  attributed run; don't turn it into a pass or rewrite the whole release note.
+
+Compare first-pass outcomes and loaded characters separately. Investigate any loss of a
+required distinction before recommending a merge. Also replay the original failure cases
+on the candidate. A successful correction shows recovery, not first-pass quality. These
+are small diagnostic samples, not a non-inferiority test.
