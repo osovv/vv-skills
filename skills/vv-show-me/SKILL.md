@@ -22,19 +22,22 @@ For example:
 - **What if something changes?** Let the reader vary one assumption and see its effect.
   For data or interactive articles, see [visual reasoning](references/visual-reasoning.md).
 
-Check a nearby case where the answer changes. Does the view explain why? Label illustrative
-examples and simulations. Don't let an arrow imply unsupported causality or a timeline
-invent durations.
+Read the visual without its caption. Does each label and arrow preserve the source's
+conditions and uncertainty? “May happen” must still be optional in the diagram. Don't
+invent causes or durations. Label simulations and illustrative examples.
 
 ## Deliver
 
 Follow the requested medium and personal or project instructions in context, including
 named templates. Don't search for configuration. Apply `vv-write-for-humans` to prose,
-captions and labels; load it if available and not already in context. Preserve conditions,
-uncertainty, numbers, units, quotations and identifiers even when restating an answer.
+captions and labels; load it if available and not already in context. Preserve numbers,
+units, quotations and identifiers.
 
-For HTML, use `vv-ui-design-principles` if available. Check interactions, links and layout
-when possible. Return the artifact location, what to try and any material gaps.
+For HTML, use `vv-ui-design-principles` if available. When permitted and possible, open
+the delivered page, exercise its main control and compare the result to an independent
+expectation. Check for script errors, broken links and layout issues. Say what wasn't
+tested and where to find the artifact.
+
 Use only authorized destinations; clarify an unclear path before writing. Keep private
 data out of shareable artifacts and escape untrusted content. Explaining something doesn't
 authorize starting services or publishing.
