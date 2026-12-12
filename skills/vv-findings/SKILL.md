@@ -24,11 +24,12 @@ branch just because a review mentions it.
    code. Match the same underlying problem, not an identical line number or wording. If already
    known, reuse its ID. Only a material change warrants updating evidence or affected sites.
    Group distinct occurrences of a class without treating one as permission for another.
-3. For each new problem, use one `<short-slug>-<suffix>.md` file. Generate a fresh 12-hex
-   suffix and use **the same suffix** in `RF-<suffix>`. Check both path and ID for collisions.
-   Keep the ID stable; a report-local ID such as `F2` belongs in `origin`, not `id`. No shared
-   counter, generated index or archive. Never overwrite, force-add ignored paths or silently
-   change ignore rules.
+3. For each new problem, use one `<short-slug>-<suffix>.md` file. Generate 12 random hex digits
+   and use **the same suffix** in `RF-<suffix>`. Check both path and ID for collisions. Keep the
+   ID stable; a report-local ID such as `F2` belongs in `origin`, not `id`. No shared counter,
+   generated index or archive.
+4. Before creating the file, check that Git doesn't ignore the path. If ignored, report it as
+   **not saved**. Never overwrite an existing record, force-add a file or silently change ignore rules.
 
 Example record (illustrative values, not defaults):
 

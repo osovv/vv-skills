@@ -23,9 +23,10 @@ investigation, not a merge gate. Don't edit the project, register findings, open
 
 ## Try to falsify the important claims
 
-Choose probes by consequence. One investigator handles the questions by default. Only delegate
-when explicitly authorized, within a finite budget. Give each investigator the snapshot, assigned
-area, relevant contracts, read-only limits and evidence requirements. No recursive delegation.
+Choose probes by consequence. Use one investigator by default. With explicit authorization
+and a finite budget, split only areas that can be examined independently. Keep a cross-boundary
+failure path with one investigator. Supply the snapshot, assigned area, relevant contracts,
+read-only limits and evidence requirements. No recursive delegation.
 
 - **Trace a user or data path end to end.** What fact must hold for this design to be safe?
   Follow identity, representation, storage, caches, background work and returned results. Test a
