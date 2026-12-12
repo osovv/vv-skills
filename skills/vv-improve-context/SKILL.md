@@ -1,13 +1,12 @@
 ---
 name: vv-improve-context
-description: Use when a repository's agent instructions, rules, skills or linked docs need a maintenance review against current Git changes and optional supplied session summaries, with the maintainer's decisions applied and verified
+description: Maintain project guidance after setup or drift. Check agent instructions, review rules, verification maps, skills and linked docs against the actual repository, then apply and verify approved changes.
 ---
 
 # Review project guidance
 
 Review decisions future contributors need to make, not documents for their own sake. The maintainer
-owns policy; you investigate, recommend, edit and verify. A weekly pass needs no previous report. A
-named topic narrows the pass; a request for audit only ends before edits.
+owns policy. Start read-only. A named topic narrows the pass; no previous report is required.
 
 ## Workflow
 
@@ -17,20 +16,31 @@ named topic narrows the pass; a request for audit only ends before edits.
    - Note audience and delivery: standing instruction, discovery metadata, on-demand body, human
      guide or shipped asset. If delivery is unknown, say so.
 2. Load the matching entry in [References](#references) when reviewing a file or section.
+   - When checking a rule or verification path, follow one relevant change from the entry
+     instructions to the actual command or procedure. Check a neighboring change that should
+     not trigger it. An example in the codebase is not necessarily a supported precedent.
+   - Check cross-cutting invariants beyond package paths. Flag silently weakened rules, broken
+     scope links and checks that no longer distinguish valid from invalid behavior.
+   - For existing design or architecture guidance, keep approved visual decisions and durable
+     ownership boundaries aligned with their sources. Don't generate an implementation inventory.
    - Follow a changed claim to its owning code, config, decision or test; follow changed behavior
      back to unchanged guidance.
    - When a standing instruction points to a runbook, check both the trigger and whether the
      destination still does the job.
-3. Use only relevant sanitized history supplied for this project. If unavailable, state the gap and
-   continue with Git and repository evidence.
+3. For session evidence use only relevant sanitized summaries supplied for this project.
+   If unavailable, state the gap and continue with Git and repository evidence.
 4. Link episodes to decisions, not just counts.
+   - When relevant, use recurring `.vv/findings/` mechanisms as evidence of a missing guard,
+     confusing API or stale example. Do not copy the backlog into instructions, change finding
+     status or promote a workaround to policy without a decision.
    - Was a reread after an edit? Was the unopened guide relevant to that task? Look for corrections,
      errors, late or helpful guidance, and real task candidates.
    - Cite supplied observations by source and present facts by checkout location. Do not infer
      intent or task success from activity alone.
-5. Present the ledger in [Output](#output).
-   - Ask only for decisions the evidence cannot settle. Apply the authorized batch under project
-     rules, preserving unrelated work, without asking at each mechanical step.
+5. Present the [decision ledger](#output) in the response. This is not a request to write
+   `.vv/findings/` records. For an audit-only request, stop here.
+6. Ask only for decisions the evidence cannot settle. Apply the authorized batch under project
+   rules, preserving unrelated work, without asking at each mechanical step.
    - Verify the changed command, route or behavior. Before replacing prose with enforcement, show a
      failing invalid case and a passing valid neighbor.
    - Run a feasible model comparison only after agreeing on the task and budget. Return the diff,
@@ -41,8 +51,8 @@ named topic narrows the pass; a request for audit only ends before edits.
 - Report every distinct finding, including low-priority and unresolved items.
   - Merge occurrences of the same issue, not different issues; retain occurrence counts and
     traceable evidence.
-  - If the result won't fit one response, deliver the full ledger in an agreed local artifact or
-    consecutive pages, with reconciled totals. Never silently take a top-N.
+  - If the result won't fit one response, use consecutive pages with reconciled totals or,
+    only with write permission, an agreed local artifact. Never silently take a top-N.
 - Stay in the review checkout. Never read session databases, export transcripts or inspect other
   worktrees. Mark unsupported claims unknown.
 - Compare the exact scopes before calling two instructions contradictory. Keep qualifiers such as
@@ -61,7 +71,8 @@ named topic narrows the pass; a request for audit only ends before edits.
 - Per distinct finding: ID, location, evidence, confidence (confirmed / hypothesis / policy
   question), smallest proposed change and expected behavior.
 - Sort by consequence; the maintainer can accept, amend, defer or reject by ID.
-- Reconcile each ID to verified change, unchanged by decision, deferred or blocked.
+- For audit only, leave recommendations as proposals. After an authorized batch, reconcile each
+  ID to verified change, unchanged by decision, deferred or blocked.
 - Distinguish tool/test evidence from observed model behavior.
 
 ## References

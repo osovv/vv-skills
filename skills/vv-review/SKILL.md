@@ -1,64 +1,106 @@
 ---
 name: vv-review
-description: Review code changes for defects or compliance with a spec. Report findings and stop before fixes.
+description: Review one delivery (a PR, commit, task, or working diff) for regressions, avoidable duplication, project rules, or spec compliance. Also use for deep review of a change and scoped re-review. Report only.
 ---
 
 # Review a change
 
-Review only. Do not edit files or delegate fixes. Use independent reviewers when required or
-requested and available. Otherwise, when permitted, review directly and label the result as
-in-session, not independent. Never substitute self-review for a required independent review.
+Try to disprove the claims behind **this change**. Read as far as the effects travel; attribute
+findings to the delivery, not to everything you read. For the health of an existing domain or
+system use `vv-audit` instead. Review does not accept work, edit files, record debt, post comments,
+or delegate fixes.
 
-Pin the review scope yourself — a commit, a diff, or named files — pass it in every reviewer packet,
-and review only that scope. If the covered files change during the review, say so explicitly instead
-of reviewing a moving tree.
+## Establish the comparison
 
-## Workflow
+1. Name the task, acceptance criteria, exclusions, and exact base and candidate. Use the PR's
+   actual target and merge base, a commit's parent, the supplied range, or the task's starting
+   state. Include relevant staged, unstaged and new files for working changes, not unrelated
+   edits. Do not charge a task for earlier work on the branch. For named files without a baseline
+   you can assess a contract, not infer when a bug appeared.
+2. Resolve refs to revisions. Read files and callers at those revisions, not a different checkout.
+   If the target is missing, ambiguous or changes during inspection, stop the affected pass as
+   **INCOMPLETE**. Name the missing input or the revision that changed.
+3. Read applicable project and package instructions, `REVIEW.md` or its equivalent, and the
+   contracts they point to. Check cross-cutting invariants by behavior, not just file globs.
+   A change to a shared cache may affect tenant isolation. Don't let a patch silently waive the
+   rule it is being assessed against.
 
-1. Treat this request as a review-only request: reviewer agents are read-only and never edit
-   reviewed files.
-2. Decide what kind of review is needed:
-   - Spec review: map each requirement to implementation and evidence. Flag gaps, contradictions and
-     unauthorized scope.
-   - Code review: trace affected callers and error paths. Look for regressions, security issues and
-     missing tests using concrete counterexamples.
-   - Both: when the request calls for comprehensive review.
-3. For each pass, specify scope, checks, report format and any prior findings. For independent
-   review, give this packet to a separate read-only reviewer using the host's supported mechanism.
-4. Collect each result. A negative verdict is a completed review, not authority to fix. Report
-   unavailable reviewers or missing context as incomplete.
-5. Present the collected findings in one report and stop.
+Use one reviewer by default. Lenses are questions, not agents. Honor additional required passes.
+For independent review the controller supplies the pinned comparison, contract, applicable rules,
+pass type, checks and [output format](#output) to a fresh read-only reviewer. Include prior
+findings and the last reviewed revision for a correction. The assigned reviewer works directly:
+no nested reviewers or recursive skill calls. Label in-session review honestly; it cannot replace
+required independence.
 
-## Rules
+## Choose the pass before inspecting the code
 
-- Findings are the FINAL output. Do NOT proceed to fixes without explicit user confirmation.
-- **Re-review after a fix:** limit the reviewer packets to prior findings, the fix, and its material
-  effects. Include directly affected consumers where necessary. Do not review unchanged work again
-  from scratch.
-  - Take the prior findings from the request; if it carries none, ask for them or run an initial
-    review.
-  - Cosmetic preferences and unrelated optional improvements do not renew the correction loop.
-- **Present findings honestly:** "no findings" means no defect was discovered within the reviewed
-  scope, not a guarantee of correctness. Note material verification gaps and what the review could
-  not establish; do not turn an empty findings list into a completion or correctness claim.
-- A missing, cancelled, or failed review is reported as not completed — never as passed and never
-  folded into a pass.
+- **Initial review:** use the [initial checks](#initial-checks) within the requested scope.
+- **Re-review:** skip the initial checks. If the earlier findings or reviewed revision are
+  missing, request them and report **INCOMPLETE**. Otherwise check each previous blocker by ID:
+  fixed, still present, or unverified, with evidence. Inspect only the delta since that review
+  and its material effects on consumers. Only a surviving blocker or a regression caused by
+  the correction can request another fix here. Surface new evidence contradicting a mandatory
+  gate to the controller immediately. Notes never renew the loop.
+
+## Initial checks
+
+Keep spec and code results distinguishable. Cover both for a comprehensive review; honor a
+narrower request. Do not invent a spec when none was supplied.
+
+- **Spec:** trace each requirement to the implementation and evidence. Quote the unmet part,
+  contradiction or unauthorized expansion. A missing proof is not proof of a defect.
+- **Code:** read each hunk in its enclosing operation. For each deletion or replacement, name the
+  guarantee it provided and find its new owner. Trace callers, callees, failures and affected
+  consumers, including unchanged code. Try a concrete input, state or ordering that would break
+  the contract. Check whether the tests would notice.
+- **Reuse:** for each new responsibility, search by behavior, domain vocabulary and call sites,
+  not just the new symbol. Compare the existing owner's contract, dependency direction, errors
+  and lifecycle. An unnecessary **first** duplicate of an accessible, compatible implementation
+  blocks even if tests pass. Cite both implementations and the safe reuse path. Similar syntax
+  across distinct domains or a justified migration seam is not enough.
+- **Complexity:** what must a caller now know or keep synchronized? Trace any new hidden I/O,
+  shared writes, competing state or forwarding layers to a concrete consequence. A clear long
+  procedure, a privately mutated accumulator or an established project idiom is not a defect.
+  If useful, consult `vv-codebase-design` for a counterexample, not a new acceptance criterion.
+- **Policy:** identify which mandatory invariants apply and what protects them. For a rule
+  violation cite the governing rule and offending location. Distinguish conventions from
+  requirements; don't repeat mechanical diagnostics without adding impact or a missing check.
+
+For deep review or high-risk paths, use [failure probes](references/failure-probes.md).
+
+## Test each candidate
+
+Compare base and candidate on the same scenario where possible. Try to refute the claim: look
+for an earlier guard, intentional change, incompatible reuse target or an unreachable path.
+Use safe, read-only checks when available. Distinguish executed observations from a demonstrated
+code path. An uncertain trigger goes under open questions with a discriminating check, not bugs.
+
+- **Block:** unmet agreed requirement, unauthorized scope, applicable mandatory rule breach,
+  or a material functional or structural regression introduced, worsened or made reachable by
+  this change. An unchanged line can be the failure site; name the change that causes it.
+- **Note:** a concrete, worthwhile but non-blocking improvement. Omit taste and unrelated old
+  defects. Escalate serious pre-existing hazards separately, without assigning the fix to this PR.
+  An explicit safety gate on the resulting state still applies regardless of age.
+
+After classification, match relevant `.vv/findings/` records by rule, symbol and mechanism.
+For an unchanged note, cite its existing ID once. A new copy, wider exposure or different
+mechanism needs fresh assessment. A known record never waives a blocker.
 
 ## Output
 
-Finding format:
+Report blockers first, notes separately, one item per root cause with all affected sites. No quota.
+Assign each item a short ID (`F1`, `F2`, …) unique within this delivery. Keep it across rounds;
+don't renumber surviving issues or reuse a closed ID. Cite any persistent `RF-…` ID separately.
 
-```text
-[Severity] path:line (symbol/scope) — what is wrong, why it matters, and the expected fix direction
-```
+`ID · Block/Note · impact · path:line (symbol) — trigger → expected vs actual; attribution;
+evidence or rule; smallest fix direction and how to verify it.`
 
-### Severities
+End with scope, reviewer independence, coverage, open questions and missing checks. Give each
+requested pass the first applicable verdict:
 
-- **Critical:** bug, crash, data loss, security issue.
-- **Important:** missing feature, wrong behavior, spec violation.
-- **Minor:** style, clarity, improvement suggestion.
+1. **INCOMPLETE** — the review was missing, cancelled, failed to run or materially obstructed,
+   including a prior blocker that could not be rechecked. Still report any confirmed blockers.
+2. **FAIL** — the completed review found a blocker.
+3. **PASS** — the review completed without blockers. Notes are allowed.
 
-## Completion
-
-Every required reviewer reported (or every non-reporting reviewer is explicitly named as not
-completed), the findings report is presented, and no files were edited. Stop before any fix.
+No findings means none found within scope, not proof of correctness. Stop before fixes.

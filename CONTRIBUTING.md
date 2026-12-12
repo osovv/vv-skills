@@ -12,6 +12,12 @@ Update the [skill index](README.md) when adding or renaming a skill. Record user
 
 Use Python 3 with PyYAML, Node.js 22.20+, npm, Git, and `diff`. Run `python3 .github/check.py` from the checkout. The install test uses a temporary project and compares the installed files for Codex and Claude Code with `skills/`.
 
+For review, verification and acceptance changes, use the [quality skill trials](evals/quality.md)
+to exercise actual decisions. Keep expected answers outside the agent's prompt.
+
+For codebase design, use the [paired design trials](evals/design.md). Run
+`node --test evals/design.test.mjs` to verify the fixture, then evaluate the agent separately.
+
 ## Versioning
 
 The Skills CLI installs from Git. Keep `main` ready to use: unpinned users can pick up changes before a GitHub Release. A release tags the whole collection, not individual skills. There is no npm publish step.

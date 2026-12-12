@@ -1,132 +1,95 @@
 ---
 name: vv-verification
-description: Use when you need to prove a change works — choose test levels and oracles, design reproduction and target tests, gather evidence, apply evidence-based testing or formal verification, and keep the verification stack maintainable
+description: Design, build or improve a verification stack, choose oracles and test levels, design reproductions, or apply formal methods. For routine evidence on a single delivery use vv-verify.
 ---
 
-# Verify a change
+# Design a verification stack
 
-Turn a correctness claim into sufficient evidence, not into a maximum number of tests. Decide what
-must be proven, which oracle can prove it, which test level reaches the risk, what artifact records
-the result, and what remains unproven.
+Design a check that distinguishes the required behavior from a plausible failure. Use the
+repository's own runner, fixtures and CI. A missing map is not permission to scaffold a stack.
 
-Work in any language and any stack; the repository's own commands are the source of truth.
+## Choose the assignment
 
-Use this skill when a change needs a correctness claim, when a bug needs reproduction, when a test
-suite is slow, weak, or full of stale cases, when a state or concurrency flow needs stronger proof,
-or when a repository has no explicit verification map.
+Inspect current protections and agree on the scope before acting. Load only the references
+needed for the current claim.
 
-Do not use it to design a full AI eval program; use an eval only as one oracle.
+- **Advice or check design:** choose the evidence, then return a proposal. Don't edit files,
+  run the proposed experiments or report predicted results as observations.
+- **Build or maintain:** implement and exercise only the approved checks or infrastructure.
+  For project bootstrap load [Create your verification stack](references/create-your-verification-stack.md).
+  For an existing suite, start with the actual gap, slow path or stale case.
+- **Routine verification of one delivery:** use `vv-verify` if installed, or run the relevant
+  existing checks directly. An eval can be one oracle; full AI eval design is a separate task.
 
-## Workflow
-
-### Choose the evidence
+## Choose the evidence
 
 1. **State the claim.** Write one sentence: what must be true after the change? Name the property,
    the boundary, and the failure mode. Distinguish a new behavior, a preserved behavior, a
-   regression, and an absence claim.
-2. **Classify the risk.** Classify the blast radius: pure logic, module contract, integration,
+   regression, and an absence claim. If the property depends on an unsettled business decision,
+   ask for it. If an existing test contradicts the current spec, surface the conflict and stop
+   before changing either side.
+2. **Classify the risk.** Identify the affected boundary: pure logic, module contract, integration,
    persisted data, money, permissions, security, concurrency, migration, user-facing flow, or
    operational behavior. The risk decides the oracle and the level, not the size of the diff.
-3. **Choose the oracle.** Load `references/oracles.md`.
-   - Pick the cheapest oracle that can actually distinguish correct from incorrect for this claim.
-   - Prefer an oracle that carries information the implementation did not produce: a human-authored
-     expectation, an external fixture, a property, an invariant, a model, a real environment, or a
-     runtime observation.
-4. **Choose the level.** Load `references/strategy.md`.
+3. **Choose the oracle.** Use `references/oracles.md` to identify a source of truth independent
+   of the implementation and its author: an agreed expectation, external fixture, property,
+   invariant, model or real-world observation. Prefer the cheapest discriminating deterministic
+   check over manual review or model judgment.
+4. **Choose the level.** Use `references/strategy.md` to match the check to the risk. Prefer to
+   exclude invalid states by design, then use types, lint or architecture checks for mechanical
+   constraints.
    - Choose the level where the risk arises: unit for pure logic, contract for a module boundary,
      integration for real collaboration, browser or end-to-end for a user path, smoke for deployment
      and environment, property or model for a quantified claim.
+   - Test observable behavior through a supported boundary. Don't prescribe new production
+     interfaces solely to mock private steps. If a real rule is entangled with infrastructure,
+     compare the cost of a boundary test with isolating the decision (`vv-codebase-design` if
+     available). A proposed redesign needs separate authorization.
    - Do not present a green general check as evidence for a risk it cannot reach.
+5. **Choose controls.** Specify a known bad case, the precise reason it should fail and a valid
+   neighbor that must still pass. For state machines, concurrency, protocols, permissions, money
+   or distributed flows, consult `references/formal.md`. State the invariant and how the model
+   maps to real code. If tooling is unavailable or disproportionate, choose a feasible alternative
+   and name what remains unproven.
+6. **Plan evidence.** Use `references/evidence.md` to specify the command, artifact, owner and
+   limits of each claim. For advice, go directly to [Output](#output).
 
-### Reproduce and verify
+## Build or maintain within the approved scope
 
-5. **Reproduce before fixing.** For a defect, write a failing reproduction or target test first.
-   Confirm that it fails for the reported reason, then fix, then confirm that it passes for the
-   right reason. Do not edit the reproduction to make the fix pass.
-6. **Consider formal methods.** For state machines, concurrency, protocols, permissions, money, or
-   distributed flows, load `references/formal.md`.
-   - Model the flow, state the invariant, run a model checker or proof, map any counterexample back
-     to code, and add a deterministic regression test.
-7. **Design the evidence.** Load `references/evidence.md`. For every material claim fill the
-   evidence ledger: claim, property, oracle, exact command, artifact, observed result, residual
-   risk, and owner. The artifact must be reproducible from the command, not reconstructed from
-   prose.
-8. **Execute and capture.** Run the command in the real environment. Capture exact output, exit
-   code, screenshots, traces, logs, counterexamples, or proof output. Keep the artifact with the
-   change. If the run is flaky, record the flakiness rather than averaging it away.
-9. **Verify independently when material.** Self-verification is the author's feedback loop.
-   - Independent verification runs in a fresh context and does not inherit the implementation's
-     assumptions.
-   - Use it for high-risk, cross-module, security, data, or release claims; do not confuse a review
-     of intent with a verification of behavior.
-10. **Record residual risk.** State what the evidence does not prove, which consumers were not
-    exercised, which environments were not reproduced, and what would change the conclusion.
-
-### Maintain or build a verification stack
-
-11. **Maintain the stack.** Load `references/maintenance.md`. Delete or update stale tests,
-    quarantine flaky tests, and use mutation or kill-matrix audits only where their cost is
-    justified. Coverage is a weak signal; a test that cannot fail for the claimed reason is
-    maintenance debt.
-12. For a single change, use the repository's existing checks and report any gap.
-    - A missing map is not permission to scaffold a stack.
-    - If the user wants a durable verification map and tooling, load
-      `references/create-your-verification-stack.md`: use the project's runner, `VERIFICATION.md` or
-      its existing equivalent, and project-local verify and maintain-verification skills.
-    - Register skills only with explicit approval.
-
-## Rules
-
-- Write skill artifacts, plans, evidence ledgers, and reports in English by default. Use the user's
-  language only for dialogue; if the user explicitly requests a different document language, follow
-  that request.
-- A green test is not proof. It proves that the test ran and passed, not that the specification is
-  satisfied.
-- The oracle must carry external information. A test generated from the same context as the code
-  tends to mirror the code.
-- Separate the oracle from the implementer. When the implementer can see the exact tests, it can
-  optimize for the tests instead of the specification.
-- Tests never outrank the current specification. If a test contradicts the specification, surface
-  the conflict before deciding which side is wrong.
-- Stale tests are dangerous. They silently override current intent and are rarely reviewed. Prefer
-  deleting or updating a stale test over preserving a false contract.
-- Prefer deterministic checks over inferential ones. Use lint, types, contracts, properties, and
-  reproducible commands before LLM judges or manual review.
-- Evidence over prose. A completion claim names the command, the artifact, and the observed result.
-- Formal methods are not a silver bullet. They can miss the formalization gap, tool bugs, and model
-  drift.
-- Keep tests worth their maintenance cost. A test that cannot fail for the claimed reason, or that
-  duplicates another test, is a candidate for deletion.
-- Stay language-agnostic. Use the repository's existing runner, fixtures, and CI. Do not introduce a
-  framework or a script just because this skill mentions one.
-- Load only the references the current claim needs, at the step that names them.
-
-### When to stop
-
-- Stop when the claimed property is ambiguous or depends on business semantics. Ask for the
-  property; do not invent a test-shaped interpretation.
-- Stop when a test contradicts the current specification. Surface the conflict and the stale-test
-  risk before changing either side.
-- Stop when the available evidence cannot reach the changed behavior. Report the verification gap;
-  do not claim completion.
-- Stop when formal tooling is unavailable or its cost exceeds the risk. Fall back to the cheapest
-  discriminating oracle and record the residual risk.
-- Stop when the target is an AI pipeline and the request is a full eval design. Use an eval run as
-  one oracle only; route the eval program to a separate workflow.
+- For a defect, reproduce it for the expected reason before an authorized fix. Run the same
+  check afterwards. Never weaken the reproduction to obtain a pass. For a formal check, run
+  the model or proof, map counterexamples to code and capture a deterministic regression case.
+- Run the check and controls in a suitable environment. Capture exit codes and inspectable
+  results such as traces, screenshots, counterexamples or proof output. Report flaky results
+  rather than averaging them away. If the check misses the behavior, report the gap, not success.
+- For high-risk, cross-module, security, data or release claims, use independent verification
+  in a fresh context when authorized. Never replace required independence with the author's
+  self-check or a review of intent. Report unavailable independent verification.
+- For suite maintenance use `references/maintenance.md`. Within scope, update or delete
+  confirmed stale tests, quarantine flaky ones and consider removing redundant checks.
+  Use mutation or kill-matrix audits only where justified. Line coverage alone doesn't establish
+  that a check would catch a defect.
+- Align `VERIFICATION.md` or its equivalent with the real runner, owners, residual gaps and
+  maintenance triggers. Don't generate local forwarding skills by default.
 
 ## Output
 
-Use this shape in the change description, plan, review, or project `VERIFICATION.md`:
+Use English for artifacts and reports unless requested otherwise. Use the user's language for
+dialogue. For advice, return the proposed checks, controls and gaps, marked **not run**.
+For executed checks give one evidence row per material claim:
 
 | Claim | Property | Oracle | Command | Artifact | Result | Residual risk | Owner |
 |---|---|---|---|---|---|---|---|
 | Checkout rejects an expired card | No charge is created for an expired card | Contract test plus recorded provider request | `bun test test/checkout/expired-card.test.ts` | Test output and recorded request body | Pass; no charge request observed | Provider sandbox differs from production | Payments team |
 
-A ledger row is complete only when the command is reproducible and the artifact can be inspected
-without asking the author.
+A row is complete only if the command is reproducible and another person can inspect the artifact.
+Name any untested consumers or environments and what could change the conclusion. For a working
+stack, show which failure each protection actually caught, not just a list of passing commands.
 
 ## References
 
+- [Create your verification stack](references/create-your-verification-stack.md) — build a
+  project claim map and exercise checks through the existing runner.
 - [`references/strategy.md`](references/strategy.md) — risk classification, test levels, cost and
   confidence, CI split, and coverage limits.
 - [`references/oracles.md`](references/oracles.md) — the oracle problem, oracle catalog, selection
@@ -137,12 +100,3 @@ without asking the author.
   counterexample mapping, tooling, and limits.
 - [`references/maintenance.md`](references/maintenance.md) — stale tests, mutation and kill-matrix
   audits, flaky tests, coverage versus value, and incident-to-regression practice.
-- [`references/create-your-verification-stack.md`](references/create-your-verification-stack.md) — a
-  language-agnostic bootstrap that discovers a repository's verification surface and generates the
-  stack: `VERIFICATION.md`, a thin verification CLI, and the project-local verify and
-  maintain-verification skills.
-
-## Completion
-
-Every material claim carries an inspectable artifact: claim, property, oracle, exact command,
-result, and residual risk are recorded. Never claim completion without an inspectable artifact.
