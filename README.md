@@ -78,7 +78,8 @@ codebase, including existing problems. Both review and audit are read-only.
 | I want to… | Use |
 | --- | --- |
 | Design or audit a UI for consistency and accessibility | [vv-ui-design-principles](skills/vv-ui-design-principles/SKILL.md) |
-| Write documentation, PR descriptions or reports | [vv-write-for-humans](skills/vv-write-for-humans/SKILL.md) |
+| Prepare a PR title and description with evidence and merge risks | [vv-pr](skills/vv-pr/SKILL.md) |
+| Write or edit documentation, reports and other engineering prose | [vv-write-for-humans](skills/vv-write-for-humans/SKILL.md) |
 | Write instructions, prompts or skills for agents | [vv-write-for-agents](skills/vv-write-for-agents/SKILL.md) |
 | Turn a session's lessons into guidance or a runbook | [vv-reflect](skills/vv-reflect/SKILL.md) |
 | Leave a handoff for the next session | [vv-handoff](skills/vv-handoff/SKILL.md) |
