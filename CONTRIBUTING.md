@@ -2,11 +2,14 @@
 
 ## Change a skill
 
+Before changing behavior, read [Designing a VV skill](SKILL-DESIGN.md). Identify the
+decision that should change and a nearby case that should keep working.
+
 Keep each skill in `skills/vv-<name>/`. The `name` in `SKILL.md` must match the directory. Describe when to use the skill and keep supporting files beside it in `references/`.
 
 Use the host's available tools rather than requiring a particular plugin or named agent. If the task needs a capability the host lacks, say what cannot be done. For example, a self-review cannot satisfy a requirement for independent review.
 
-Update the [skill index](README.md) when adding or renaming a skill. Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased). In the PR, include a prompt you tried, the expected result, what you observed, and any untested cases.
+Update the [skill index](README.md) when adding or renaming a skill. Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased).
 
 ### Keep the README useful to a first-time reader
 
@@ -17,10 +20,26 @@ Keep the method and its trade-offs in the skill and its references.
 
 ## Local checks
 
-Use Python 3 with PyYAML, Node.js 22.20+, npm, Git, and `diff`. Run `python3 .github/check.py` from the checkout. The install test uses a temporary project and compares the installed files for Codex and Claude Code with `skills/`.
+Use Python 3.10+ with PyYAML, Node.js 22.20+, npm, Git and `diff`. From the checkout:
 
-For a behavior change, try a case where the skill should act, a counterexample that exposes a
-wrong decision, and a nearby valid case it should leave alone. Grade the recommendation **and**
+```sh
+SKILLS_BASE=main python3 -B .github/check.py
+python3 -B -m unittest discover -s .github
+python3 -B -m unittest discover -s evals
+node --test evals/design.test.mjs
+python3 evals/quality_fixture.py
+```
+
+Omit `SKILLS_BASE` for an inventory without a comparison. The check compares a temporary
+Codex and Claude Code installation with `skills/`. It checks local Markdown targets and
+heading links, direct routes to guides, and sibling IDs. Use inline links and ordinary
+`#` headings. Keep example links in code spans or fenced blocks. The PR summary shows
+description, body and reference sizes and changes in sibling mentions. Sizes and graph
+changes are informational: a mention isn't necessarily a load.
+
+For a behavior change, choose [trials](evals/README.md) for the risks. Try a case where
+the skill should act, a counterexample that exposes a wrong decision, and a nearby valid
+case it should leave alone. Grade the recommendation **and**
 the obligations it introduces. Would a proposed test reject a different correct implementation?
 For example, transferring ownership permits reusing a list; it doesn't require returning the
 same object.
@@ -37,6 +56,21 @@ Check the agent's choice of medium and claims separately from the rendered artif
 
 For changes to instruction length or reference loading, run [paired context trials](evals/context.md).
 Compare what the agent actually loaded for the same task, not just the size of `SKILL.md`.
+
+## Before recommending a merge
+
+- Explain the previous failure, intended behavior and preserved boundaries. For a behavior
+  change include a prompt, expected result, what actually happened and any new obligations.
+- Identify the tested commit or content hash and client/model for agent trials. Recheck
+  affected cases when inputs change. Separate package checks, actual behavior and discovery.
+- Report regressions, first attempts versus repairs, missing checks and residual risk.
+  Inspect resulting artifacts and side effects. An unresolved violation of a required
+  boundary blocks a recommendation; missing required evidence isn't a pass.
+- Explain material context or tool-call changes. A shorter prompt isn't an improvement
+  if it loses necessary behavior. Don't generalize from a single run.
+
+Scale the evidence to the change. A docs-only correction can cite the checked command
+or link instead of a model run.
 
 ## Versioning
 
