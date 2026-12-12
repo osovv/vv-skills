@@ -8,9 +8,9 @@ description: Use when the user explicitly asks to execute a VV plan. Check the a
 Execute an approved `.vv/specs/<id>/plan.md`: first check the plan, then execute
 its tasks in dependency order with verification and commits.
 
-Work directly unless the user requests delegation. Use the host's available agents, not assumed
-agent names. If requested delegation or mandatory independent review is unavailable, stop and
-request a supported arrangement before edits. Never count self-review as independent.
+The controller owns acceptance in both delivery modes. Use the host's available agents, not
+assumed agent names. If requested delegation or mandatory independent review is unavailable,
+stop and request a supported arrangement before edits. Never count self-review as independent.
 
 ## Workflow
 
@@ -74,12 +74,15 @@ Confirm that the user's authorization and repository policy allow the planned co
 If not, stop and resolve the boundary before execution. Never stage unrelated changes or push
 without authorization.
 
-If the user chose direct implementation or requested native delegation (or already stated it for
-this run), reuse that choice; do not ask again. If neither the choice nor an agreed inline intent is
-available, present the recommendation and ask once. Do not auto-pick delegation.
+Resolve delivery once, before edits, worker dispatch or implementation commands:
 
-When confirmation is needed: Wait for the user's answer before editing files, dispatching a worker,
-or running implementation commands. Requesting independent review does not delegate implementation.
+- Reuse the user's choice for this run or a compatible agreed `**Execution:** inline` in the
+  plan. An independent review request is not a request to delegate implementation.
+- If neither is available, recommend a mode and ask once. Direct execution is the default
+  recommendation for bounded work, not permission to skip confirmation. Native delegation
+  requires an explicit request and host support.
+- If the choice conflicts with the approved plan, stop for resolution before proceeding.
+  Do not silently switch policy or repeat a settled question.
 
 #### Track tasks
 
@@ -88,8 +91,10 @@ otherwise keep a compact list in the session.
 
 ### Delivery contract (both modes)
 
-Before each task or wave, pin its starting revision and any existing working edits. Extract the
-outcome, exclusions, criteria, evidence targets and required reviews. Check project and package
+Before each task or wave, pin its starting revision and any existing working edits. Read the
+complete task sections, including nested headings and fenced code. Extract the outcome,
+dependencies, write limits, exclusions, criteria, evidence targets and required reviews.
+Verify that dependencies are complete before starting. Check project and package
 rules (`REVIEW.md` or equivalent) and the verification map if present. Follow cross-cutting
 invariants to affected consumers. Don't assign earlier work or unrelated dirty files to this unit.
 
@@ -102,16 +107,10 @@ why; don't create another example of a legacy workaround. Pass this context to a
 Use this workflow when the user chose direct execution. Write code yourself in the current session;
 the plan still governs task order, verification, required reviews, and commits.
 
-#### Extract the task
-
-Read the complete task section through the next task or wave, including nested headings, code
-blocks, dependencies, write scope, acceptance criteria, reviews, and verification instructions.
-
 #### Prepare context
 
 Read the target file and any directly relevant local contracts, tests, or surrounding implementation
-before editing. Keep context bounded to the current task or wave. If the task depends on previous
-tasks, verify those dependencies are completed before editing.
+before editing. Keep context bounded to the current task or wave.
 
 #### Implement
 
@@ -143,18 +142,17 @@ stay in this session.
 
 #### Dispatch a task
 
-For the next dependency-ready task, dispatch one bounded implementation worker with a complete
-packet:
+For the next dependency-ready task, give one implementation worker a self-contained subagent call.
+Assume a fresh context. Include the working directory, pinned starting state and the following:
 
 - **Goal:** task ID, component, and outcome from the spec and plan.
 - **Contract:** include the task's full contract and preserve any fenced code.
-- **Acceptance:** list each criterion, applicable invariants and required checks. Include only
-  validated blockers in a correction packet, never the entire findings report.
+- **Acceptance:** list each criterion, applicable invariant and required check.
 - **Dependencies:** identify affected consumers and a diagnostic scenario for the property at risk.
 - **Verification:** run the specified checks and compare the results with each criterion.
-- **Write scope:** include the task's declared files and restrictions.
-
-Assume the implementer has no prior session context.
+- **Write scope:** include the task's declared files, restrictions and exclusions.
+- **Return:** report status, changed files, evidence per criterion and unresolved concerns.
+  If blocked or missing context, name the obstacle or decision needed and stop.
 
 The worker completes its own local edit, test, and fix cycle before reporting; do not interrupt it
 mid-cycle. One active implementation worker is the default.
@@ -179,8 +177,9 @@ pass due under the plan, user request or project policy.
 
 1. **Review (`vv-review`).** Inspect the actual delta against the task and preserved contracts.
    For independent review give a fresh read-only reviewer the base, candidate, scope, criteria,
-   rules and checks. One reviewer by default when independence is needed, not one per lens;
-   no recursive delegation. Ask for specific counterexamples and separate blockers from notes.
+   rules and checks. Consider additional review where material risk warrants it. Default to one
+   reviewer when independence is needed, not one per lens; no recursive delegation. Ask for
+   specific counterexamples and separate blockers from notes.
    Keep independent verdicts distinct. A missing required review cannot be replaced by self-review.
 2. **Verify (`vv-verify`).** Run the plan's checks. For each criterion inspect expected vs
    observed behavior and the artifact at the boundary where failure matters. Challenge a material
@@ -192,34 +191,42 @@ pass due under the plan, user request or project policy.
    avoidable duplicate of a compatible existing responsibility. Unrelated old bugs and optional
    improvements aren't correction work. Escalate serious old hazards separately. Mandatory
    final-state invariants still apply.
-   - **Accept** only with all criteria met, required passes obtained and no unresolved blocker.
-     Carry unresolved notes across rounds; omission in a scoped re-review doesn't close them.
-     Non-blocking notes may remain. With explicit ledger write authority, use `vv-findings` if
-     available to reconcile confirmed outstanding notes in `.vv/findings/` within write scope;
-     otherwise report them as unsaved. Never expand scope to record them. Check any ledger edits
-     under applicable rules; they don't by themselves reopen product review.
-   - **Inconclusive:** obtain the missing evidence or scoped clarification of a disputed verdict.
-     If unavailable, stop and explain the gap. Never turn a mandatory FAIL into PASS yourself.
-   - **Changes required:** for each confirmed blocker give ID, location, violated contract,
-     trigger or evidence, smallest correction and verification target. Correct locally in direct
-     mode or send only this packet to the implementation worker in delegated mode.
+   Use the first applicable decision:
+   - **CHANGES REQUIRED:** a confirmed blocker remains. Keep any evidence gaps visible and
+     follow [the correction procedure](#converge-after-a-correction).
+   - **INCONCLUSIVE:** a required check, approval or piece of evidence is missing, stale or
+     disputed. Obtain just the missing evidence or scoped clarification. If unavailable, stop
+     and explain the gap. Never turn a mandatory FAIL into PASS yourself.
+   - **ACCEPT:** all criteria are met, required passes obtained and no blocker remains. Notes
+     are allowed. Proceed to [commit](#commit).
 
 #### Converge after a correction
-
-Keep the original base for attribution. Compare the fix against the last reviewed revision.
-Recheck each blocker by ID and inspect regressions from the fix, including affected consumers.
-Repeat invalidated verification and all mandatory gates for the current result. Obtain scoped
-re-review where required. Don't audit unchanged work again or fix notes to make a list empty.
-New evidence that a mandatory obligation is unmet must still reach the controller.
 
 Respect stricter limits. Allow at most two automatic correction rounds per unit, each with a
 specific diagnosis. If the same issue persists without a new diagnosis, requirements conflict,
 the fix needs wider scope or the budget runs out with blockers open, stop and surface the
 unresolved facts for a decision. A limit never means acceptance.
 
+Correct locally in direct mode. In delegated mode preserve the original assignment's contract,
+scope and restrictions. Give the worker the current revision and only the validated blockers as
+correction work, not the entire report. For each include its stable ID, location, violated
+contract, trigger or evidence, smallest correction and verification target.
+
+Keep the original base for attribution. Compare the fix against the last reviewed revision.
+Recheck each blocker by ID and inspect regressions from the fix, including affected consumers.
+Repeat invalidated verification and all mandatory gates for the current result. Obtain scoped
+re-review where required. Don't audit unchanged work again or fix notes to make a list empty.
+Carry unresolved notes across rounds; omission in a scoped re-review doesn't close them.
+Return new evidence of an unmet obligation to the controller. Repeat the
+[acceptance decision](#review-verify-and-accept-both-modes) on the current result.
+
 #### Commit
 
-After acceptance, commit only the unit's authorized changes. Mark the task done in the plan after
+After acceptance, reconcile confirmed outstanding notes via `vv-findings` only if installed and
+explicitly authorized to write `.vv/findings/` within scope. Otherwise report unsaved notes.
+Check ledger edits under applicable rules; they don't by themselves reopen product review.
+
+Commit only the unit's authorized changes. Mark the task done in the plan after
 the commit (or an allowed Git skip with a warning) and continue in dependency order.
 
 ### Closing (both deliveries)
@@ -242,14 +249,6 @@ not a condition of delivery.
 
 - Write execution output in English by default. Use the user's language only for dialogue; if the
   user explicitly requests a different output language, follow that request.
-- Direct execution is the default. Native delegation happens only when the user explicitly requested
-  it; an already-stated choice is reused without asking again.
-- Reuse an agreed `**Execution:** inline` in the plan when compatible with the user's choice.
-- If execution intent is missing, or the plan and the user conflict, stop and ask for one explicit
-  decision before any writes. Do not guess and do not silently switch policy mid-run.
-
-### Commits and verification
-
 - **Commit discipline:** after verification and required reviews, commit the task's changes.
   - Follow the repository's commit rules and recent history (`git log --oneline -10`).
   - Put a business reference in the subject only if the convention permits it; otherwise use the
@@ -257,28 +256,10 @@ not a condition of delivery.
   - If git is unavailable, skip with a warning; if the commit fails, report the failure and stop.
   - Commit per task by default, or per wave when the plan defines waves or several small tasks are
     tightly coupled. Do not collapse a multi-wave plan into one final commit.
-- **Verification:** choose checks at the level where the risk arises. A green general check that
-  cannot reach the changed path is not evidence for a material criterion.
 - Respect the host's model settings and the user's delegation policy.
 - NEEDS_CONTEXT and BLOCKED from a worker or reviewer are hard stops.
 - A reviewer FAIL report is a findings result, never approval; a missing, cancelled, or failed
   review is never reported as passed.
-
-## Output
-
-### Supported delivery
-
-- **direct:** implement in the current session. Track progress, verify acceptance, collect required
-  independent reviews, and commit per task or wave.
-- **requested native delegation:** walk tasks in dependency order, dispatch implementation worker
-  with the extracted contract and acceptance criteria per task as a plain subagent call, read the
-  material changed code and evidence yourself, spend independent review where it matters, and commit
-  per task.
-
-| Delivery | Implementer | Reviews | Commit |
-|---|---|---|---|
-| direct | current session | every required review, in addition to acceptance verification | per task or wave |
-| requested native delegation | implementation worker per task, plain subagent calls | every required review; additional review where risk warrants it | per task or wave |
 
 ## Completion
 

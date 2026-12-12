@@ -16,13 +16,8 @@
 - [Never impose a framework](#never-impose-a-framework)
 - [Keep it current](#keep-it-current)
 
-Map claims to evidence and make the checks runnable from the repository's existing tools.
-Inspect before changing anything. Agree on the checks, files, environment and write boundaries;
-get explicit permission for new dependencies, CI changes or skill registration.
-
-It is language-agnostic by design: discover what the project already uses, then record and wrap it.
-
-What the stack consists of:
+Map claims to evidence and make the checks runnable with the repository's existing tools.
+A working stack consists of:
 
 - `VERIFICATION.md` — the data: claim → oracle → command → evidence → gap → owner.
 - Working checks exposed through the repository's own runner. Existing commands can be sufficient.
@@ -37,7 +32,9 @@ Use this reference when:
 - The suite is large, slow, or unclear, and nobody knows which tests are load-bearing.
 - A change needs a verification plan for a language or stack the host skill has not seen.
 
-Do not use it to impose a test framework. Use it to make the existing surface legible and runnable.
+For advice, propose a map and checks without writing or running them. For implementation,
+agree on the checks, files, environment and write boundaries before making changes. Obtain
+explicit permission for new dependencies, CI changes or skill registration.
 
 ## Discover the repository
 
@@ -51,8 +48,8 @@ Read the repository before writing anything. Record what exists, not what you wi
   model-checking, and eval tools. Note the exact command and the config file.
 - **CI:** which jobs run on a change, which run nightly, which run on release, and which are
   required to merge.
-- **Environments:** local, container, staging, production, sandboxes, and the credentials or
-  fixtures needed to run each.
+- **Environments:** local, container, staging, production, sandboxes, required fixtures and
+  access prerequisites. Record variable names, never credential values.
 - **Observability:** logs, metrics, traces, screenshots, videos, and where they are stored.
 - **Deployment:** build, migration, rollout, rollback, and smoke procedure.
 - **Existing tests:** the directories, naming conventions, fixtures, and the tests that are known to
@@ -66,21 +63,22 @@ environment you cannot inspect.
 
 ## Write VERIFICATION.md
 
-Create `VERIFICATION.md` at the repository root unless the project already has a documented
-verification location. Keep it short enough to read and specific enough to run.
+Use the project's existing verification location, otherwise `VERIFICATION.md` at the root.
+Adapt the example to the project's actual commands, owners and required gates. Omit irrelevant
+rows. For a required check with no command, write `missing` and describe the gap.
 
 ```markdown
 # Verification
 
 ## Commands
 
-| Purpose | Command | Runtime | Required to merge |
+| Purpose | Command | Runtime | When required |
 |---|---|---|---|
-| Unit and contract tests | `<the CLI command>` | `<seconds>` | yes |
-| Integration tests | `<the CLI command>` | `<seconds>` | yes |
+| Unit and contract tests | `<the CLI command>` | `<seconds>` | before merge |
+| Integration tests | `<the CLI command>` | `<seconds>` | before merge |
 | Browser or end-to-end | `<the CLI command>` | `<seconds>` | nightly |
 | Smoke against staging | `<the CLI command>` | `<seconds>` | release |
-| Lint and types | `<the CLI command>` | `<seconds>` | yes |
+| Lint and types | `<the CLI command>` | `<seconds>` | before merge |
 
 ## Claim map
 
@@ -96,7 +94,7 @@ verification location. Keep it short enough to read and specific enough to run.
 - CI:
 - Staging:
 - Sandbox providers:
-- Secrets or variables:
+- Required variable names:
 
 ## Known gaps
 
@@ -112,9 +110,6 @@ verification location. Keep it short enough to read and specific enough to run.
 Last reviewed: `<date>`
 ```
 
-Adapt the sections; do not invent commands. If a command does not exist, write `missing` and record
-the gap.
-
 ## Create the verification CLI
 
 Prefer thin CLI entry points over long prose. A command that produces evidence is testable,
@@ -126,7 +121,6 @@ reusable, and cheaper for an agent than a wall of instructions.
   smoke — or a single command with a level argument.
 - Each command must exit nonzero on failure and print where the evidence artifact landed (report
   path, screenshot directory, trace) when one exists.
-- Do not add a new framework or dependency to satisfy this; wrap what already runs.
 - Record commands and prerequisites in `VERIFICATION.md` or its maintained equivalent.
 
 Run each agreed entry point. For a new guard use a broken fixture and a valid neighbor. Inspect
@@ -171,8 +165,8 @@ The skill travels across stacks; the repository's own commands are the source of
 
 ## Keep it current
 
-- Reconcile the map with real checks after incidents, changed contracts, tooling changes or drift.
-- Update the claim map when a requirement, interface, or environment changes.
+- Reconcile the map with real checks after incidents or changes to requirements, interfaces,
+  environments or tooling.
 - Remove claims that no longer matter; do not let the map become a museum.
 - Re-run the CLI commands after a tool or runtime upgrade.
 - Record the evidence location, not just "tests pass".

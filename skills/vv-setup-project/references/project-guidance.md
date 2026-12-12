@@ -1,7 +1,7 @@
 # Where project knowledge lives
 
-Use the project's existing names and precedence. Don't create a file for every row. Update a
-maintained source in place, link to it from the reader's entry point, and check the route.
+Use the project's existing names and precedence. The table is a routing guide, not a list of
+files to create. Propose changes at the maintained source and point readers there.
 
 | Reader's question | Default home if needed | Keep out |
 |---|---|---|
@@ -24,7 +24,8 @@ failure looks like**, **obligation** (mandatory or advisory), **exceptions** and
 Say whether a mandatory rule protects the resulting state or forbids introducing a new violation.
 Do not silently grandfather a safety invariant. An apparent exception needs an authorized source.
 
-Example, only if the owner confirms the contract:
+Example only. Confirm the contract and replace the illustrative references with actual project
+sources before adopting it. If a source or check is missing, record the gap instead of citing it.
 
 ```markdown
 ## Tenant isolation — mandatory final-state invariant

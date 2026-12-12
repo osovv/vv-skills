@@ -12,8 +12,8 @@ investigation, not a merge gate. Don't edit the project, register findings, open
 ## Frame the investigation
 
 1. State the question and pin the snapshot, included surfaces, critical properties and exclusions.
-   For a whole repository, first map the independently testable areas. Cover each or name the
-   skipped ones. Do not silently substitute recent activity for system coverage.
+   If the requested snapshot is unavailable, name the gap instead of substituting the checkout.
+   For a whole repository, map the independently testable areas, not just recent changes.
 2. Read applicable project and package instructions, `REVIEW.md` or its equivalent, domain
    contracts, data boundaries and any verification map. Distinguish adopted policy from examples,
    migration states and accidental precedent. Trace cross-cutting rules across packages.
@@ -23,9 +23,9 @@ investigation, not a merge gate. Don't edit the project, register findings, open
 
 ## Try to falsify the important claims
 
-Choose probes by consequence. These are questions for one investigator by default, not an agent
-per question. Only split explicitly authorized, independent areas with a finite budget. No recursive
-delegation. Deeper work means better counterexamples and evidence.
+Choose probes by consequence. One investigator handles the questions by default. Only delegate
+when explicitly authorized, within a finite budget. Give each investigator the snapshot, assigned
+area, relevant contracts, read-only limits and evidence requirements. No recursive delegation.
 
 - **Trace a user or data path end to end.** What fact must hold for this design to be safe?
   Follow identity, representation, storage, caches, background work and returned results. Test a
@@ -55,9 +55,11 @@ On deep passes, check for uncovered boundaries once after the first findings, no
   failure merely because the same class is known.
 - Group occurrences by mechanism, then look for patterns across groups. Prefer one preventive
   change at the owner (API, type, boundary rule, test or guidance) to many identical fixes.
-- Return coverage and limits, confirmed findings ranked by consequence with locations and
-  evidence, important assumptions checked and cleared, and unproven risks with the next probe.
-  Propose small independent batches with a verification target for each. No quota.
 
-An audit can end with no confirmed defects. Report what that means for the inspected scope.
-Offer registration of actionable unresolved issues separately (`vv-findings` if available).
+## Report
+
+Name the snapshot and account for each area: examined, partly examined or skipped, with limits.
+Rank confirmed findings by consequence and cite the location and evidence. Separate assumptions
+checked and cleared from unproven risks with a next probe. If none were confirmed, say so within
+that coverage. Propose small independent batches with a verification target for each, without a
+quota. Offer registration separately (`vv-findings` if available).

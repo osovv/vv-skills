@@ -5,9 +5,9 @@ description: As the controller, decide whether a specific delivery satisfies the
 
 # Accept a delivery
 
-The controller owns the decision. A reviewer challenges the implementation; a verifier observes
-behavior. Neither a worker's DONE, a reviewer vote nor an empty findings list accepts the task.
-No VV package is required.
+As controller, decide from the original agreement and the current result. A worker's DONE,
+a reviewer vote or an empty findings list is not acceptance. No VV package is required.
+Acceptance alone authorizes no edits, recording, commit, merge or publication.
 
 ## Reconstruct the agreement
 
@@ -27,9 +27,11 @@ No VV package is required.
 1. Map requirement → delivered behavior → observed evidence. Open the artifact or inspect the
    output. Would it distinguish the required result from a plausible wrong one? Compare the
    completion report with the actual delivery; flag omitted requirements and overclaims.
-2. Check that required reviews actually completed and any required approvals apply. If authorized,
-   obtain only missing checks (`vv-review` for change review, `vv-verify` for behavior, or use
-   equivalent project procedures). Do not restart a completed review. No automatic agent panel.
+2. Check that required reviews completed and approvals still apply. If authorized, obtain only
+   missing or invalidated checks. Use `vv-review` for change review and `vv-verify` for behavior
+   when installed, or equivalent project procedures. Don't launch an automatic agent panel.
+   After a correction, revisit the original blockers, fix and material effects. Preserve
+   unaffected conclusions. If an issue persists without a new diagnosis, surface it and stop.
 3. Validate each proposed blocker yourself. Require a violated obligation or a material regression
    caused, worsened or exposed by the change, with a specific comparison, rule or counterexample.
    This includes a first unnecessary duplicate of an existing compatible responsibility. A green
@@ -42,8 +44,8 @@ No VV package is required.
 
 ## Decide and stop
 
-Give the target, one row per obligation (source, evidence, result or gap), validated blockers,
-non-blocking notes/known finding IDs, and one decision:
+Give the target, one row per obligation (source, evidence, result or gap), validated blockers
+and non-blocking notes with any known IDs. Return the first applicable decision to the caller:
 
 - **CHANGES REQUIRED:** a confirmed blocker remains. Name the smallest correction and the
   affected properties to recheck. Keep any outstanding evidence gaps visible.
@@ -52,7 +54,4 @@ non-blocking notes/known finding IDs, and one decision:
 - **ACCEPT:** all obligations are met and no blocker remains. Notes are allowed. Do not claim
   correctness beyond what was checked.
 
-Acceptance alone authorizes no edits, recording, commit, merge or publication. In an authorized
-execution workflow return the decision to that workflow. After corrections, revisit the original
-blockers, the correction and its material effects; preserve unaffected conclusions. If an issue
-persists without a new diagnosis, stop and surface the conflict rather than loop.
+The calling workflow owns any next action.

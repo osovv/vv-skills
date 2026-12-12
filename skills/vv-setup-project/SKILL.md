@@ -11,20 +11,23 @@ a particular host, runner, installed sibling skill or VV plan.
 
 ## 1. Discover before asking
 
-Inspect the repository and current edits. Trace a representative change through its actual
+Start read-only. Identify which parts of setup the user requested. Inspect the repository and
+current edits. Trace a representative change through its actual
 consumers. Find the project's entry instructions, packages, adopted decisions, public contracts,
 review and verification guides, tooling, CI gates, fixtures, and UI conventions if applicable.
-Check how the host discovers scoped instructions and local skills. Respect generated files and
-edit their source instead. Don't inspect private session stores or global config.
+Check how the host discovers scoped instructions and local skills. Identify the maintained sources
+of generated files. Don't inspect private session stores or global config.
 
 Return a short inventory: **area → existing owner → what works → missing protection**. Distinguish
 observed habits, intended policy, transitional code and debt. A second implementation may be a
-problem, not a new convention. For an empty repo, document only agreed decisions and name what
-cannot be exercised yet.
+problem, not a new convention. For an empty repo, report only agreed decisions and what cannot
+be exercised yet. For an assessment-only request, stop here.
 
 ## 2. Establish policy and permission
 
-Ask one unresolved decision at a time, with a concrete example and recommendation:
+Use [project guidance](references/project-guidance.md) to identify the owner of each proposed
+decision. Ask only about unresolved choices in scope, one at a time, with a concrete example and
+recommendation:
 
 - Which failures must never happen? Which contracts or ownership boundaries are mandatory?
 - If two implementations compete, which one should future changes follow? Are there sanctioned
@@ -33,23 +36,22 @@ Ask one unresolved decision at a time, with a concrete example and recommendatio
 - Who may record unresolved findings under `.vv/findings/` and when? Keep review itself read-only.
   If the project opts in, document the write boundary, not a second copy of the ledger.
 
-Skip questions already answered by authoritative sources. Present a scoped proposal: what to
-keep, link, update, create and leave out; checks to implement, their cost and how to validate
-them. Get approval for the write scope. Highlight new dependencies, CI or permission changes
-and local skill registration for explicit approval. Do not silently enable services, schedule
-jobs, modify user configuration or publish anything.
+Present what to keep, link, update, create and leave out. For each new guard, use
+[preventive checks](references/prevention.md) to propose the mechanism, cost and validation cases.
+Stop before writes until the scope is approved. Call out new dependencies, CI or permission changes
+and local skill registration for explicit approval. A setup request alone does not authorize
+enabling services, scheduling jobs, changing user configuration or publishing.
 
 ## 3. Build the approved path
 
-Use [project guidance](references/project-guidance.md) for file ownership and examples. Prefer
-existing equivalents over new names. Keep one authority per decision. Preserve unrelated edits.
+Apply only approved items. Edit maintained sources, not generated outputs. Preserve unrelated
+edits and existing equivalents. Keep one authority per decision.
 
 1. Route agents from the existing entry point to applicable decisions **before** implementation.
    Record review-specific risks and exceptions, not a copy of the universal review procedure.
-2. Pick the most consequential gap. Can a narrower API or type remove the invalid choice?
-   Otherwise add the smallest agreed check in the native toolchain: import restrictions, AST
-   rules, a contract test, an integration fixture or a real user-path probe. See
-   [preventive checks](references/prevention.md). Implement the agreed checks, not just advice.
+2. Implement the agreed protections in the project's toolchain, starting with the most
+   consequential gap. If a narrower API or type would require an unapproved product change,
+   propose it separately rather than widening setup.
 3. Map each claim to its independent expectation, command or procedure, observable result,
    required timing, evidence location, known gap and owner. Wire commands into the existing
    runner and agreed CI boundary. Use `vv-verification` for advanced stack design if available.
@@ -71,5 +73,4 @@ existing equivalents over new names. Keep one authority per decision. Preserve u
   no claim of working setup for that part.
 
 Report the resulting entry points, changes, observed checks, unverified areas and next decision.
-For later drift use `vv-improve-context` or the project's maintenance process. Other VV skills
-must remain usable without setup.
+For later drift use `vv-improve-context` if installed, or the project's maintenance process.

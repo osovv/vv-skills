@@ -18,19 +18,31 @@ or delegate fixes.
    edits. Do not charge a task for earlier work on the branch. For named files without a baseline
    you can assess a contract, not infer when a bug appeared.
 2. Resolve refs to revisions. Read files and callers at those revisions, not a different checkout.
-   If the target is missing, ambiguous or changes during inspection, report what needs resolution.
+   If the target is missing, ambiguous or changes during inspection, stop the affected pass as
+   **INCOMPLETE**. Name the missing input or the revision that changed.
 3. Read applicable project and package instructions, `REVIEW.md` or its equivalent, and the
    contracts they point to. Check cross-cutting invariants by behavior, not just file globs.
    A change to a shared cache may affect tenant isolation. Don't let a patch silently waive the
    rule it is being assessed against.
 
-Use one reviewer by default. Lenses are questions, not agents. For required or requested
-independence, the controller gives a fresh read-only reviewer the comparison, contract, applicable
-rules, requested checks, prior findings if any and output below. An assigned reviewer works
-directly, never spawns reviewers or re-invokes this skill. Label in-session review honestly; it
-cannot replace required independence. Honor additional explicitly required passes.
+Use one reviewer by default. Lenses are questions, not agents. Honor additional required passes.
+For independent review the controller supplies the pinned comparison, contract, applicable rules,
+pass type, checks and [output format](#output) to a fresh read-only reviewer. Include prior
+findings and the last reviewed revision for a correction. The assigned reviewer works directly:
+no nested reviewers or recursive skill calls. Label in-session review honestly; it cannot replace
+required independence.
 
-## Initial review
+## Choose the pass before inspecting the code
+
+- **Initial review:** use the [initial checks](#initial-checks) within the requested scope.
+- **Re-review:** skip the initial checks. If the earlier findings or reviewed revision are
+  missing, request them and report **INCOMPLETE**. Otherwise check each previous blocker by ID:
+  fixed, still present, or unverified, with evidence. Inspect only the delta since that review
+  and its material effects on consumers. Only a surviving blocker or a regression caused by
+  the correction can request another fix here. Surface new evidence contradicting a mandatory
+  gate to the controller immediately. Notes never renew the loop.
+
+## Initial checks
 
 Keep spec and code results distinguishable. Cover both for a comprehensive review; honor a
 narrower request. Do not invent a spec when none was supplied.
@@ -50,9 +62,7 @@ narrower request. Do not invent a spec when none was supplied.
   violation cite the governing rule and offending location. Distinguish conventions from
   requirements; don't repeat mechanical diagnostics without adding impact or a missing check.
 
-For deep review or high-risk paths, use [failure probes](references/failure-probes.md). Spend
-more effort testing assumptions, not multiplying reviewers. For a correction, use the narrower
-procedure below **instead** of an initial pass.
+For deep review or high-risk paths, use [failure probes](references/failure-probes.md).
 
 ## Test each candidate
 
@@ -67,17 +77,10 @@ code path. An uncertain trigger goes under open questions with a discriminating 
 - **Note:** a concrete, worthwhile but non-blocking improvement. Omit taste and unrelated old
   defects. Escalate serious pre-existing hazards separately, without assigning the fix to this PR.
   An explicit safety gate on the resulting state still applies regardless of age.
-- **Known:** after independent discovery, compare with relevant `.vv/findings/` entries by rule,
-  symbol and mechanism. Reference an unchanged ID rather than repeating the note. A new copy,
-  wider exposure or different mechanism needs fresh assessment; a prior note is not a waiver.
 
-## Re-review
-
-Ask for the earlier findings and reviewed revision if absent. Do not silently restart. Answer
-each prior blocker by ID: fixed, still present, or unverified, with evidence. Inspect just the
-correction since that revision and its material effects. Only unresolved blockers and regressions
-caused by the correction can request another fix here. Surface any new evidence contradicting a
-mandatory gate to the controller immediately; don't start a new audit. Notes never renew the loop.
+After classification, match relevant `.vv/findings/` records by rule, symbol and mechanism.
+For an unchanged note, cite its existing ID once. A new copy, wider exposure or different
+mechanism needs fresh assessment. A known record never waives a blocker.
 
 ## Output
 
@@ -89,7 +92,11 @@ don't renumber surviving issues or reuse a closed ID. Cite any persistent `RF-�
 evidence or rule; smallest fix direction and how to verify it.`
 
 End with scope, reviewer independence, coverage, open questions and missing checks. Give each
-requested pass a verdict: **FAIL** for confirmed blockers, **PASS** for completed review without
-blockers (notes allowed), **INCOMPLETE** for missing, failed, cancelled or materially obstructed
-review. Preserve known blockers even if incomplete. No findings means none found within scope,
-not proof of correctness. Stop before fixes.
+requested pass the first applicable verdict:
+
+1. **INCOMPLETE** — the review was missing, cancelled, failed to run or materially obstructed,
+   including a prior blocker that could not be rechecked. Still report any confirmed blockers.
+2. **FAIL** — the completed review found a blocker.
+3. **PASS** — the review completed without blockers. Notes are allowed.
+
+No findings means none found within scope, not proof of correctness. Stop before fixes.

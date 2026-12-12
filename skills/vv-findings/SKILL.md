@@ -5,26 +5,30 @@ description: Record, reconcile, group or close confirmed review and audit findin
 
 # Maintain unresolved findings
 
-Keep a shared set of **current problems**, not a transcript, task tracker, policy document or
-second Git history. Work from supplied findings or existing records. Listing, matching and triage
-are read-only. Only the controller or a designated maintainer with authorization to update the
-ledger writes records. Review and audit alone never grant it.
+Keep confirmed, unresolved problems in `.vv/findings/`. Identify the target branch and revision
+before matching supplied findings or existing records. An unmerged change is not on the default
+branch just because a review mentions it.
 
-## Record
+- **List, match or triage:** inspect and report only. Return proposed edits as **not saved**.
+- **Record, defer or close:** only the controller or a designated maintainer with ledger write
+  permission may apply the requested changes. Review and audit alone never grant permission.
+  If a write is not authorized or possible, report the proposed change as **not saved**.
+
+## Match before creating a record
 
 1. Check the current tree and relevant project decisions. Confirm the location, mechanism,
    consequence and evidence. Keep concrete, actionable debt that survives the delivery, not
    speculation, preferences, transient failures or blockers already fixed. Never defer a mandatory
-   gate just by recording it. Don't infer that an unmerged change is on the default branch.
+   gate just by recording it.
 2. Search `.vv/findings/*.md` by rule, domain, symbol, aliases and mechanism, including moved
    code. Match the same underlying problem, not an identical line number or wording. If already
-   known, reuse its ID. Update evidence or affected sites only for a material change. Group
-   distinct occurrences of a class without treating one as permission for another.
-3. When authorized, create one Markdown file per distinct problem in `.vv/findings/` on the
-   relevant branch. Use `<short-slug>-<random-id>.md` with a fresh 12-hex suffix, check for
-   collisions, never overwrite, and keep the ID stable across edits. No shared counter, generated
-   index or archive. Check the path isn't ignored; never force-add or change ignore rules silently.
-   If writes aren't authorized or possible, return proposed records marked **not saved**.
+   known, reuse its ID. Only a material change warrants updating evidence or affected sites.
+   Group distinct occurrences of a class without treating one as permission for another.
+3. For each new problem, use one `<short-slug>-<suffix>.md` file. Generate a fresh 12-hex
+   suffix and use **the same suffix** in `RF-<suffix>`. Check both path and ID for collisions.
+   Keep the ID stable; a report-local ID such as `F2` belongs in `origin`, not `id`. No shared
+   counter, generated index or archive. Never overwrite, force-add ignored paths or silently
+   change ignore rules.
 
 Example record (illustrative values, not defaults):
 
@@ -51,9 +55,9 @@ data out of Git. Use the project's private reporting route for sensitive issues.
 
 ## Reconcile
 
-- Recheck records against the selected current revision, not just the original diff. A moved
-  symbol, missing grep hit, quiet reviewer or absent test does not mean resolved. Keep an
-  inconclusive record open and say what is missing.
+- Recheck records against the selected revision, not just the original diff. A moved symbol,
+  missing grep hit, quiet reviewer or absent test does not mean resolved. If inconclusive,
+  preserve the record and its status and say what is missing.
 - `open` means confirmed and outstanding. `deferred` requires an owner decision, reason and
   revisit condition in the body. Reassess when impact, reachability, policy or that condition
   changes. No record waives a new violation.

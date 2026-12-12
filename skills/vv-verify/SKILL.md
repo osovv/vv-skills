@@ -8,11 +8,13 @@ description: Verify one change or deliverable against observable claims. Run the
 Prove or disprove specific properties of a named revision. Do not fix the product, weaken checks,
 bootstrap tooling or declare acceptance. This works with a task, a PR, a spec or a user request.
 
-1. **Fix the subject.** Record revision, relevant working changes, build, environment and fixtures.
+1. **Identify the subject.** Record revision, relevant working changes, build, environment and
+   fixtures. Confirm the artifact you can exercise comes from that state, not a different build.
    List the promised behavior, behavior to preserve, applicable project invariants and material
    questions raised by review. Check `REVIEW.md` or the project's equivalent for rules triggered
-   by effects outside the changed package. Use the actual requirement as the oracle, not the implementation,
-   an agent's report, or a stale snapshot. Surface conflicting expectations before judging them.
+   by effects outside the changed package. Derive expected results from the requirement, not the
+   implementation, an agent's report or a stale snapshot. If expectations conflict, identify
+   the disputed property and ask for resolution before judging it.
 2. **Choose a discriminating check per claim.** Read `VERIFICATION.md` or the project's equivalent,
    relevant instructions, CI and tests. Without a map discover the real commands; do not invent
    them. Keep required checks. Choose the cheapest additional experiment that reaches the risk:
@@ -39,8 +41,13 @@ bootstrap tooling or declare acceptance. This works with a task, a PR, a spec or
 
 ## Return evidence, not a test count
 
-For each claim give the source, expected property, exact command or interaction, observed values,
-inspectable artifact or concise sanitized output, and remaining gaps. Mark **demonstrated**,
-**contradicted**, or **inconclusive**. Separate failed setup from a failed product assertion.
-State the narrowest next experiment for unresolved claims. A green unrelated suite, a skipped
-required case and an unexamined screenshot do not count as evidence.
+Account for every claim, including skipped ones. Give its source, expected property, exact command
+or interaction, observed values, inspectable artifact or concise sanitized output, and limits.
+Distinguish a proposed experiment from a run. Classify each claim:
+
+- **Demonstrated:** the check reached the target behavior, matched the expected result and
+  distinguished it from the bad case.
+- **Contradicted:** the observation on the correct target violates the expected property.
+- **Inconclusive:** the target, expectation or evidence is insufficient. Name the missing input or
+  smallest next experiment. A setup failure isn't a product failure; a green unrelated suite
+  isn't a pass.
