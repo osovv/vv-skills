@@ -102,6 +102,11 @@ Before creating a new helper, component, type, query or dependency, search by be
 consumer. Reuse an existing compatible owner. If boundaries or semantics prevent reuse, explain
 why; don't create another example of a legacy workaround. Pass this context to any worker.
 
+Where the contract leaves implementation open, start with a direct procedure in the project's
+idiom. Keep private working data local. Add a boundary only for a concrete responsibility or
+guarantee, not to meet a size target or make mocking convenient. For a consequential choice,
+consult `vv-codebase-design` if available. A design preference cannot amend an approved plan.
+
 ### Direct execution (default)
 
 Use this workflow when the user chose direct execution. Write code yourself in the current session;

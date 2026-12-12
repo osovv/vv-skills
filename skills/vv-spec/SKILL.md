@@ -41,6 +41,10 @@ You do all analysis, architecture, and synthesis yourself.
    - While walking components and data flow, capture the material properties that must be preserved
      — existing behavior, contracts, and consumers the change must not break — so testing and error
      handling can demand their verification instead of covering only the new happy path.
+   - Distinguish domain requirements from implementation preferences. Establish which facts can
+     coexist, which transitions are forbidden and what a failed operation may already have done.
+     For a real design fork, compare against the simplest direct path; consult `vv-codebase-design`
+     if installed. Don't turn its defaults into requirements or delegate the interview.
 7. Capture verification intent while designing, as the testing rule in [Rules](#rules) requires, and
    when installed, use the oracle and evidence vocabulary of the sibling skill `vv-verification`
    (its `references/oracles.md` and `references/evidence.md`) rather than inventing a second
@@ -123,6 +127,8 @@ You do all analysis, architecture, and synthesis yourself.
 
 ### Component identity
 
+- A component names a responsibility, not a required class, interface, layer or new file. One
+  existing operation can be the only component. Don't split its steps to populate the template.
 - Give each component a heading with a unique, stable ID and a readable name, for example
   `### C-01: Cache store`. Describe its responsibility.
 - List dependencies by ID, for example `**Depends on:** C-02, C-03`, or write `None`.

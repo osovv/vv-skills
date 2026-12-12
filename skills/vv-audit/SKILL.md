@@ -40,6 +40,10 @@ read-only limits and evidence requirements. No recursive delegation.
   which independent sites would have to agree? Check diverging defaults, bypasses, ownership
   cycles and obsolete examples a future contributor could copy. Distinguish compatible reuse
   from superficially similar contracts.
+- **Simulate a change.** Trace one real operation and a close variation. Identify knowledge
+  scattered across callers, writable copies that can drift and effects whose ordering is
+  implicit. Compare keeping, removing or adding a boundary. Use `vv-codebase-design` if
+  available. Report concrete costs or failures, not departures from a preferred paradigm.
 - **Challenge the checks.** Which plausible failure would still leave CI green? Examine what the
   tests actually observe. Look for an independent oracle or a known failing case.
 

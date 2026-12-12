@@ -38,13 +38,18 @@ live in the tree. Use `git log -p -- .vv/findings/` for the history, including c
 | Skill | What it does |
 | --- | --- |
 | [vv-setup-project](skills/vv-setup-project/SKILL.md) | Discovers existing conventions, agrees on missing protections, then builds and exercises the approved checks and guidance. |
-| [vv-codebase-design](skills/vv-codebase-design/SKILL.md) | Designs discoverable APIs, ownership boundaries and safe migrations so future changes reuse the right implementation. |
+| [vv-codebase-design](skills/vv-codebase-design/SKILL.md) | Compares a direct procedure with alternatives for domain models, state, effects, queries, modules and reuse. Keeping the current design can be the right answer. |
 | [vv-verification](skills/vv-verification/SKILL.md) | Designs checks and oracles, or [builds a verification stack](skills/vv-verification/references/create-your-verification-stack.md) with runnable commands and a claim map. |
 | [vv-improve-context](skills/vv-improve-context/SKILL.md) | Detects drift in project guidance and moves recurring mechanical rules into checks with approval. |
 
 Setup adapts to existing project files. `REVIEW.md` describes local risks and rules;
 `VERIFICATION.md` maps claims to checks. Use existing equivalents where available. Local
 skills, UI guidance and architecture notes are optional, not a generated directory structure.
+
+For design, start with a concrete decision: “Does this import need to be split? Who can
+observe the mutations?” VV favors readable procedures, private working data and explicit
+effects. These are defaults, not gates. Project contracts take precedence. The
+[design notes](skills/vv-codebase-design/references/sources.md) explain the trade-offs.
 
 ## Planning, delivery and communication
 

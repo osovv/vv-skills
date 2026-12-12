@@ -1,65 +1,70 @@
 ---
 name: vv-codebase-design
-description: Design or reshape a codebase so the intended implementation is easy to discover and reuse. Use for ownership, module boundaries, competing APIs, invariants and migration paths, not visual design or a PR verdict.
+description: Design or simplify code around a real change. Use for domain models, state ownership, procedures and effects, queries, reactive dataflow, module boundaries, API reuse and migrations. Not visual design or a PR verdict.
 ---
 
 # Design for the next change
 
-Start with a change someone will actually make. What will a new contributor or agent find first,
-what example will they copy, and which mistakes does the current shape make easy? Return a
-proposal unless implementation is explicitly authorized. Treat the alternatives below as design
-choices, not permission to move callers or remove APIs.
+Make the intended operation easy to follow, hard to misuse and easy to find next time.
+Return a proposal unless implementation is explicitly authorized. Keep the caller's scope:
+design advice is not permission to refactor, introduce dependencies or change public contracts.
 
-## Find the decision owner
+## What takes precedence
 
-1. Pick a representative task and one adjacent variation. Name the decision each caller needs
-   and which module owns it, if any. Start from the entry points a newcomer
-   would use: domain vocabulary, callers, public exports, examples and tests. Trace the decision
-   to its owner, including data, defaults, errors, lifecycle and the boundaries it crosses.
-2. Read applicable project and package decisions. Separate supported paths, temporary migration
-   seams and accidental precedent. Frequency alone cannot establish policy. Resolve genuine domain
-   ambiguity with the maintainer before choosing between incompatible contracts.
-3. Before proposing a new helper, component, dependency or service, search for the responsibility
-   under other names. Compare contracts and dependency direction. Ask: if the rule changes,
-   **which implementations must change together for the same reason?**
+- **Obligations:** preserve the agreed behavior, safety invariants and applicable project rules.
+  Check domain decisions, real consumers and supported examples. A repeated workaround isn't
+  policy. If two interpretations change behavior, check the contract and callers first. Ask
+  the owner about unresolved business decisions before choosing a design.
+- **Defaults:** when the choice is open, prefer a direct procedure for a sequence, values and
+  functions for decisions, and derivation for relationships. Use the language's own idioms;
+  don't introduce a runtime or DSL just to emulate another language. A project's established
+  model or a concrete trade-off can justify a different choice.
+- **Heuristics:** a long procedure, a short wrapper or similar code is a reason to investigate,
+  never a verdict. Don't turn a preference into a project rule or review blocker.
 
-## Compare the smallest alternatives
+## Work from a change, not a target architecture
 
-- **Reuse** the existing public operation if its contract fits. Improve its name, location,
-  export or example if consumers couldn't find it. Don't leave a competing implementation as
-  the easiest example to copy.
-- **Extend the owner** if the new case shares the same invariant. Keep the decision and the
-  state needed to enforce it together. Prefer a small public operation over making every caller
-  coordinate validation, storage and cleanup in the right order.
-- **Separate** concepts with different authorities, failure modes or reasons to change. Don't
-  centralize similar syntax behind a flag-heavy abstraction or create an import cycle for DRY.
-  Add a boundary only for a demonstrated need, not a speculative next consumer.
-- **Retire** a competing path by identifying consumers (including external and stored formats),
-  migrating callers, updating examples, verifying compatibility, then removing the obsolete path
-  when permitted. For temporary coexistence name the owner, allowed uses and exit condition.
-  Never delete an API on the strength of an empty symbol search.
+1. Pick the requested operation and a nearby case that might need a different answer. Trace
+   both from a caller's vocabulary to the code, data and tests. Identify the rule that must
+   hold, who owns it and which effects are visible. For new work, label proposed behavior.
+2. Read the simplest version in execution order. Keep a coherent procedure intact. Local
+   mutation of privately owned working data is often clearest. Look for aliases, shared
+   writers and hidden I/O before calling it local. Separate a decision from its effects when
+   doing so removes a real burden, not to manufacture layers.
+3. Before creating a second path, search for the responsibility under other names. If a
+   supported operation already fits the same contract and boundary, reuse it **on the first
+   opportunity**. Extend its owner for a shared invariant. Keep independently changing concepts
+   separate even if their current implementations look identical.
+4. Compare the direct path (including doing nothing) with the closest viable alternative.
+   Simulate a real rule change. Which callers must now understand or coordinate more? Which
+   mistakes become impossible? If an abstraction hides no decision, compare the caller without it.
 
-## Make the supported path the easy path
+## Go deeper only at the relevant decision
 
-Choose the strongest practical protection for each important decision. Prefer construction that
-excludes invalid states, then types, constrained exports, dependency rules, executable checks
-and targeted guidance for what still needs judgment. Keep the error message actionable: name the
-allowed operation. Don't add a second config, wrapper or guide when the owner can do the job.
+Read only the guides needed for the decision. These are not required passes, new project files
+or assignments for other agents.
 
-Example: a report needs currency display. If the money module already defines rounding, units
-and locale, use its formatter. A file interchange format may instead require exact minor units,
-independent of locale. Share the money representation, not the presentation contract. A rule
-against new display formatters must allow the owner and unrelated numeric formatting.
+| Question | Guide |
+|---|---|
+| What makes this operation hard to understand or change? | [Complexity](references/complexity.md) |
+| Which facts coexist, which states exclude each other, and who defines them? | [Domain modeling](references/domain-modeling.md) |
+| Is mutation private? Can a snapshot go stale? | [State and time](references/state-and-time.md) |
+| Where do decisions, effects, failure and retries meet? | [Procedures and effects](references/procedures-and-effects.md) |
+| Should a caller reuse, extend, separate or remove an interface? | [Modules and boundaries](references/modules-and-boundaries.md) |
+| What query runs, and what commits together? | [Data access](references/data-access.md) |
+| Is this a derived value, editable state, event or effect? | [Reactive dataflow](references/reactive-dataflow.md) |
+| How can we simplify or retire a path without changing behavior? | [Refactoring](references/refactoring.md) |
+| What example will the next contributor find and copy? | [Designing for agents](references/agent-friendly-design.md) |
 
-## Demonstrate the design
+For rationale and influences, see [design notes](references/sources.md). No external reading
+is needed to use the skill.
 
-Walk the original task and the neighboring case through the proposed API. What must a caller
-know, what can no longer go wrong, and what remains a runtime obligation? Show how to catch the
-undesired alternative **and** accept the valid neighbor. If implementing, run those checks, verify
-real consumers and search again for stale examples. Distinguish predictions from observations.
+## Show the decision
 
-Return the current and proposed owner, the evidence for the choice and the trade-off against the
-closest alternative. If the current path already fits both cases, recommend keeping it. For a
-change, describe migration order, compatibility risks and how to verify both cases. Recommend
-documentation only for a durable boundary or rationale the code cannot express. No class
-inventory, mandatory architecture file or broad rewrite as a side effect of design.
+Name the owner and recommendation, including **keep as is** when justified. Show the real
+caller or a small example, what the alternative costs and what evidence would reverse the
+choice. Walk both cases: reject the mistake, preserve the valid neighbor. For a migration,
+include consumers, compatibility and exit criteria. Keep the answer proportional to the change.
+
+If implementing, exercise the affected behavior and report actual observations separately from
+predictions and remaining gaps. Don't declare a design proven by a sketch or a passing build.

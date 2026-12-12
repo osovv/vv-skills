@@ -58,6 +58,10 @@ narrower request. Do not invent a spec when none was supplied.
   and lifecycle. An unnecessary **first** duplicate of an accessible, compatible implementation
   blocks even if tests pass. Cite both implementations and the safe reuse path. Similar syntax
   across distinct domains or a justified migration seam is not enough.
+- **Complexity:** what must a caller now know or keep synchronized? Trace any new hidden I/O,
+  shared writes, competing state or forwarding layers to a concrete consequence. A clear long
+  procedure, a privately mutated accumulator or an established project idiom is not a defect.
+  If useful, consult `vv-codebase-design` for a counterexample, not a new acceptance criterion.
 - **Policy:** identify which mandatory invariants apply and what protects them. For a rule
   violation cite the governing rule and offending location. Distinguish conventions from
   requirements; don't repeat mechanical diagnostics without adding impact or a missing check.

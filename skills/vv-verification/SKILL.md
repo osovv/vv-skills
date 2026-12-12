@@ -41,6 +41,10 @@ needed for the current claim.
    - Choose the level where the risk arises: unit for pure logic, contract for a module boundary,
      integration for real collaboration, browser or end-to-end for a user path, smoke for deployment
      and environment, property or model for a quantified claim.
+   - Test observable behavior through a supported boundary. Don't prescribe new production
+     interfaces solely to mock private steps. If a real rule is entangled with infrastructure,
+     compare the cost of a boundary test with isolating the decision (`vv-codebase-design` if
+     available). A proposed redesign needs separate authorization.
    - Do not present a green general check as evidence for a risk it cannot reach.
 5. **Choose controls.** Specify a known bad case, the precise reason it should fail and a valid
    neighbor that must still pass. For state machines, concurrency, protocols, permissions, money

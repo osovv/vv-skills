@@ -26,8 +26,9 @@ be exercised yet. For an assessment-only request, stop here.
 ## 2. Establish policy and permission
 
 Use [project guidance](references/project-guidance.md) to identify the owner of each proposed
-decision. Ask only about unresolved choices in scope, one at a time, with a concrete example and
-recommendation:
+decision. For competing implementations, consult `vv-codebase-design` if available. Distinguish
+an adopted invariant from a design preference: don't turn the latter into a blocking check.
+Ask only about unresolved choices in scope, one at a time, with a concrete example and recommendation:
 
 - Which failures must never happen? Which contracts or ownership boundaries are mandatory?
 - If two implementations compete, which one should future changes follow? Are there sanctioned

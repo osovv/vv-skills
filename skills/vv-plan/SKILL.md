@@ -31,6 +31,9 @@ verify it. Leave the full implementation to the implementer.
 - Before proposing a new implementation, search by domain behavior and actual consumers. Identify
   the owner, API or component to reuse. If none fits, name the missing capability, incompatible
   contract or boundary. Don't treat repeated legacy code as precedent.
+- Keep a coherent operation together. Split tasks for independently verifiable outcomes or real
+  dependencies, not one task per helper. When the spec leaves a design choice open, compare the
+  direct implementation with the proposed abstraction. Use `vv-codebase-design` if available.
 - Check applicable project and package rules (`REVIEW.md` or equivalent) and verification
   guidance. Trace cross-cutting invariants beyond the files to edit. If a mandatory rule conflicts
   with the approved spec, surface both sources and stop for resolution. Don't plan a bypass.
@@ -52,10 +55,11 @@ For each task:
    list every allowed file, including the primary file, under **Write scope**.
 2. Start the task at `pending`. Task states (`pending`, `in_progress`, `done`, `skipped`) are
    separate from the document status.
-3. Describe the contract in full. Use fenced code for signatures, constants, configuration,
-   or a small algorithm when it defines the behavior. Include constructors, type parameters,
-   return types, and fields that define state. Put JSDoc-style behavior comments before
-   functions, methods, and types. Do not copy a full implementation.
+3. Describe the contract in full: inputs, results, material state changes, errors and effects.
+   Where exact syntax matters, give fenced signatures, constants, configuration or a small
+   algorithm in the project's idiom. Include constructors, type parameters, return types and
+   state fields when they define the contract. Don't invent interfaces or require a foreign
+   documentation style to fill out the plan. Do not copy a full implementation.
 4. Give each acceptance criterion its own bullet. Include affected mandatory invariants and
    preserved behavior. Identify the property and its oracle: what observable result distinguishes
    correct behavior from a bug? Cover success, failure, edges, boundaries and concurrency
