@@ -5,23 +5,15 @@ description: Use when the user explicitly asks to execute a VV plan. Check the a
 
 # Execute an approved plan
 
-Execute an approved `.vv/specs/<id>/plan.md`: first check the plan, then execute
-its tasks in dependency order with verification and commits.
+The controller owns acceptance in both delivery modes. Use the host's available agents
+and model settings. If requested delegation or required independent review is unavailable,
+stop before edits and ask for a supported arrangement. Self-review isn't independent.
+Use English for execution output unless requested otherwise and the user's language in dialogue.
 
-The controller owns acceptance in both delivery modes. Use the host's available agents, not
-assumed agent names. If requested delegation or mandatory independent review is unavailable,
-stop and request a supported arrangement before edits. Never count self-review as independent.
+## Validate the plan
 
-## Workflow
-
-### Preparation
-
-#### Load the plan
-
-Read `plan.md` and the sibling `spec.md` in full. If `design-context.md` exists, tell reviewers
-it is available as background. Only the spec defines requirements.
-
-#### Validate the plan
+Read `.vv/specs/<id>/plan.md` and its sibling `spec.md` in full. Only the spec defines
+requirements. Tell reviewers about `design-context.md` if present; it's background.
 
 Before any writes or delegation, check the following:
 
@@ -41,55 +33,24 @@ Before any writes or delegation, check the following:
 On failure, stop and explain the issue with file and line numbers where available. Never infer
 approval or silently convert, repair, or downgrade an approved plan.
 
-#### Assess complexity
-
-Assess the plan after validation and before implementation. Task count is only a weak signal: 10-15
-small, localized, clear tasks can still suit direct execution, while a 2-3 task plan can benefit
-from requested delegation if it is risky or cross-cutting.
-
-Consider:
-
-- total task count and whether tasks are small/mechanical or broad/ambiguous
-- number of target files and whether changes stay localized
-- dependency graph shape and coupling between tasks
-- whether public APIs, package exports, CLI behavior, setup flow, config locations, persistence,
-  security, migrations, or user data handling change
-- clarity and verifiability of acceptance criteria
-- whether the plan requires architectural decisions, broad refactors, or integration-heavy
-  coordination
-
-Recommend direct execution when tasks are clear, localized, mechanically verifiable, and low-risk
-even if there are many small tasks.
-
-Recommend requested native delegation when tasks are ambiguous, high-risk, cross module boundaries,
-affect public/setup/config/security/persistence behavior, or the user wants isolated implementation
-and independent review.
-
-Delegation is not a token-saving trick: you still read the material changed code and evidence before
-accepting the result.
-
-#### Confirm delivery
+## Confirm delivery
 
 Confirm that the user's authorization and repository policy allow the planned commits and archival.
 If not, stop and resolve the boundary before execution. Never stage unrelated changes or push
 without authorization.
 
-Resolve delivery once, before edits, worker dispatch or implementation commands:
+Assess risk, coupling and verifiability, not just task count. Recommend direct work for
+clear, local, low-risk tasks. Consider delegation for ambiguity, cross-module coordination,
+public interfaces, setup, security, persistence or isolated implementation.
 
-- Reuse the user's choice for this run or a compatible agreed `**Execution:** inline` in the
-  plan. An independent review request is not a request to delegate implementation.
-- If neither is available, recommend a mode and ask once. Direct execution is the default
-  recommendation for bounded work, not permission to skip confirmation. Native delegation
-  requires an explicit request and host support.
-- If the choice conflicts with the approved plan, stop for resolution before proceeding.
-  Do not silently switch policy or repeat a settled question.
+Before edits, dispatch or implementation commands, reuse the user's choice or a compatible
+agreed `**Execution:** inline`. Otherwise recommend a mode and ask once. Delegation requires
+an explicit request and host support; independent review doesn't authorize it. Stop on
+conflict with the plan. Never silently switch modes.
 
-#### Track tasks
+## Delivery contract (both modes)
 
-List task IDs in dependency order and track their status. Use the host's todo tool if available;
-otherwise keep a compact list in the session.
-
-### Delivery contract (both modes)
+Track task IDs and status in dependency order using the host's todo tool or a session list.
 
 Before each task or wave, pin its starting revision and any existing working edits. Read the
 complete task sections, including nested headings and fenced code. Extract the outcome,
@@ -107,78 +68,33 @@ idiom. Keep private working data local. Add a boundary only for a concrete respo
 guarantee, not to meet a size target or make mocking convenient. For a consequential choice,
 consult `vv-codebase-design` if available. A design preference cannot amend an approved plan.
 
-### Direct execution (default)
+### Direct execution
 
-Use this workflow when the user chose direct execution. Write code yourself in the current session;
-the plan still governs task order, verification, required reviews, and commits.
+Implement in this session only while the work is clear, bounded and low-risk. Read targets,
+contracts, relevant consumers and tests before editing. Make the smallest correct change
+following local instructions, semantic markup and patterns.
 
-#### Prepare context
-
-Read the target file and any directly relevant local contracts, tests, or surrounding implementation
-before editing. Keep context bounded to the current task or wave.
-
-#### Implement
-
-Apply the smallest correct change that satisfies the task contract and acceptance criteria. Follow
-repository instructions, semantic markup rules, and existing patterns. If scope expands beyond the
-assessed complexity, stop and reroute instead of continuing speculatively.
-
-Apply [Review, verify and accept](#review-verify-and-accept-both-modes) yourself. Correct only
-validated blockers within the agreed write scope. After acceptance follow the shared commit step.
-
-#### When to stop and reroute
-
-Direct execution is allowed only while the work remains clear, bounded, and low-risk. Stop and ask
-the user whether to switch to requested native delegation when:
-
-- the implementation crosses unexpected module or architecture boundaries
-- public API, CLI behavior, package exports, setup flow, config locations, persistence, security,
-  migrations, or user data handling become materially affected and were not already part of the
-  assessment
-- acceptance criteria are ambiguous or incomplete
-- verification fails without a clear local cause
-- repeated direct attempts do not converge
+Stop and ask whether to switch to delegation if scope expands, a new module, architecture,
+public API, export, CLI, setup, config, persistence, migration, security or user-data risk
+emerges, criteria are unclear, verification fails without a local diagnosis or attempts
+stop converging.
 
 ### Requested native delegation
 
-Use this workflow only when the user explicitly requested delegation. Implementation ownership
-belongs to workers; architecture, important code reading, acceptance decisions, and final synthesis
-stay in this session.
+Only for this mode, read [worker handoff](references/delegation.md) before dispatch.
+Workers implement. Keep architecture, code inspection, evidence checks, acceptance and
+final synthesis here. `DONE` isn't acceptance.
 
-#### Dispatch a task
+## Review, verify and accept (both modes)
 
-For the next dependency-ready task, give one implementation worker a self-contained subagent call.
-Assume a fresh context. Include the working directory, pinned starting state and the following:
+These are separate decisions, not three mandatory agents. Use the procedure below.
+Use available named skills for a requested pass or when a decision needs more detail; don't
+reload instructions already in context. Honor every check and independent pass due under
+the plan, user request or project policy.
 
-- **Goal:** task ID, component, and outcome from the spec and plan.
-- **Contract:** include the task's full contract and preserve any fenced code.
-- **Acceptance:** list each criterion, applicable invariant and required check.
-- **Dependencies:** identify affected consumers and a diagnostic scenario for the property at risk.
-- **Verification:** run the specified checks and compare the results with each criterion.
-- **Write scope:** include the task's declared files, restrictions and exclusions.
-- **Return:** report status, changed files, evidence per criterion and unresolved concerns.
-  If blocked or missing context, name the obstacle or decision needed and stop.
-
-The worker completes its own local edit, test, and fix cycle before reporting; do not interrupt it
-mid-cycle. One active implementation worker is the default.
-
-#### Handle the report
-
-Read the worker's ordinary report:
-
-- **DONE:** read the changed code and inspect the evidence yourself. A completed attempt is
-  not acceptance.
-- **DONE_WITH_CONCERNS:** check the concerns against the contract before classifying them.
-  An observation alone is not a request for another implementation pass.
-- **NEEDS_CONTEXT or BLOCKED:** a hard stop. Do not re-dispatch the unchanged stopped worker.
-  Diagnose the stop from the report and the changed code, then return to the user for an explicit
-  decision (fresh dispatch with the missing context, a different approach, or a plan change).
-
-### Review, verify and accept (both modes)
-
-These are separate decisions, not three mandatory agents. Use the named skills when available
-or follow the procedure here. The controller owns acceptance. Honor every check and independent
-pass due under the plan, user request or project policy.
+A worker or reviewer returning `NEEDS_CONTEXT` or `BLOCKED` is a hard stop: diagnose
+from the report and changed code, don't redispatch unchanged, and ask the user for an
+explicit decision. Never count a failed, missing or cancelled review as approval.
 
 1. **Review (`vv-review`).** Inspect the actual delta against the task and preserved contracts.
    For independent review give a fresh read-only reviewer the base, candidate, scope, criteria,
@@ -205,14 +121,15 @@ pass due under the plan, user request or project policy.
    - **ACCEPT:** all criteria are met, required passes obtained and no blocker remains. Notes
      are allowed. Proceed to [commit](#commit).
 
-#### Converge after a correction
+### Converge after a correction
 
 Respect stricter limits. Allow at most two automatic correction rounds per unit, each with a
 specific diagnosis. If the same issue persists without a new diagnosis, requirements conflict,
 the fix needs wider scope or the budget runs out with blockers open, stop and surface the
 unresolved facts for a decision. A limit never means acceptance.
 
-Correct locally in direct mode. In delegated mode preserve the original assignment's contract,
+Correct only validated blockers within the agreed write scope. In direct mode fix locally.
+In delegated mode preserve the original assignment's contract,
 scope and restrictions. Give the worker the current revision and only the validated blockers as
 correction work, not the entire report. For each include its stable ID, location, violated
 contract, trigger or evidence, smallest correction and verification target.
@@ -225,20 +142,24 @@ Carry unresolved notes across rounds; omission in a scoped re-review doesn't clo
 Return new evidence of an unmet obligation to the controller. Repeat the
 [acceptance decision](#review-verify-and-accept-both-modes) on the current result.
 
-#### Commit
+### Commit
 
 After acceptance, reconcile confirmed outstanding notes via `vv-findings` only if installed and
 explicitly authorized to write `.vv/findings/` within scope. Otherwise report unsaved notes.
 Check ledger edits under applicable rules; they don't by themselves reopen product review.
 
-Commit only the unit's authorized changes. Mark the task done in the plan after
-the commit (or an allowed Git skip with a warning) and continue in dependency order.
+Commit only authorized changes per task, or per wave for planned waves or tightly coupled
+small tasks. Never collapse multiple waves into one final commit. Follow repository rules
+and `git log --oneline -10`. Put business references in the subject only by convention;
+otherwise use the body or footer. Omit internal T-NNN task IDs.
 
-### Closing (both deliveries)
+Stop on commit failure. Mark the task done in the plan only after committing or an allowed
+skip with a warning if Git is unavailable. Continue in dependency order.
 
-#### Archive and report
+## Archive and report
 
-After the last task, prepare archival: ensure `.vv/specs/archive/` exists, resolve a non-clobbering
+Only after all tasks are accepted, required reviews complete and authorized commits accounted
+for, ensure `.vv/specs/archive/` exists, resolve a non-clobbering
 destination `.vv/specs/archive/<id>-<timestamp>/`, update the linked spec and plan top-level
 statuses to applied, move the entire `.vv/specs/<id>/` directory there, and commit the archival
 change separately.
@@ -249,30 +170,3 @@ execution is complete.
 Then report the selected delivery, completed tasks, changed files, acceptance decision, supporting
 evidence, residual gaps, outstanding notes and archive paths. Stop. A separate system audit is
 not a condition of delivery.
-
-## Rules
-
-- Write execution output in English by default. Use the user's language only for dialogue; if the
-  user explicitly requests a different output language, follow that request.
-- **Commit discipline:** after verification and required reviews, commit the task's changes.
-  - Follow the repository's commit rules and recent history (`git log --oneline -10`).
-  - Put a business reference in the subject only if the convention permits it; otherwise use the
-    body/footer when needed. Do NOT include internal T-NNN task IDs.
-  - If git is unavailable, skip with a warning; if the commit fails, report the failure and stop.
-  - Commit per task by default, or per wave when the plan defines waves or several small tasks are
-    tightly coupled. Do not collapse a multi-wave plan into one final commit.
-- Respect the host's model settings and the user's delegation policy.
-- NEEDS_CONTEXT and BLOCKED from a worker or reviewer are hard stops.
-- A reviewer FAIL report is a findings result, never approval; a missing, cancelled, or failed
-  review is never reported as passed.
-
-## Completion
-
-All tasks are complete, acceptance criteria passed, requested reviews delivered their findings (and
-every review that was required actually completed), and task or wave commits are complete.
-
-The package is archived at `.vv/specs/archive/<id>-<timestamp>/` with the linked spec and plan
-top-level statuses set to applied, the archival change is committed separately, and the controller
-has delivered the [final report](#archive-and-report).
-
-A failed archive move means execution is not complete.

@@ -35,6 +35,9 @@ See the [design prompt experiment](evals/design-priming.md) for a comparison of 
 For visual explanations and delivery reports, use the [presentation trials](evals/presentation.md).
 Check the agent's choice of medium and claims separately from the rendered artifact.
 
+For changes to instruction length or reference loading, run [paired context trials](evals/context.md).
+Compare what the agent actually loaded for the same task, not just the size of `SKILL.md`.
+
 ## Versioning
 
 The Skills CLI installs from Git. Keep `main` ready to use: unpinned users can pick up changes before a GitHub Release. A release tags the whole collection, not individual skills. There is no npm publish step.

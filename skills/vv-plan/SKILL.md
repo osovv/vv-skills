@@ -5,9 +5,6 @@ description: Use after approval of a VV spec to write a Markdown implementation 
 
 # Write an implementation plan
 
-Turn an approved spec into a plan an implementer can follow. Specify what to build and how to
-verify it. Leave the full implementation to the implementer.
-
 ## Before planning
 
 1. Read `.vv/specs/<id>/spec.md` in full. If absent, ask the user to run `vv-spec` first.
@@ -28,12 +25,10 @@ verify it. Leave the full implementation to the implementer.
 - Link to `[Specification](spec.md)` and, if present, `[Design context](design-context.md)`.
   Relative links keep working when the package moves to the archive.
 - Summarize the change, creation date, waves, affected modules, complexity, and why.
-- Before proposing a new implementation, search by domain behavior and actual consumers. Identify
-  the owner, API or component to reuse. If none fits, name the missing capability, incompatible
-  contract or boundary. Don't treat repeated legacy code as precedent.
-- Keep a coherent operation together. Split tasks for independently verifiable outcomes or real
-  dependencies, not one task per helper. When the spec leaves a design choice open, compare the
-  direct implementation with the proposed abstraction. Use `vv-codebase-design` if available.
+- Search by behavior and consumer. Reuse an existing compatible owner or explain the missing
+  capability, incompatible contract or boundary. A repeated workaround isn't policy.
+- Split by independently verifiable outcomes or dependencies, not helpers. Compare optional
+  abstractions with the direct path. Consult `vv-codebase-design` if available for unresolved choices.
 - Check applicable project and package rules (`REVIEW.md` or equivalent) and verification
   guidance. Trace cross-cutting invariants beyond the files to edit. If a mandatory rule conflicts
   with the approved spec, surface both sources and stop for resolution. Don't plan a bypass.
@@ -55,54 +50,23 @@ For each task:
    list every allowed file, including the primary file, under **Write scope**.
 2. Start the task at `pending`. Task states (`pending`, `in_progress`, `done`, `skipped`) are
    separate from the document status.
-3. Describe the contract in full: inputs, results, material state changes, errors and effects.
-   Where exact syntax matters, give fenced signatures, constants, configuration or a small
-   algorithm in the project's idiom. Include constructors, type parameters, return types and
-   state fields when they define the contract. Don't invent interfaces or require a foreign
-   documentation style to fill out the plan. Do not copy a full implementation.
-4. Give each acceptance criterion its own bullet. Include affected mandatory invariants and
-   preserved behavior. Identify the property and its oracle: what observable result distinguishes
-   correct behavior from a bug? Cover success, failure, edges, boundaries and concurrency
-   where relevant.
+3. Specify inputs, results, state changes, errors and effects. Where exact syntax is contractual,
+   include fenced signatures, types, constants or configuration in the project's idiom.
+   Don't invent interfaces, impose a documentation style or copy a full implementation.
+4. Give each criterion its own bullet, including preserved behavior and mandatory invariants.
+   Name the observable property and its independent expectation (oracle). Cover failures,
+   boundaries and concurrency where relevant.
 5. Name the acceptance unit (task or wave) and its starting point relative to dependencies.
    The executor pins the actual revision at execution time. Record integration checks for
    interacting tasks, required independent reviews and verification, and when each is due.
    Put optional reviews in the description. Direct implementation never waives a required review.
-6. Give exact verification commands or scenarios, expected results, and inspectable evidence.
-   Derive them from the spec and affected consumers, not a preferred implementation. A passing
-   check that cannot reach the changed behavior does not count. If installed, use
-   `vv-verification` for its `references/oracles.md` and `references/evidence.md`.
+6. Give exact verification commands or scenarios, expected results and inspectable evidence.
+   Derive them from the spec and consumers, not a preferred implementation. Consult the
+   oracle or evidence guide in `vv-verification` if installed and the choice is unclear.
 
-### Example task
-
-```markdown
-### T-002: Read a cache entry
-
-- **Status:** pending
-- **File:** `src/cache.ts`
-- **Depends on:** T-001
-
-#### Contract
-
-Use the store introduced in T-001. A read refreshes the entry's eviction priority.
-
-~~~ts
-/** Return the stored value and mark the key as most recently used, or undefined on a miss. */
-get(key: string): T | undefined;
-~~~
-
-#### Acceptance
-
-- Accept T-002 against the state after T-001. Check both cases before committing T-002.
-- Reading an unknown key returns `undefined`.
-- With capacity two, insert A and B, read A, then insert C. A must still return its value
-  and B must be absent.
-
-#### Verification
-
-Run `bun test src/cache.test.ts`. Keep the output for both cases. The eviction case must fail
-if reads no longer refresh priority.
-```
+For example, to check that reads refresh eviction priority, fill a two-entry cache with A
+and B, read A, then insert C. A must remain and B must be absent. Don't require a particular
+data structure.
 
 ## Check the plan
 

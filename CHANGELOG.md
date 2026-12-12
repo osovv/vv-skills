@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Short answers, visual explanations and delivery reports no longer call for a full
+  editorial or UI audit. The UI style catalog is for explicit AI-slop audits.
+- Verification, project guidance and writing skills now route to guides by the decision
+  at hand. VV specs and plans use the same evidence vocabulary without requiring two
+  extra reads. `vv-execute` loads worker handoff details only for requested delegation.
 - `vv-show-me` explains ideas and research with inline visuals or interactive artifacts.
 - `vv-dossier` presents delivery outcomes with evidence, failed checks and gaps, including
   work completed by others. Neither skill requires a template or another skill.
