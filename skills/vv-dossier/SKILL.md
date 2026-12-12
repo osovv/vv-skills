@@ -43,7 +43,8 @@ text-transform: none; overflow-wrap: anywhere }`). Confine wide tables to a scro
 region. Its grid or flex ancestors must also shrink (`min-width: 0`). At 375px check
 the document width, not just the table. Check displayed values, keyboard access, links
 and media as permitted. Consult `vv-ui-design-principles` for product UI or audits if
-available. Give the location and untested behavior.
+available. Give the location and distinguish checks of the report itself from checks of
+the product. If the page wasn't opened, say so, even in a source-only reply.
 
 Use only authorized destinations. Redact sensitive details, including in attachments, and
 escape untrusted content. Preserve actual verdicts. Reporting alone never authorizes fixes,

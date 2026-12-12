@@ -11,9 +11,10 @@ sentence, use the fidelity rules here; no reference read or editorial report is 
 
 ## Protect meaning
 
-- Check the replacement sentence on its own. Keep attribution in that sentence if the
-  only evidence is someone's account. The claim being edited isn't proof. Report a run
-  with no stated result as just that, not a pass. A limited check isn't a guarantee.
+- Treat the text under review as a claim, not evidence for itself. Draft corrections
+  from the independent facts. Keep the source and its verb: “support reports that the
+  backup started” is neither firsthand evidence nor a successful backup. A limited check
+  isn't a guarantee.
 - Preserve conditions, negation, quantifiers, uncertainty, numbers, precision, units, dates
   and versions. Flag ambiguity that changes meaning instead of resolving it for the author.
 - In ordinary edits preserve quotations, code, identifiers, paths, URLs, link targets,
@@ -42,7 +43,8 @@ separately. If nothing needs editing, give the reason in one line.
 For a full artifact, check [genre criteria](references/genres.md) for the reader's task.
 Use [patterns](references/patterns.md) for an editorial audit or a fresh draft's structural
 self-check. A pattern is a reason to inspect, not evidence of authorship. Verify the final
-claims against the sources, not just against the previous draft.
+claims against the sources, not just against the previous draft. Read each suggested
+replacement without your explanation. Could it still imply an unobserved outcome?
 
 Instructions another agent will execute belong to `vv-write-for-agents`. Don't edit code
 or identifiers unless explicitly asked. Marketing and legal copy are out of scope.

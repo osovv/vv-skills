@@ -31,16 +31,19 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
    If isolating a decision would help, compare the cost with a boundary test, consult
    `vv-codebase-design` if useful and available, and propose redesign separately.
 4. Give a known failure and a valid control **under the same rule**. For a threshold,
-   give expected results below, at and above it. Don't extend an assertion to a different
-   operation or timing unless the contract covers it.
+   give expected results below, at and above it.
 
 ## Choose depth by the decision
 
-For retries, separate the durable effect from the reply. Exercise competing attempts at
-the real boundary. Test the oracle itself with permitted and forbidden observations:
-“no duplicates” allows zero or one record and rejects two; “exactly one” also rejects
-zero. Independently check only the promised reply fields. Don't turn a suggested storage
-design, transport status or retry policy into a requirement, even in a control.
+For retries, exercise competing attempts at the real boundary. Write the acceptance
+predicate first. For each promised property, give one allowed observation and one that
+would fail **that predicate**, keeping the same scenario. Use these as controls rather
+than introducing a different operation or timing.
+
+Example: for uniqueness alone, the predicate is `stored count ≤ 1`. Counts 0 and 1
+pass, 2 fails. Reuse this predicate in the integration test. Only a separate requirement
+can rule out zero or constrain a field in the replies. Keep implementation suggestions
+outside the assertions.
 
 For state machines, concurrency, protocols, permissions, money or distributed flows,
 consult [formal methods](references/formal.md). State the invariant and its mapping to code.
@@ -56,6 +59,9 @@ decisions. Skip oracle and strategy lookups if the requirement and boundary sett
 - Stale, flaky, slow or redundant checks → [maintenance](references/maintenance.md).
 
 ## Execute and report
+
+Check every proposed assertion, including controls, against the predicate. If the
+predicate passes but the test would fail, remove the extra condition.
 
 For authorized work, run the checks and controls in a suitable environment. Reproduce
 a defect before a fix and rerun the same check afterwards without weakening it. Turn model

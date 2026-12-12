@@ -35,10 +35,10 @@ let grid and flex children shrink (`min-width: 0`); wrap long labels and confine
 tables to a scrollable region. Use `vv-ui-design-principles` for product UI or audits
 if available.
 
-When permitted and possible, open the page. Check scripts, links and page overflow. For
-interactive views, change and restore the input by keyboard; compare visible results to
-independent expectations. Give the location and any untested behavior. If you can't run
-an interaction, give a concrete check and expected result instead of claiming it works.
+When permitted and possible, open the page. Check scripts, links and page overflow.
+Change and restore an input by keyboard; compare visible results to independent expectations.
+At handoff give the location and gaps. If you didn't run the page, say so and give one
+action with its expected result. For source-only replies this can be an HTML comment.
 
 Use only authorized destinations; clarify an unclear path before writing. Keep private
 data out of shareable artifacts and escape untrusted content. Explaining something doesn't
