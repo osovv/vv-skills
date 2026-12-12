@@ -6,9 +6,15 @@ An opinionated collection of [Agent Skills](https://agentskills.io/) for softwar
 # Install
 npx skills add osovv/vv-skills
 
-# Update
+# Update the skills you already installed
 npx skills@1.10.1 update --source osovv/vv-skills
+
+# Update and install all missing VV skills in this project
+npx skills@1.10.1 update --project --source osovv/vv-skills --discover
 ```
+
+Use `--discover` only if you want the whole collection, even if you originally selected
+just one skill. For a global installation, replace `--project` with `--global`.
 
 Use each skill on its own. No setup, plan package or particular agent runtime is required
 for review, verification, acceptance or audit.
