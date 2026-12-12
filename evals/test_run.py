@@ -135,6 +135,22 @@ class TrialTests(unittest.TestCase):
                     row = opencode.run(p, FILES, SKILL, "task", "stub/test#max", 5, {})
                 self.assertEqual(not row["issues"], agent == opencode.AGENT and variant == "max")
 
+    def test_report_rejects_bad_rows_before_printing_totals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            row = dict(id="Caption-1-base", arm="base", session="ses_1", chars=10,
+                       exit=0, calls=[], observed=["stub/test"], issues=[])
+            (out / "plan.json").write_text(json.dumps([row["id"]]))
+            command = [sys.executable, "-B", Path(run.__file__), "--report", out]
+            for bad in ({"id": row["id"], "issues": []}, row | {"calls": [None]}, None):
+                with self.subTest(bad=bad):
+                    (out / "results.jsonl").write_text(json.dumps(bad))
+                    result = subprocess.run(command, capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("results.jsonl:1: invalid attempt", result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+                    self.assertEqual(result.stdout, "")
+
     def test_plan_and_run_with_fake_client(self):
         projects = []
 
@@ -165,6 +181,10 @@ class TrialTests(unittest.TestCase):
             self.assertEqual([r["arm"] for r in rows], ["base", "candidate", "candidate", "base"])
             ids = json.loads((out / "plan.json").read_text())
             grades = {ids[0]: {"first": "fail", "repair": "pass"}}
+            with patch.object(sys, "argv", ["run.py", "--report", str(out)]):
+                self.assertTrue(run.main())
+                (out / "grades.json").write_text(json.dumps(grades))
+                self.assertFalse(run.main())
             self.assertFalse(run.compare(rows, grades, ids))
             with self.assertRaisesRegex(ValueError, "incomplete"):
                 run.compare(rows[:-1], {}, ids)

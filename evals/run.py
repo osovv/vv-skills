@@ -54,6 +54,30 @@ def schedule(keys, repeat):
                 yield f"{key}-{n}-{arm}", key, arm
 
 
+def read_results(path):
+    """Validate the fields used for totals so a bad row can't leave a partial report."""
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        try:
+            row = json.loads(line)
+            if not isinstance(row, dict):
+                raise ValueError("expected a JSON object")
+            if row["arm"] not in ("base", "candidate"):
+                raise ValueError("unknown arm")
+            if row["exit"] != "timeout" and not isinstance(row["exit"], int):
+                raise ValueError("invalid exit status")
+            for key, kind in (("id", str), ("session", str | None), ("chars", int)):
+                if not isinstance(row[key], kind):
+                    raise ValueError(f"invalid {key}")
+            for key, kind in (("calls", dict), ("observed", str), ("issues", str)):
+                if not isinstance(row[key], list) or not all(isinstance(item, kind) for item in row[key]):
+                    raise ValueError(f"invalid {key}")
+        except KeyError as error:
+            raise ValueError(f"{path.name}:{number}: invalid attempt: missing field {error}") from error
+        except ValueError as error:
+            raise ValueError(f"{path.name}:{number}: invalid attempt: {error}") from error
+        yield row
+
+
 def compare(rows, grades, planned):
     if not rows or [row["id"] for row in rows] != planned:
         raise ValueError("incomplete or unexpected run list; compare attempt IDs in results.jsonl and plan.json")
@@ -107,7 +131,7 @@ def main():
     if args.report:
         if args.run:
             parser.error("--report never runs a model")
-        rows = [json.loads(line) for line in (args.report / "results.jsonl").read_text().splitlines()]
+        rows = list(read_results(args.report / "results.jsonl"))
         path = args.report / "grades.json"
         planned = json.loads((args.report / "plan.json").read_text())
         return compare(rows, json.loads(path.read_text()) if path.exists() else {}, planned)

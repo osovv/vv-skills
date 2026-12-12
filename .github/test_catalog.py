@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +13,14 @@ def skill(name, body="", description="Test skill"):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_missing_base_reports_the_requested_revision(self):
+        check = Path(__file__).with_name("check.py")
+        result = subprocess.run([sys.executable, "-B", check], text=True, capture_output=True,
+                                env={**os.environ, "SKILLS_BASE": "no-such-vv-base-ref"})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("SKILLS_BASE='no-such-vv-base-ref'", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_metadata_identifies_the_installed_skill(self):
         for invalid in (skill("vv-a", description="''"), skill("vv-a", description="x" * 1025),
                         skill("vv--a"), {"vv-b/SKILL.md": skill("vv-a")["vv-a/SKILL.md"]}):

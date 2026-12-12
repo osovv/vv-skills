@@ -22,6 +22,8 @@ try:
     current = inventory({p.relative_to(skills).as_posix(): p.read_bytes() for p in skills.rglob("*.md")})
     base = os.environ.get("SKILLS_BASE")
     summary = report(current, inventory(snapshot(resolve(base)), validate=False) if base else None)
+except subprocess.CalledProcessError:
+    raise SystemExit(f"Cannot read SKILLS_BASE={base!r}. Fetch the revision or select a local commit.")
 except ValueError as error:
     raise SystemExit(str(error))
 print(summary, flush=True)
