@@ -1,20 +1,23 @@
 # Verification Strategy
 
 ## Contents
-- Risk first
-- Test levels
-- Cost and confidence
-- CI split
-- Coverage is a weak signal
-- Choosing a level
-- Layered example
-- Anti-patterns
 
-Use this reference to choose **where** to verify a claim. The oracle choice (what counts as correct) lives in `oracles.md`; this file decides the level, cost, and CI placement.
+- [Risk first](#risk-first)
+- [Test levels](#test-levels)
+- [Cost and confidence](#cost-and-confidence)
+- [CI split](#ci-split)
+- [Coverage is a weak signal](#coverage-is-a-weak-signal)
+- [Choosing a level](#choosing-a-level)
+- [Layered example](#layered-example)
+- [Anti-patterns](#anti-patterns)
+
+Use this reference to choose **where** to verify a claim. The oracle choice (what counts as correct)
+lives in `oracles.md`; this file decides the level, cost, and CI placement.
 
 ## Risk first
 
-Classify the claim before choosing a test. The size of the diff is a weak signal; the blast radius is the real signal.
+Classify the claim before choosing a test. The size of the diff is a weak signal; the blast radius
+is the real signal.
 
 | Risk class | Typical claim | Cheapest useful level | Often too weak |
 |---|---|---|---|
@@ -34,31 +37,49 @@ Classify the claim before choosing a test. The size of the diff is a weak signal
 
 ### Unit
 
-Fast, deterministic, no network. Best for pure logic, edge cases, and boundary conditions. Weak for integration, serialization drift, deployment, and user-visible behavior.
+Fast, deterministic, no network. Best for pure logic, edge cases, and boundary conditions. Weak for
+integration, serialization drift, deployment, and user-visible behavior.
 
 ### Contract
 
-Exercises a public boundary through its real interface: an HTTP handler, a CLI command, a bot update handler, a module export, a schema. Assert on structured payloads and error shapes, not on long prose. This is usually the highest-value automated layer for agent-written code because it catches interface drift without requiring a full environment.
+Exercises a public boundary through its real interface: an HTTP handler, a CLI command, a bot update
+handler, a module export, a schema. Assert on structured payloads and error shapes, not on long
+prose.
+
+This is usually the highest-value automated layer for agent-written code because it catches
+interface drift without requiring a full environment.
 
 ### Integration
 
-Runs the real collaborators you own: database, queue, worker, filesystem, HTTP callbacks, persistence. Stub only external providers you do not control. This catches orchestration and transaction bugs that contract tests cannot see.
+Runs the real collaborators you own: database, queue, worker, filesystem, HTTP callbacks,
+persistence. Stub only external providers you do not control. This catches orchestration and
+transaction bugs that contract tests cannot see.
 
 ### End-to-end and browser
 
-Drives the product as a user would. Use it for a small number of critical paths, rendering, and cross-boundary behavior. Browser tests are expensive and can encode an unrealistic safe path; keep them scenario-based and few. A screenshot or video is evidence of what the user saw, not proof that every branch is correct.
+Drives the product as a user would. Use it for a small number of critical paths, rendering, and
+cross-boundary behavior. Browser tests are expensive and can encode an unrealistic safe path; keep
+them scenario-based and few.
+
+A screenshot or video is evidence of what the user saw, not proof that every branch is correct.
 
 ### Smoke
 
-A tiny set that proves the artifact starts, migrates, and serves in a real environment. Smoke is for deployment and environment risk, not for regression coverage. Run it on the environment where the risk exists.
+A tiny set that proves the artifact starts, migrates, and serves in a real environment. Smoke is for
+deployment and environment risk, not for regression coverage. Run it on the environment where the
+risk exists.
 
 ### Property and model
 
-Property-based tests assert a relation over many generated inputs. Model checking explores a state machine or protocol exhaustively within a model. Both are stronger than examples for quantified claims, and both require a good property or model; a bad property proves nothing.
+Property-based tests assert a relation over many generated inputs. Model checking explores a state
+machine or protocol exhaustively within a model. Both are stronger than examples for quantified
+claims, and both require a good property or model; a bad property proves nothing.
 
 ### Eval
 
-An eval is a scored set of tasks, traces, or rubric judgments. Use it when the target is a model or an AI pipeline, or when the behavior is probabilistic. An eval is one oracle among others, not a replacement for deterministic checks around it.
+An eval is a scored set of tasks, traces, or rubric judgments. Use it when the target is a model or
+an AI pipeline, or when the behavior is probabilistic. An eval is one oracle among others, not a
+replacement for deterministic checks around it.
 
 ## Cost and confidence
 
@@ -74,20 +95,30 @@ An eval is a scored set of tasks, traces, or rubric judgments. Use it when the t
 | Dependent proof | Very high | High within the formalization | Algorithms with stable specifications |
 | LLM judge or eval | Medium to high | Probabilistic | Fuzzy or distributional behavior |
 
-Choose the cheapest oracle that can still fail for the claimed reason. A cheap oracle that cannot reach the risk is not cheap; it is false confidence.
+Choose the cheapest oracle that can still fail for the claimed reason. A cheap oracle that cannot
+reach the risk is not cheap; it is false confidence.
 
 ## CI split
 
-- **Per change:** unit, contract, and integration with stubbed external providers. These should be fast enough to run on every change and deterministic enough to trust.
-- **Per merge or nightly:** browser and end-to-end paths, migration rehearsal, cross-environment smoke, and heavier property or model checks.
-- **Per release:** the full eval or acceptance set, the real-environment smoke, and the rollback rehearsal.
-- **On incident:** a new regression test or eval that fails before the fix and passes after it. Keep it in the permanent set.
+- **Per change:** unit, contract, and integration with stubbed external providers. These should be
+  fast enough to run on every change and deterministic enough to trust.
+- **Per merge or nightly:** browser and end-to-end paths, migration rehearsal, cross-environment
+  smoke, and heavier property or model checks.
+- **Per release:** the full eval or acceptance set, the real-environment smoke, and the rollback
+  rehearsal.
+- **On incident:** a new regression test or eval that fails before the fix and passes after it. Keep
+  it in the permanent set.
 
-Do not run the whole live suite on every commit. Do not hide the expensive checks in a dashboard that never blocks a merge; a check that cannot block is a report, not a gate.
+Do not run the whole live suite on every commit. Do not hide the expensive checks in a dashboard
+that never blocks a merge; a check that cannot block is a report, not a gate.
 
 ## Coverage is a weak signal
 
-Coverage measures lines executed, not behavior verified. A suite can have high coverage and still miss the risky branch, the stale contract, or the user path. Use coverage to find unexercised code, then ask what claim that code needs; do not use a coverage percentage as evidence for a correctness claim.
+Coverage measures lines executed, not behavior verified. A suite can have high coverage and still
+miss the risky branch, the stale contract, or the user path.
+
+Use coverage to find unexercised code, then ask what claim that code needs; do not use a coverage
+percentage as evidence for a correctness claim.
 
 ## Choosing a level
 
@@ -99,18 +130,23 @@ Coverage measures lines executed, not behavior verified. A suite can have high c
 6. If the claim is about an invariant over many interleavings, use a model or property check.
 7. If the claim is about probabilistic behavior, use an eval with a rubric and a held-out set.
 
-If two levels are plausible, pick the one that would have caught the failure you actually fear, then add the cheaper one as a regression net.
+If two levels are plausible, pick the one that would have caught the failure you actually fear, then
+add the cheaper one as a regression net.
 
 ## Layered example
 
 A chat bot has four useful layers, and the same shape generalizes to most services:
 
 1. **Unit:** text normalization, callback parsing, permission checks, keyboard builders.
-2. **Contract:** feed a synthetic platform update into the real handler, then assert which route ran, which service was called, and which outgoing API method and payload were produced.
-3. **Integration:** run your own database, queue, worker, and HTTP callbacks; stub the platform, payment, and model providers.
-4. **Live smoke:** a dedicated staging account and sandbox provider, a handful of real scenarios, never the main regression suite.
+2. **Contract:** feed a synthetic platform update into the real handler, then assert which route
+   ran, which service was called, and which outgoing API method and payload were produced.
+3. **Integration:** run your own database, queue, worker, and HTTP callbacks; stub the platform,
+   payment, and model providers.
+4. **Live smoke:** a dedicated staging account and sandbox provider, a handful of real scenarios,
+   never the main regression suite.
 
-The lesson is not "use this framework". The lesson is: each layer answers a different claim, and the contract layer usually gives the best confidence per unit of maintenance.
+The lesson is not "use this framework". The lesson is: each layer answers a different claim, and the
+contract layer usually gives the best confidence per unit of maintenance.
 
 ## Anti-patterns
 

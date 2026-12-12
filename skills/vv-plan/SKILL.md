@@ -3,58 +3,180 @@ name: vv-plan
 description: Use AFTER an approved spec exists in .vv/specs/<id>/spec.xml — reads the approved spec and optional sibling design-context.xml, then writes a detailed implementation plan as spec package sibling plan.xml
 ---
 
-<scope>
-Take an approved spec and write an implementation plan — a contract-level document. The plan contains exact file paths, interface signatures with JSDoc behavior descriptions, acceptance criteria per task, and dependency ordering. The plan does NOT contain full implementations — it specifies WHAT to build and HOW to verify it. The implementer reads the contracts and criteria, then writes code that satisfies them.
+# Write an implementation plan
 
-An approved spec MUST exist at .vv/specs/&lt;id&gt;/spec.xml before planning begins. For newly created specs, vv-spec derives &lt;id&gt; as a date-prefixed package id in the form YYYY-MM-DD-&lt;slug&gt; from the feature name. Read the spec file in full. Check whether a sibling design-context.xml exists at .vv/specs/&lt;id&gt;/design-context.xml; if it exists, read it as explanatory context only. design-context.xml does NOT override or expand spec.xml — spec.xml remains normative and wins on conflicts.
+Take an approved spec and write an implementation plan — a contract-level document. The plan
+contains exact file paths, interface signatures with JSDoc behavior descriptions, acceptance
+criteria per task, and dependency ordering.
 
-The spec's top-level &lt;status&gt; MUST be approved. If the status is draft, missing, applied, or any other value, stop and tell the user the spec must be explicitly approved before planning. If no spec exists, stop and tell the user to invoke vv-spec first. Do not reinterpret or expand the spec: the plan implements ONLY what the spec describes. Do not treat design-context.xml as a requirements source.
-</scope>
+The plan does NOT contain full implementations — it specifies WHAT to build and HOW to verify it.
+The implementer reads the contracts and criteria, then writes code that satisfies them.
 
-<workflow>
-1. Read the approved spec in full and, when present, the sibling design-context.xml as explanatory context only.
-2. Map the architecture: each plan component reuses the exact COMPONENT-UPPER-SLUG identity declared in spec.xml. Plan components are always a subset of spec components — a plan module without a spec component does not exist. Architecture child tags: name (display name from the spec), purpose, file (path, role), contract, depends_on (bare component slug). Do NOT add a child id element.
-3. Write tasks grouped into waves: &lt;WAVE-1&gt;, &lt;WAVE-2&gt;, … Each wave contains a &lt;goal&gt; and its tasks. A task's identity is its element name in the TASK-T-NNN pattern: &lt;TASK-T-001&gt;…&lt;/TASK-T-001&gt;. Tasks use child tags: title, file, status, description, depends_on (task_id), snippet (CDATA), acceptance (criterion), verification (command), and optionally write_scope (file). Do NOT add a child id element — the element name is the single authoritative identity. Task-level &lt;status&gt; values are separate from the top-level plan lifecycle status and may remain pending until execution updates them; the accepted values are pending, in_progress, done, and skipped.
-4. Populate &lt;spec&gt; with the path to the spec.xml this plan implements. If a design-context.xml was found and read, populate &lt;design_context&gt; with its path so execution tools and reviewers can locate it.
-5. Optionally record plain execution intent in an &lt;execution&gt; section with a &lt;mode&gt;inline&lt;/mode&gt; child. Never declare the retired tracked modes classic or delegated and never declare a &lt;review_checkpoints&gt; section: tracked execution is unsupported, and a plan carrying those elements stops at execution with guidance instead of running. If the user has no preference, omit the section entirely; a plan without &lt;execution&gt; keeps its legacy meaning and is never silently reinterpreted.
-6. Give each task concrete verification entries; independent review is requested per task or per wave during execution, not declared as tracked checkpoints in the plan.
-7. Run the self-review checks in the artifact block and fix issues inline. No second review pass is needed — fix and continue.
-8. Save the plan to .vv/specs/&lt;id&gt;/plan.xml with top-level status draft. Present its path and ask for approval under the status rule in rules. Do NOT offer execution options before approval.
-9. If the user requests changes, keep the plan status as draft, make the changes, re-run self-review, save, and ask for approval again.
-10. After explicit user approval or approval within the recorded grant, identify who approved the plan and update its top-level status to approved. Tell the user the plan is ready for vv-execute: tasks run directly in the execution session by default, and the user may explicitly request delegation with independent reviewers where supported. Do NOT start implementation.
-</workflow>
+An approved spec MUST exist at `.vv/specs/<id>/spec.xml` before planning begins. For newly created
+specs, `vv-spec` derives `<id>` as a date-prefixed package id in the form `YYYY-MM-DD-<slug>` from
+the feature name. Read the spec file in full.
 
-<rules>
-- Write the plan document in English by default. Use the user's language only for dialogue; if the user explicitly requests a different document language, follow that request.
-- The top-level &lt;status&gt; element is the plan lifecycle status and MUST be one of: draft, approved, applied. When first saving, set draft. Change it to approved only after the user explicitly reads/reviews and approves the final plan, or after a recorded delegated authority explicitly covers the planning stage; a reserved plan-approval stop still waits. Never set applied yourself; applied is reserved for vv-execute after successful execution.
-- Every XML element is named for grep extraction. Use `grep '<TASK-T-' plan.xml` to list tasks, `grep '<criterion>' plan.xml` for all criteria, `grep '<task_id>' plan.xml` for dependencies, and `grep '<COMPONENT-' plan.xml` for the component map.
-- Record required independent reviews and when they are due in task acceptance. Put optional review suggestions in the description and label them optional. Direct implementation does not waive an approved review obligation; neither form requires tracked checkpoints.
-- Adding a new execution policy to an already approved legacy plan requires an explicit agreed amendment; archived plans are never rewritten.
-- Every task after the first must declare its dependencies in &lt;depends_on&gt;: `<depends_on><task_id>T-001</task_id><task_id>T-002</task_id></depends_on>`.
-- Acceptance criteria: every task contains an &lt;acceptance&gt; section with one or more &lt;criterion&gt; elements. Each criterion is ONE specific, testable condition. If you cannot write a test for it, it is not specific enough. Criteria cover: success paths, failure paths, edge cases, boundary conditions, concurrency when relevant.
-- Derive acceptance criteria and verification commands from the spec contract and the directly affected consumers, not from a preferred implementation. Criteria cover the material properties that must be preserved and the interactions with the consumers the change touches.
-- Choose verification at the level where the risk arises: name the targeted command or scenario that exercises the changed behavior, and do not present a general check that cannot reach the changed path as evidence for a material criterion.
-- Every criterion names the property it protects and the oracle that decides it. Every verification command must exercise the changed behavior and produce inspectable evidence; a check that cannot fail for the claimed reason is not evidence. When installed, use the oracle and evidence vocabulary of the sibling skill `vv-verification` (its `references/oracles.md` and `references/evidence.md`) rather than inventing a second taxonomy.
-- Use plain English assertions: "Returns X when Y", "Throws Z if W", "Handles N concurrent calls without data loss". Each criterion is a separate &lt;criterion&gt; element; no numbered tags.
-- File structure: before defining any tasks, map out every file that will be created or modified. Use exact relative paths from the project root. Mark each file Create, Modify, or Test. Prefer smaller focused files with one clear responsibility. Files that change together should live together; split by responsibility, not technical layer. In existing codebases, follow established file patterns.
-- These are PLAN FAILURES and the plan is incomplete if any appear: TBD, TODO, "implement later", "fill in details", "add later"; "Add appropriate error handling" or "add validation" without the specific error types or validation rules; "Write tests for the above" without concrete acceptance criteria; empty &lt;contract&gt; or &lt;acceptance&gt; sections; "Similar to Task N" instead of repeating the full contract; references to types, functions, methods, or classes not defined in any prior task; XML attributes in any tag; code outside CDATA; numbered criterion tags; generic &lt;task&gt;, &lt;wave&gt;, or &lt;module&gt; elements with child id or num elements — identity belongs in the element name.
-</rules>
+Check whether a sibling `design-context.xml` exists at `.vv/specs/<id>/design-context.xml`; if it
+exists, read it as explanatory context only. `design-context.xml` does NOT override or expand
+`spec.xml` — `spec.xml` remains normative and wins on conflicts.
 
-<artifact>
-Plan document format:
+The spec's top-level `<status>` MUST be approved. If the status is draft, missing, applied, or any
+other value, stop and tell the user the spec must be explicitly approved before planning.
+
+If no spec exists, stop and tell the user to invoke `vv-spec` first. Do not reinterpret or expand
+the spec: the plan implements ONLY what the spec describes. Do not treat `design-context.xml` as a
+requirements source.
+
+## Workflow
+
+1. Read the approved spec in full and, when present, the sibling `design-context.xml` as explanatory
+   context only.
+2. Map the architecture: each plan component reuses the exact COMPONENT-UPPER-SLUG identity declared
+   in `spec.xml`.
+   - Plan components are always a subset of spec components — a plan module without a spec component
+     does not exist.
+   - Architecture child tags: name (display name from the spec), purpose, file (path, role),
+     contract, depends_on (bare component slug). Do NOT add a child id element.
+3. Write tasks grouped into waves: `<WAVE-1>`, `<WAVE-2>`, … Each wave contains a `<goal>` and its
+   tasks.
+   - A task's identity is its element name in the TASK-T-NNN pattern: `<TASK-T-001>…</TASK-T-001>`.
+   - Tasks use child tags: title, file, status, description, depends_on (task_id), snippet (CDATA),
+     acceptance (criterion), verification (command), and optionally write_scope (file).
+   - Do NOT add a child id element — the element name is the single authoritative identity.
+   - Task-level `<status>` values are separate from the top-level plan lifecycle status and may
+     remain pending until execution updates them; the accepted values are pending, in_progress,
+     done, and skipped.
+4. Populate `<spec>` with the path to the `spec.xml` this plan implements. If a `design-context.xml`
+   was found and read, populate `<design_context>` with its path so execution tools and reviewers
+   can locate it.
+5. Optionally record plain execution intent in an `<execution>` section with a `<mode>inline</mode>`
+   child.
+   - Never declare the retired tracked modes classic or delegated and never declare a
+     `<review_checkpoints>` section: tracked execution is unsupported, and a plan carrying those
+     elements stops at execution with guidance instead of running.
+   - If the user has no preference, omit the section entirely; a plan without `<execution>` keeps
+     its legacy meaning and is never silently reinterpreted.
+6. Give each task concrete verification entries; independent review is requested per task or per
+   wave during execution, not declared as tracked checkpoints in the plan.
+7. Run the self-review checks in [Output](#output) and fix issues inline. No second review pass is
+   needed — fix and continue.
+8. Save the plan to `.vv/specs/<id>/plan.xml` with top-level status draft. Present its path and ask
+   for approval under the status rule in [Rules](#rules). Do NOT offer execution options before
+   approval.
+9. If the user requests changes, keep the plan status as draft, make the changes, re-run
+   self-review, save, and ask for approval again.
+10. After explicit user approval or approval within the recorded grant, identify who approved the
+    plan and update its top-level status to approved.
+    - Tell the user the plan is ready for `vv-execute`: tasks run directly in the execution session
+      by default, and the user may explicitly request delegation with independent reviewers where
+      supported.
+    - Do NOT start implementation.
+
+## Rules
+
+- Write the plan document in English by default. Use the user's language only for dialogue; if the
+  user explicitly requests a different document language, follow that request.
+
+### Approval
+
+- The top-level `<status>` element is the plan lifecycle status and MUST be one of: draft, approved,
+  applied.
+  - When first saving, set draft.
+  - Change it to approved only after the user explicitly reads/reviews and approves the final plan,
+    or after a recorded delegated authority explicitly covers the planning stage; a reserved
+    plan-approval stop still waits.
+  - Never set applied yourself; applied is reserved for `vv-execute` after successful execution.
+
+### Structure and review
+
+- Every XML element is named for grep extraction. Use `grep '<TASK-T-' plan.xml` to list tasks,
+  `grep '<criterion>' plan.xml` for all criteria, `grep '<task_id>' plan.xml` for dependencies, and
+  `grep '<COMPONENT-' plan.xml` for the component map.
+- Record required independent reviews and when they are due in task acceptance. Put optional review
+  suggestions in the description and label them optional. Direct implementation does not waive an
+  approved review obligation; neither form requires tracked checkpoints.
+- Adding a new execution policy to an already approved legacy plan requires an explicit agreed
+  amendment; archived plans are never rewritten.
+- Every task after the first must declare its dependencies in `<depends_on>`:
+  `<depends_on><task_id>T-001</task_id><task_id>T-002</task_id></depends_on>`.
+
+### Acceptance and verification
+
+- **Acceptance criteria:** every task contains an `<acceptance>` section with one or more
+  `<criterion>` elements.
+  - Each criterion is ONE specific, testable condition. If you cannot write a test for it, it is not
+    specific enough.
+  - Criteria cover: success paths, failure paths, edge cases, boundary conditions, concurrency when
+    relevant.
+- Derive acceptance criteria and verification commands from the spec contract and the directly
+  affected consumers, not from a preferred implementation. Criteria cover the material properties
+  that must be preserved and the interactions with the consumers the change touches.
+- Choose verification at the level where the risk arises: name the targeted command or scenario that
+  exercises the changed behavior, and do not present a general check that cannot reach the changed
+  path as evidence for a material criterion.
+- Every criterion names the property it protects and the oracle that decides it.
+  - Every verification command must exercise the changed behavior and produce inspectable evidence;
+    a check that cannot fail for the claimed reason is not evidence.
+  - When installed, use the oracle and evidence vocabulary of the sibling skill `vv-verification`
+    (its `references/oracles.md` and `references/evidence.md`) rather than inventing a second
+    taxonomy.
+- **Use plain English assertions:** "Returns X when Y", "Throws Z if W", "Handles N concurrent calls
+  without data loss". Each criterion is a separate `<criterion>` element; no numbered tags.
+
+### File map and invalid plans
+
+- **File structure:** before defining any tasks, map out every file that will be created or
+  modified.
+  - Use exact relative paths from the project root. Mark each file Create, Modify, or Test. Prefer
+    smaller focused files with one clear responsibility.
+  - Files that change together should live together; split by responsibility, not technical layer.
+    In existing codebases, follow established file patterns.
+
+The plan is incomplete if it contains any of the following:
+
+- TBD, TODO, "implement later", "fill in details", "add later"
+- "Add appropriate error handling" or "add validation" without the specific error types or
+  validation rules
+- "Write tests for the above" without concrete acceptance criteria
+- empty `<contract>` or `<acceptance>` sections
+- "Similar to Task N" instead of repeating the full contract
+- references to types, functions, methods, or classes not defined in any prior task
+- XML attributes in any tag
+- code outside CDATA
+- numbered criterion tags
+- generic `<task>`, `<wave>`, or `<module>` elements with child id or num elements — identity
+  belongs in the element name.
+
+## Output
+
+### Plan document format
+
 - Load the template from `references/plan-template.xml` and fill every element.
-- The plan contains two major sections: architecture (components, contracts, dependencies) and tasks (implementation steps with code snippets).
-- Save plan.xml as a sibling of spec.xml in the same spec package directory: .vv/specs/&lt;id&gt;/plan.xml.
-- Three independent review stages: spec → are the requirements correct, complete, and unambiguous; plan → does every requirement map to a task and do contracts match spec intent; code → does the code implement every contract and do tests verify every acceptance criterion.
+- The plan contains two major sections: architecture (components, contracts, dependencies) and tasks
+  (implementation steps with code snippets).
+- Save `plan.xml` as a sibling of `spec.xml` in the same spec package directory:
+  `.vv/specs/<id>/plan.xml`.
+- **Three independent review stages:** spec → are the requirements correct, complete, and
+  unambiguous; plan → does every requirement map to a task and do contracts match spec intent; code
+  → does the code implement every contract and do tests verify every acceptance criterion.
 
-Snippet format:
-- Every task contains a &lt;snippet&gt; element wrapped in CDATA. The snippet shows code — interfaces, type signatures, method implementations, or configuration — exactly as the implementer should write it.
+### Snippet format
+
+- Every task contains a `<snippet>` element wrapped in CDATA. The snippet shows code — interfaces,
+  type signatures, method implementations, or configuration — exactly as the implementer should
+  write it.
 - Use JSDoc-style comments BEFORE each function, method, and type: `/** behavior description */`.
-- Show constructor signatures, public method signatures, type parameters, return types. Include private fields if they define structural state. Include constant definitions, enum values, and configuration constants when they define the data model. Show implementation logic when it is the point of the contract — a small algorithm, a state transition, a conditional branching rule.
-- CDATA wrapping is mandatory: `&lt;snippet&gt;&lt;![CDATA[...]]&gt;&lt;/snippet&gt;`. This protects against &lt; and &gt; in code breaking XML structure.
+- Show constructor signatures, public method signatures, type parameters, return types.
+  - Include private fields if they define structural state. Include constant definitions, enum
+    values, and configuration constants when they define the data model.
+  - Show implementation logic when it is the point of the contract — a small algorithm, a state
+    transition, a conditional branching rule.
+- **CDATA wrapping is mandatory:** `<snippet><![CDATA[...]]></snippet>`. This protects against
+  `<` and `>` in code breaking XML structure.
 
-Example task:
-<![CDATA[
+### Example task
+
+```xml
 <TASK-T-001>
   <title>LRU Cache Store</title>
   <file>src/lib/cache-store.ts</file>
@@ -103,22 +225,33 @@ export class CacheStore<T> {
     <command>bun test src/lib/cache-store.test.ts</command>
   </verification>
 </TASK-T-001>
-]]>
+```
 
-Self-review checks:
-- Spec coverage: for each requirement in the spec, identify the task that implements it. List any gaps as issues to fix.
-- Contract completeness: does every task's contract show all public signatures and types? Are edge cases covered by acceptance criteria?
-- Acceptance criteria quality: is every criterion testable? Could a reviewer or implementer write a failing test for it? Are the material properties that must be preserved and the directly affected consumers covered by criteria whose verification actually reaches them?
-- Verification intent: does every criterion name its property and oracle? Does every verification command produce inspectable evidence at the level the risk arises?
-- Type consistency: do types, signatures, and property names match across tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
-- Format compliance: zero XML attributes, every snippet in CDATA, every task a &lt;TASK-T-NNN&gt; element with identity in the element name and no child id element.
-- Architecture presence: every &lt;COMPONENT-UPPER-SLUG&gt; element exists in the spec's components section — plan components are a subset of spec components.
-</artifact>
+### Self-review checks
 
-<refs>
-- `references/plan-template.xml` — the plan document template; load before writing the plan and fill every element.
-</refs>
+- **Spec coverage:** for each requirement in the spec, identify the task that implements it. List
+  any gaps as issues to fix.
+- **Contract completeness:** does every task's contract show all public signatures and types? Are
+  edge cases covered by acceptance criteria?
+- **Acceptance criteria quality:** is every criterion testable? Could a reviewer or implementer
+  write a failing test for it? Are the material properties that must be preserved and the directly
+  affected consumers covered by criteria whose verification actually reaches them?
+- **Verification intent:** does every criterion name its property and oracle? Does every
+  verification command produce inspectable evidence at the level the risk arises?
+- **Type consistency:** do types, signatures, and property names match across tasks? A function
+  called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
+- **Format compliance:** zero XML attributes, every snippet in CDATA, every task a `<TASK-T-NNN>`
+  element with identity in the element name and no child id element.
+- **Architecture presence:** every `<COMPONENT-UPPER-SLUG>` element exists in the spec's components
+  section — plan components are a subset of spec components.
 
-<done>
-The plan implements the approved spec, passes self-review, and is saved under .vv/specs/&lt;id&gt;/. The plan was approved by the user or under explicit recorded authority, its top-level status is approved, and the user knows it is ready for vv-execute. Stop before implementation.
-</done>
+## References
+
+- [`references/plan-template.xml`](references/plan-template.xml) — the plan document template; load
+  before writing the plan and fill every element.
+
+## Completion
+
+The plan implements the approved spec, passes self-review, and is saved under `.vv/specs/<id>/`. The
+plan was approved by the user or under explicit recorded authority, its top-level status is
+approved, and the user knows it is ready for `vv-execute`. Stop before implementation.
