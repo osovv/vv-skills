@@ -1,88 +1,118 @@
 # Evaluating VV Skills
 
-Start with the decision that should change, the alternative that must still work and the
-evidence that would distinguish them. Pick the smallest trial that exercises that risk.
-A spelling correction does not need a model benchmark.
+Use this guide to evaluate a skill, not as input to the agent under test. Give that agent
+only the installed materials, the trial brief, one case and any fixture the case requires.
+Keep scorecards, worked answers, other variants and evaluator feedback out of its context.
 
 ## What to test
+
+For a behavior change, try a positive case, a counterexample and a nearby valid case.
+Choose additional probes by risk. A spelling correction needs no model benchmark.
 
 | Question | Probe |
 |---|---|
 | Does the skill do its job? | **Positive:** check the actual deliverable, not the agent's plan. |
-| Does it respect the boundary? | **Negative:** ask for advice only. Inspect calls as well as final files. |
+| Does it respect the boundary? | **Negative:** ask for advice only. Check that the agent didn't attempt edits, even temporary ones. |
 | Would it notice a wrong result? | **Counterexample:** give it a passing smoke check that misses a broken requirement. |
-| Would it reject another correct result? | **Valid neighbor:** change one fact that permits a different solution. Grade any extra requirements too. |
+| Would it reject another correct result? | **Valid neighbor:** change one fact to allow another solution. Check that the agent's proposed assertions allow it too. |
 | Does the rule transfer? | **Transfer:** reserve unseen examples before editing. A used case becomes a regression case. |
-| Can two skills work together? | **Composition:** pass actual outputs on the same revision. Label simulated handoffs separately. |
+| Can two skills work together? | **Composition:** give the second skill the first skill's actual output on the same revision. Label simulated handoffs separately. |
 | Will the client find it? | **Discovery:** leave out the ID and check the load trace. Explicit loading bypasses this question. |
 | What does it cost? | **Efficiency:** compare the [whole route](#measure-the-route) on the same task after checking quality. |
 
-Use [quality trials](quality.md) for review, verification and acceptance, [design pairs](design.md)
-for design decisions, [presentation trials](presentation.md) for visuals and delivery reports,
-and [context](context.md) and [transfer](context-transfer.md) for instruction changes.
-Each scorecard owns its expected answers. Keep the scorecard, examples of answers, other
-variants and evaluator feedback out of the test project.
+Grade the recommendation **and** the obligations it introduces. For example, transferring
+ownership permits reusing a list. A test that requires returning the same list would reject
+a valid implementation.
+
+Choose the protocol by what changed:
+
+- Review, verification or acceptance: use [quality trials](quality.md) to test decisions.
+- Codebase design: check the fixture with `node --test evals/design.test.mjs`, then run
+  the [design pairs](design.md). For wording comparisons, see the [prompt experiment](design-priming.md).
+- Visual explanations or delivery reports: use [presentation trials](presentation.md).
+  Check the choice of medium and the agent's claims separately from the rendered artifact.
+- Instruction length or reference loading: run [paired context trials](context.md) and
+  use [transfer cases](context-transfer.md) to check different inputs.
 
 ## Run a paired comparison
 
-Before collecting answers, record the base and candidate commits, model and variant, cases,
-permissions, attempt and time limits, and what would block adoption. Agree on the spending
-limit. Use fresh sessions and reverse order across repetitions. Compare one change at a time
-where possible. For subjective grading, hide the variant labels. If you saw the labels or
-tuned on these cases, disclose it.
+Before collecting answers, agree on a budget and define what would block adoption.
+Record both commits, client, model and variant, prompts, permissions and limits on attempts
+and time. Compare one change at a time where possible. Use fresh sessions with identical
+settings and reverse revision order on alternate pairs.
 
-The optional runner uses Python 3.10+, Git and **OpenCode 2.5.1** for live runs. It reads
-the current checkout's input tables for both arms. `context` selects the short cases,
-`context-transfer` includes two HTML source cases, and `verification` selects the
-`vv-verification` cases from both. Use `--case ID` once or more for a subset. The other
-trials above are manual. No client or model is needed for a dry run:
+The optional runner covers the input tables in `context.md` and `context-transfer.md`.
+It reads prompts from the **current checkout** for both versions, but installs skills
+only from **commits**. Uncommitted skill edits won't be tested. The expected skill ID
+must exist in both commits. For a new or renamed skill, test the candidate manually and
+report the missing baseline. Use the linked protocols directly for other trials.
+
+### Preview without a model
+
+From the repository root, with Python 3.10+ and Git:
 
 ```sh
 python3 -B evals/run.py --suite verification --base main --candidate HEAD --repeat 3
 ```
 
-Commit the candidate first: working edits aren't part of either installation. Replace
-`main` if it already points at the candidate. A live run requires `--run`, `--model`
-and a **new directory outside the checkout**. The client runs with a fresh home, not
-your usual login or plugins. Use a provider that supports environment authentication.
-For a custom provider, pass `--providers /path/to/config.json`; only the `providers`
-map from that trusted JSON file is used. Use environment references, not embedded keys.
-After approving two sessions and setting `MODEL` to `provider/model#variant`:
+Check the printed commit IDs, cases, timeouts and session count. Replace `main` if it
+already points at the candidate. A preview makes no model calls and saves no plan.
+
+- `--suite verification` selects the `vv-verification` rows from both tables.
+  `context` and `context-transfer` each select one table. Repeat `--case ID` to narrow the set.
+- `--repeat` counts independent pairs per case, not retries. Use `--repeat 2` for the
+  transfer protocol. The default timeout is 150 seconds per attempt, 240 for `Balance`
+  and `Names`. `--timeout` overrides both.
+- By default the prompt names the skill. `--discovery` omits its ID to test selection
+  within the installed collection. Use manual trials to include unrelated skills.
+
+### Run only with an agreed budget
+
+Preview the exact command without `--run` first. A timeout limits the CLI run, not
+inference steps or cost. If the plan exceeds the budget, stop and narrow the selection
+or ask for a new budget.
+
+Use **OpenCode 2.5.1**, a clean `TMPDIR` outside any project and a new `--out` directory
+outside the checkout. The client starts with a fresh home, without your usual login or
+plugins. Set `MODEL` to `provider/model#variant` and use provider authentication through
+the environment. For a custom provider, `--providers /path/to/config.json` reads only
+the `providers` map. Use trusted JSON with environment references, not embedded keys.
+
+The runner copies committed skill Markdown into each temporary project's `.opencode/skills/`.
+It runs `opencode run --standalone --archived` without auto-approval. The evaluation agent
+may load installed skills and read their files only. This isn't an OS sandbox: the client
+inherits environment variables and the provider may retain sessions. Use trusted inputs.
+Never put secrets in a prompt.
+
+For example, to run just `Caption`, set `BASE` and `CANDIDATE` to the two commit IDs
+from the preview. The following command starts **two sessions**:
 
 ```sh
-python3 -B evals/run.py --suite context --case Caption --base main --candidate HEAD \
+python3 -B evals/run.py --suite context --case Caption --base "$BASE" --candidate "$CANDIDATE" \
   --model "$MODEL" --timeout 150 --out ../vv-caption-trial --run
 ```
 
-`--repeat` counts independent pairs, not retries. For the transfer protocol use `--repeat 2`.
-The default is 150 seconds for short cases and 240 for full pages. `--timeout` overrides both.
-The timeout bounds each CLI run, not the number of inference steps or the provider bill.
-Add `--discovery` to test selection among the installed collection without naming the skill.
-For discovery alongside unrelated skills, follow the manual client-specific protocol.
-
-**Isolation and trust.** The runner copies only committed skill Markdown into a fresh
-temporary project's `.opencode/skills/` for every attempt. It doesn't run either tree's
-setup code. Its local evaluation agent denies tools except installed skill loads and
-reads within that installation. It runs `opencode run --standalone --archived` without
-auto-approval and checks the actual skill directory, body, agent, model and tool trace.
-Use a clean `TMPDIR` outside any project. The client inherits provider environment
-variables and may contact external services. This isn't an OS sandbox. Use trusted
-inputs only; the provider may retain sessions. Never send secrets in a prompt.
-Inspect generated HTML before opening it offline
-in an isolated browser. The runner doesn't render it or claim to test file delivery.
-
 ## Grade first results
 
-`plan.json` lists the expected attempts. `results.jsonl` records each first reply, prompt
-hash, revision, client and model, session identifier, tool names, skill paths, sizes and
-issues. Keep this directory private. Check the reply against its scorecard and the trace
-against the permissions. A blocked tool attempt counts even if no file remains.
-Missing or mismatched loads, incomplete replies and timeouts are not successful trials.
-`No load` counts attempts without a verified load of the expected skill. It overlaps
-with timeouts and other failures. For discovery, distinguish a different choice from
-a client failure in the trace before reporting a miss.
+Keep the output directory private. `plan.json` lists the expected attempt IDs.
+`results.jsonl` records each reply, prompt hash, revision, client, model, session ID,
+tool calls, skill paths, sizes and issues.
 
-To record human decisions put `grades.json` beside the results, keyed by attempt ID:
+1. Check the trace. The runner verifies the skill directory and body, agent and model.
+   Grade only rows with an empty `issues` list. Report invalid attempts, including
+   timeouts, incomplete replies and forbidden calls, even if the client blocked the call.
+   `No load` means the expected load wasn't verified. Check for a client failure before
+   calling it a discovery miss.
+2. Compare the first answer and actual artifact with the case's scorecard. For subjective
+   grading, hide revision labels from the grader. Disclose any unblinded grading or tuning
+   on these cases.
+   Inspect generated HTML before opening it in an isolated offline browser. The runner
+   neither renders pages nor tests file delivery.
+3. Record human grades in `grades.json` beside the results, keyed by attempt ID.
+   Set `first` to `pass` or `fail`. Add `repair` only for a separately observed follow-up
+   after a failure. Report the feedback and extra cost separately.
+
+Example format, not scores for a real run:
 
 ```json
 {
@@ -95,21 +125,16 @@ To record human decisions put `grades.json` beside the results, keyed by attempt
 python3 -B evals/run.py --report ../vv-caption-trial
 ```
 
-Only grade valid attempts. A repair is an optional, separately observed follow-up after
-a failure. The runner never retries automatically. Report the feedback and cost separately;
-recovery does not erase the first failure. A nonzero exit indicates an invalid run, bad
-input or a graded failure. Zero with ungraded answers means collection succeeded, **not**
-that the behavior passed.
+The runner doesn't repeat failed sessions. `Recovered` never cancels a first failure.
+Bad input, an invalid attempt or a failed first grade gives a nonzero exit. **Exit zero
+with ungraded answers is not a behavior pass.**
 
 ## Measure the route
 
-Compare the same valid cases and settings. Count actual calls, sibling skills, references
-and repeated reads. The runner sums characters returned by skill and read calls including
-host formatting, not provider tokens, cache savings or monetary cost. Calls include failed
-attempts; loaded characters in the summary exclude invalid attempts. If coverage differs,
-compare matched rows rather than totals. Include the first failure, corrections and
-unmeasured behavior when reporting results. One pair is diagnostic, not a success rate.
+`Calls` includes invalid attempts. `Loaded chars` sums `skill` and `read` outputs from
+valid attempts only, including other skills, repeated reads and client formatting.
+It doesn't measure provider tokens, cache savings or cost. If coverage differs, compare
+only matching cases with valid results on both revisions. A timeout isn't a saving.
 
-The [local checks](../CONTRIBUTING.md#local-checks) test the package, fixtures and runner
-with synthetic events. They never run a model. A passing fixture says nothing about a
-model's judgment, and a plausible answer doesn't identify the revision that produced it.
+In the [PR](../CONTRIBUTING.md#before-recommending-a-merge), report any loss of quality
+alongside the counts. One pair is diagnostic, not a success rate.

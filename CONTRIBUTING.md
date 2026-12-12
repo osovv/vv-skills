@@ -2,8 +2,9 @@
 
 ## Change a skill
 
-Before changing behavior, read [Designing a VV skill](SKILL-DESIGN.md). Identify the
-decision that should change and a nearby case that should keep working.
+Use [Designing a VV skill](SKILL-DESIGN.md) when adding or revising a skill.
+If the edit changes behavior, [choose the trials](evals/README.md#what-to-test)
+before editing so you can compare the same requests on both versions.
 
 Keep each skill in `skills/vv-<name>/`. The `name` in `SKILL.md` must match the directory. Describe when to use the skill and keep supporting files beside it in `references/`.
 
@@ -20,7 +21,9 @@ Keep the method and its trade-offs in the skill and its references.
 
 ## Local checks
 
-Use Python 3.10+ with PyYAML, Node.js 22.20+, npm, Git and `diff`. From the checkout:
+Use Python 3.10+ with PyYAML, Node.js 22.20+, npm, Git and `diff`. Run these commands
+from the repository root. They don't call a model. The install check uses `npx` and
+may need access to the npm registry.
 
 ```sh
 SKILLS_BASE=main python3 -B .github/check.py
@@ -30,47 +33,35 @@ node --test evals/design.test.mjs
 python3 evals/quality_fixture.py
 ```
 
-Omit `SKILLS_BASE` for an inventory without a comparison. The check compares a temporary
-Codex and Claude Code installation with `skills/`. It checks local Markdown targets and
-heading links, direct routes to guides, and sibling IDs. Use inline links and ordinary
-`#` headings. Keep example links in code spans or fenced blocks. The PR summary shows
-description, body and reference sizes and changes in sibling mentions. Sizes and graph
-changes are informational: a mention isn't necessarily a load.
+`.github/check.py` compares temporary Codex and Claude Code installations with the
+working tree's `skills/`. It checks the index, metadata, local Markdown links and headings,
+references listed in `SKILL.md` and mentions of other skill IDs. Use inline links and
+`#` headings. Put example links in code spans or fenced blocks.
 
-For a behavior change, choose [trials](evals/README.md) for the risks. Try a case where
-the skill should act, a counterexample that exposes a wrong decision, and a nearby valid
-case it should leave alone. Grade the recommendation **and**
-the obligations it introduces. Would a proposed test reject a different correct implementation?
-For example, transferring ownership permits reusing a list; it doesn't require returning the
-same object.
+`SKILLS_BASE` selects the Git revision for the size and sibling-mention comparison.
+Omit it if you only need the current inventory. The same report appears in the GitHub
+Actions summary for a PR. These numbers don't gate CI or tell you what the agent loaded.
 
-For review, verification and acceptance changes, use the [quality skill trials](evals/quality.md)
-to exercise actual decisions. Keep expected answers outside the agent's prompt.
-
-For codebase design, use the [paired design trials](evals/design.md). Run
-`node --test evals/design.test.mjs` to verify the fixture, then evaluate the agent separately.
-See the [design prompt experiment](evals/design-priming.md) for a comparison of wording variants.
-
-For visual explanations and delivery reports, use the [presentation trials](evals/presentation.md).
-Check the agent's choice of medium and claims separately from the rendered artifact.
-
-For changes to instruction length or reference loading, run [paired context trials](evals/context.md).
-Compare what the agent actually loaded for the same task, not just the size of `SKILL.md`.
+The tests check the tools and fixtures, not the agent's decisions. The last command prints
+the path to a [temporary repository](evals/quality.md#single-skill-trials) for manual trials.
+Remove only that temporary repository when you're done with it.
 
 ## Before recommending a merge
 
-- Explain the previous failure, intended behavior and preserved boundaries. For a behavior
-  change include a prompt, expected result, what actually happened and any new obligations.
-- Identify the tested commit or content hash and client/model for agent trials. Recheck
-  affected cases when inputs change. Separate package checks, actual behavior and discovery.
-- Report regressions, first attempts versus repairs, missing checks and residual risk.
-  Inspect resulting artifacts and side effects. An unresolved violation of a required
-  boundary blocks a recommendation; missing required evidence isn't a pass.
-- Explain material context or tool-call changes. A shorter prompt isn't an improvement
-  if it loses necessary behavior. Don't generalize from a single run.
+Match the evidence to the change. For a documentation correction, cite the command or
+link you checked. For a behavior change, answer these questions in the PR:
 
-Scale the evidence to the change. A docs-only correction can cite the checked command
-or link instead of a model run.
+- What did the agent get wrong? What should change, and which permissions, approval
+  steps and other requirements must stay intact?
+- Which commit or content hash did you test? Give the client, model, prompt, expected
+  result and observed result. Distinguish installation, explicit skill use and discovery.
+- What did the first answer, tool trace and resulting artifact show? Report repairs
+  separately. Check for unintended side effects, new obligations and regressions.
+- How did the loaded instructions and tool calls change on comparable tasks? Explain
+  significant differences. Don't generalize from one run.
+
+Name skipped checks and remaining risks. If an input changes, recheck the affected cases.
+Don't recommend merging while a required boundary is violated or required evidence is missing.
 
 ## Versioning
 

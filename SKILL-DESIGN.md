@@ -1,52 +1,57 @@
 # Designing a VV skill
 
-Start with a decision an agent gets wrong, not a topic to document. Write down a user
-request, the result they need and a similar request for which that result would be
-wrong. If an existing skill already owns that decision, improve it first.
+Start with a decision the agent gets wrong. Name one user request, the result the user
+needs and a similar request where that result would be wrong. If an existing skill
+covers the decision, improve it before adding another.
+
+When revising a skill, read it in full. Identify what the edit replaces, what must
+stay the same and how to tell the two versions apart on the same task.
 
 ## What belongs in the skill
 
-- **A recognizable job.** Write the description for the agent choosing among installed
-  skills. Name the trigger, the output and the nearest confusing alternative. For example,
-  review returns findings, verification returns evidence and acceptance returns a decision.
-- **Experience the model can't infer.** Keep non-obvious distinctions, failure modes,
-  stopping conditions and ways to check the work. Skip general tutorials. If two correct
-  implementations could differ, don't turn the preferred one into an acceptance criterion.
-- **Boundaries before actions.** Preserve permissions, protected content, approval stops,
-  artifact contracts and evidence requirements in the entry point. “Return source in chat”
-  doesn't permit a temporary write. “The job ran” isn't an observation of success.
-- **Room for judgment.** Give a useful default where a choice is open. Explain what would
-  change the choice. A screenshot pair can show a moved button; it cannot prove persistence.
-  Leave the choice of visual style to the brief and the agent.
+Write the `description` for the agent choosing among installed skills. Name the request
+that should trigger the skill and the result it returns. Distinguish the closest alternative:
+review returns findings, verification returns evidence and acceptance returns a decision.
 
-There is no required body template. Keep each rule in one place. Read existing instructions
-as a contract when editing: identify what the new text replaces, what it preserves and how
-to tell the difference. See [writing for agents](skills/vv-write-for-agents/SKILL.md) for
-harder prompt design questions.
+Use the body of `SKILL.md` for decisions the agent is likely to miss. There is no
+required template. Keep each rule in one place.
+
+- Put permissions, protected content and approval stops **before** the actions they govern.
+  A request for source in chat alone doesn't authorize a temporary file.
+- Specify the deliverable and the evidence needed to call it complete. A screenshot pair
+  can show that a button moved. It can't show that a setting survives a restart.
+- Where several solutions are valid, give a default and explain when to choose differently.
+  Don't make a preferred implementation or visual style a requirement.
+
+Skip general tutorials. Use examples to illustrate a decision, not to supply facts for the
+next task. Keep scored prompts out of examples. For conflicting instructions or unclear
+task boundaries, see [writing for agents](skills/vv-write-for-agents/SKILL.md).
 
 ## Decide what to load
 
-The description competes for space even when a skill isn't selected. Once selected,
-the entry point should solve a typical task on its own. Use a guide for a distinct decision
-that needs depth. Give the trigger and the skip case next to its relative path. Compare
-“See the full checklist” with “Before dispatching a worker read the handoff guide; skip
-it for direct execution.”
+Assume the user installed only this skill. `SKILL.md` should suffice for a typical task.
+Keep critical constraints there even when a specialized guide explains how to apply them.
 
-Give every Markdown reference a direct route from its own `SKILL.md`. Refer to an
-optional sibling by skill ID, not a relative path into another installation. State the
-fallback. Don't require a particular host, an extra agent, personal setup or a new config
-lookup for routine work. Honor relevant project instructions and supplied preferences.
+For each guide, put its relative path in `SKILL.md` next to the condition for reading it.
+Make the skip case clear. For example, [vv-execute](skills/vv-execute/SKILL.md) directs
+the agent to [references/delegation.md](skills/vv-execute/references/delegation.md)
+before dispatching a worker, not during direct execution.
 
-An example demonstrates reasoning, not facts about the next task. Keep examples distinct
-from scored prompts. After a failure, first check which revision ran, whether the prompt
-was ambiguous, and whether the client or a deterministic check should own the constraint.
-Prefer removing a conflict or narrowing a trigger over appending a new prohibition.
+Name optional skills by ID, never by a path into another installation. Say how to proceed
+without them or when to stop. Respect project instructions and user preferences without
+requiring a particular host, extra agent, personal setup or config lookup for routine work.
+
+## Diagnose a failed trial
+
+Check which revision the agent loaded and whether the task was ambiguous. Could a client
+permission or deterministic test enforce the constraint? If the wording is at fault,
+try resolving a conflict or narrowing a trigger before adding a prohibition.
 
 ## Context budgets
 
-These are **starting points for review**, not limits, release gates or measured optima.
-For a rough estimate, divide the inventory's character counts by four. Hosts add paths and formatting,
-tokenizers differ, and a mention of another skill doesn't prove it was loaded.
+These ranges are **working hypotheses**, not CI limits, release gates or measured optima.
+For a rough token estimate, divide the [inventory](CONTRIBUTING.md#local-checks) character
+counts by four. Tokenizers differ and clients add paths and formatting.
 
 | Material | Approximate tokens |
 |---|---:|
@@ -57,7 +62,7 @@ tokenizers differ, and a mention of another skill doesn't prove it was loaded.
 | One specialized guide | 500–1,500 |
 | Typical scenario, including other skills and guides | 3,000–5,000 |
 
-Don't pad short skills or hide a safety rule to hit a range. A longer entry can save
-several reads; a large library can be cheap if the agent only needs one section. Measure
-the [whole route](evals/README.md#measure-the-route) and explain the trade-off in the PR.
-If the shorter version makes a worse decision, the smaller file is not a win.
+Descriptions can consume context even when a skill isn't selected. A longer entry point
+can save several reads. Don't pad short skills or hide a safety rule to hit a range.
+Measure [what the agent loaded](evals/README.md#measure-the-route) and explain the
+trade-off in the PR. Reject a shorter version that loses required behavior.

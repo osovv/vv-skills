@@ -1,14 +1,14 @@
 # Working on VV Skills
 
-The shipped product is `skills/`. Edit the repository source, not a client's installed copy.
-Keep contributor tooling, test prompts, scorecards and generated answers out of the installation.
+Edit skills in this checkout, not in a client's installation. Only `skills/` ships.
+Keep contributor tools, trial prompts, scorecards and generated answers outside `skills/`.
 
-- Before adding or revising a skill, use [SKILL-DESIGN.md](SKILL-DESIGN.md) to identify
-  the decision that should change and the neighboring behavior that must survive.
-- Before a behavior change, select the relevant [trials](evals/README.md). Keep expected
-  answers outside the agent's context. Get agreement on a budget before spending on model runs.
-- For local checks and PR evidence, follow [CONTRIBUTING.md](CONTRIBUTING.md#local-checks).
-  Check the first result and the tool trace, not just the final diff or a corrected answer.
-- For README changes, use the [reader conventions](CONTRIBUTING.md#keep-the-readme-useful-to-a-first-time-reader).
-- For a release, follow [the release procedure](CONTRIBUTING.md#cut-a-release).
-  Merge approval is not release approval.
+- Before adding or revising a skill, read [SKILL-DESIGN.md](SKILL-DESIGN.md).
+  For a behavior change, [choose trials](evals/README.md#what-to-test) before editing.
+- Keep expected answers out of the evaluated agent's context. Don't run model trials
+  without an agreed budget. Inspect the first answer and tool trace before grading repairs.
+- Run the [local checks](CONTRIBUTING.md#local-checks). Use the
+  [PR criteria](CONTRIBUTING.md#before-recommending-a-merge) before recommending a merge.
+- For the root `README.md`, follow the [reader conventions](CONTRIBUTING.md#keep-the-readme-useful-to-a-first-time-reader).
+- Follow the [release procedure](CONTRIBUTING.md#cut-a-release) only for a release.
+  Approval to merge does not authorize publication.

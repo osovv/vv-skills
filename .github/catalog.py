@@ -51,7 +51,7 @@ def check_links(root):
 
 
 def inventory(files, *, validate=True):
-    """Map skill ID to (description, body, guide sizes in chars, mentioned siblings)."""
+    """Return character counts for the description, body and all guides, plus sibling IDs per skill."""
     names = {path.split("/")[0] for path in files if path.count("/") == 1 and path.endswith("/SKILL.md")}
     result = {}
     for name in sorted(names):
@@ -64,10 +64,10 @@ def inventory(files, *, validate=True):
             raise ValueError(f"{entry}: missing frontmatter")
         meta = yaml.safe_load(header[1])
         if not isinstance(meta, dict) or meta.get("name") != name:
-            raise ValueError(f"{entry}: mismatched name")
+            raise ValueError(f"{entry}: set the frontmatter name to {name}")
         description = meta.get("description")
         if not isinstance(description, str) or not description.strip() or len(description) > 1024:
-            raise ValueError(f"{entry}: invalid description")
+            raise ValueError(f"{entry}: description must be nonblank text of at most 1024 characters")
         body = text[header.end():].strip()
         guides = {key.removeprefix(name + "/"): value.decode() for key, value in files.items()
                   if key.startswith(name + "/references/") and key.endswith(".md")}
@@ -87,7 +87,7 @@ def inventory(files, *, validate=True):
 
 
 def report(current, base=None):
-    lines = ["## Skill footprint (characters, not tokens or calls)", "",
+    lines = ["## Skill inventory (characters, not tokens or calls)", "",
              "Skill | Description | Body | Guides | Δ total | Sibling mentions",
              "---|---:|---:|---:|---:|---"]
     empty = (0, 0, 0, set())

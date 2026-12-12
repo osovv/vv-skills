@@ -1,4 +1,5 @@
-"""Pair source-only scenarios from the published scorecards. No live calls by default."""
+"""Compare two committed skill collections on the same prompts. Supply --suite and
+--base to preview the sessions without calling a model, or --report to read saved results."""
 
 import argparse
 from hashlib import sha256
@@ -16,7 +17,7 @@ PAGES = {"Balance", "Names"}
 
 
 def cases(suite, discovery=False):
-    """Read only the input tables; never give the subject the evaluator's scorecard."""
+    """Build each prompt from the shared brief and one scenario, excluding the scorecard."""
     tables, briefs = {}, {}
     for guide in ("context", "context-transfer"):
         text = (ROOT / "evals" / (guide + ".md")).read_text()
@@ -55,18 +56,18 @@ def schedule(keys, repeat):
 
 def compare(rows, grades, planned):
     if not rows or [row["id"] for row in rows] != planned:
-        raise ValueError("incomplete or unexpected run list; inspect results.jsonl")
+        raise ValueError("incomplete or unexpected run list; compare attempt IDs in results.jsonl and plan.json")
     models = {tuple(r["observed"]) for r in rows if not r["issues"]}
     sessions = [r["session"] for r in rows if r["session"]]
     if len(models) > 1 or len(sessions) != len(set(sessions)):
         raise ValueError("model changed or session reused; inspect results.jsonl")
     valid = {row["id"] for row in rows if not row["issues"]}
     if not isinstance(grades, dict) or grades.keys() - valid:
-        raise ValueError("grade only clean attempts by ID")
+        raise ValueError("grade only clean attempts: use IDs from results.jsonl whose issues list is empty")
     for grade in grades.values():
         if (not isinstance(grade, dict) or grade.get("first") not in ("pass", "fail")
                 or ("repair" in grade and (grade["first"] != "fail" or grade["repair"] not in ("pass", "fail")))):
-            raise ValueError("grade first as pass or fail; optional repair only after failure")
+            raise ValueError("set 'first' to 'pass' or 'fail'; grade 'repair' only after 'first' failed")
 
     print("Arm         Runs  Invalid  No load  Timeouts  Forbidden  Calls  Loaded chars  Pass  Fail  Ungraded  Recovered")
     for arm in ("base", "candidate"):
@@ -81,22 +82,25 @@ def compare(rows, grades, planned):
               f"{sum(len(r['calls']) for r in group):6} {sum(r['chars'] for r in clean):13} "
               f"{first.count('pass'):5} {first.count('fail'):5} {first.count(None):9} "
               f"{sum(g.get('repair') == 'pass' for g in scored):10}")
-    print("Loaded chars: clean attempts only. Missing or invalid runs are not savings.")
+    print("Calls include invalid attempts; loaded chars exclude them. Compare matched cases only.")
+    print("An ungraded reply is not a pass.")
     return len(valid) == len(rows) and all(grade["first"] == "pass" for grade in grades.values())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--suite", choices=["context", "context-transfer", "verification"])
-    parser.add_argument("--case", dest="keys", action="append", help="limit to a case ID; repeatable")
-    parser.add_argument("--base")
-    parser.add_argument("--candidate", default="HEAD")
-    parser.add_argument("--repeat", type=int, default=1)
-    parser.add_argument("--timeout", type=int, help="seconds per attempt (default: 150; 240 for full pages)")
-    parser.add_argument("--discovery", action="store_true", help="omit the requested skill ID")
-    parser.add_argument("--model", help="OpenCode provider/model[#variant]")
-    parser.add_argument("--providers", type=Path, help="optional JSON file with custom OpenCode providers")
-    parser.add_argument("--run", action="store_true", help="launch the planned sessions")
+    parser.add_argument("--suite", choices=["context", "context-transfer", "verification"],
+                        help="choose an input table or select vv-verification cases from both tables")
+    parser.add_argument("--case", dest="keys", action="append", metavar="ID",
+                        help="select a case by ID; repeat for more (default: all in the suite)")
+    parser.add_argument("--base", help="baseline Git revision")
+    parser.add_argument("--candidate", default="HEAD", help="Git revision to test (default: HEAD, not working edits)")
+    parser.add_argument("--repeat", type=int, default=1, help="independent pairs per case (default: 1)")
+    parser.add_argument("--timeout", type=int, help="seconds per attempt (default: 150; 240 for Balance and Names)")
+    parser.add_argument("--discovery", action="store_true", help="omit the skill ID from the prompt to test selection")
+    parser.add_argument("--model", help="OpenCode provider/model[#variant] for live sessions")
+    parser.add_argument("--providers", type=Path, help="read the providers map from a trusted JSON file")
+    parser.add_argument("--run", action="store_true", help="start model sessions; requires --model and --out")
     parser.add_argument("--out", type=Path, help="new private directory outside the checkout")
     parser.add_argument("--report", type=Path, help="summarize an existing directory, without running a model")
     args = parser.parse_args()
@@ -108,7 +112,7 @@ def main():
         planned = json.loads((args.report / "plan.json").read_text())
         return compare(rows, json.loads(path.read_text()) if path.exists() else {}, planned)
     if not args.suite or not args.base or args.repeat < 1 or (args.timeout is not None and args.timeout < 1):
-        parser.error("supply --suite, --base and positive limits")
+        parser.error("supply --suite and --base; --repeat and --timeout must be positive integers")
     tests = cases(args.suite, args.discovery)
     keys = list(dict.fromkeys(args.keys or tests))
     commits = {"base": resolve(args.base), "candidate": resolve(args.candidate)}
@@ -118,7 +122,7 @@ def main():
             parser.error(f"unknown case {key} for {args.suite}")
         skill, _ = tests[key]
         if not all(skill + "/SKILL.md" in tree for tree in sources.values()):
-            parser.error(f"{skill} must exist in both revisions")
+            parser.error(f"{key} requires {skill} in both revisions; test a new or renamed skill manually")
     limits = {key: args.timeout or (240 if key in PAGES else 150) for key in keys}
     print(f"{commits['base']} vs {commits['candidate']}")
     print(", ".join(f"{key} ({limits[key]}s)" for key in keys))
