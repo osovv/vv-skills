@@ -9,28 +9,35 @@ Make the intended operation easy to follow, hard to misuse and easy to find next
 Return a proposal unless implementation is explicitly authorized. Keep the caller's scope:
 design advice is not permission to refactor, introduce dependencies or change public contracts.
 
-## What takes precedence
+## Design philosophy
 
-- **Obligations:** preserve the agreed behavior, safety invariants and applicable project rules.
-  Check domain decisions, real consumers and supported examples. A repeated workaround isn't
-  policy. If two interpretations change behavior, check the contract and callers first. Ask
-  the owner about unresolved business decisions before choosing a design.
-- **Defaults:** when the choice is open, prefer a direct procedure for a sequence, values and
-  functions for decisions, and derivation for relationships. Use the language's own idioms;
-  don't introduce a runtime or DSL just to emulate another language. A project's established
-  model or a concrete trade-off can justify a different choice.
-- **Heuristics:** a long procedure, a short wrapper or similar code is a reason to investigate,
-  never a verdict. Don't turn a preference into a project rule or review blocker.
+**Contracts come first.** Preserve agreed behavior, safety invariants and project rules.
+Check the contract and real callers before treating a repeated pattern as policy. Ask the
+owner about unresolved business decisions. These defaults guide open choices; a concrete
+trade-off can outweigh them. They're not review gates. Prefer the project's idioms over
+importing a new runtime or DSL.
+
+**Procedure first.** Keep the business sequence visible. Use information hiding to give
+callers one less decision to make. A long procedure can be simpler than a chain of wrappers.
+
+**Functional domain modeling.** Within a bounded context, express decisions as functions
+of values when useful. Algebraic data types can distinguish alternatives; independent facts
+can coexist. Keep queries, effects and failure outcomes explicit.
+
+**State and time.** Distinguish identity from a snapshot. Derive live relationships, preserve
+historical facts and mutate private working data freely. Ask who can observe a write.
+
+**Essential vs. accidental complexity.** Keep the distinctions the problem requires.
+Look for coordination the implementation added. Inlining can remove as much complexity as
+extracting a function.
 
 ## Work from a change, not a target architecture
 
 1. Pick the requested operation and a nearby case that might need a different answer. Trace
    both from a caller's vocabulary to the code, data and tests. Identify the rule that must
    hold, who owns it and which effects are visible. For new work, label proposed behavior.
-2. Read the simplest version in execution order. Keep a coherent procedure intact. Local
-   mutation of privately owned working data is often clearest. Look for aliases, shared
-   writers and hidden I/O before calling it local. Separate a decision from its effects when
-   doing so removes a real burden, not to manufacture layers.
+2. Walk the operation in execution order. Look for aliases, shared writers, hidden I/O and
+   steps that can fail after a write. Identify the specific burden a new boundary would remove.
 3. Before creating a second path, search for the responsibility under other names. If a
    supported operation already fits the same contract and boundary, reuse it **on the first
    opportunity**. Extend its owner for a shared invariant. Keep independently changing concepts
