@@ -3,7 +3,11 @@
 An opinionated collection of [Agent Skills](https://agentskills.io/) for software engineering.
 
 ```sh
+# Install
 npx skills add osovv/vv-skills
+
+# Update
+npx skills@1.10.1 update --source osovv/vv-skills
 ```
 
 | Skill | What it does |
