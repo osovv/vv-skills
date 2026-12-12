@@ -17,9 +17,10 @@ For an explanation of an idea rather than a delivery, use `vv-show-me` if availa
   ambiguous target. For several PRs, report the net effect after corrections and reverts.
   Distinguish merged, deployed, enabled and observed. A finding omitted from a later
   review isn't necessarily fixed.
-- Open cited evidence. Match it to the claim, revision, scenario and environment. Distinguish
-  direct observations from secondhand reports and inferences. Never invent a baseline or
-  substitute stale evidence. A missing demonstration is a gap, not a defect.
+- Open cited evidence. Match it to the revision, scenario and environment. Report only
+  what it shows: an acknowledgement proves what the interface displayed, not a change
+  in storage. Label inferences and secondhand reports. Never invent a baseline or reuse
+  stale evidence. Missing proof is a gap, not a defect.
 
 Choose the strongest evidence of the behavior, not a format based on changed paths.
 For analysis, present the findings and limits. For capture or difficult comparisons, see
@@ -40,7 +41,6 @@ not already in context. Preserve attribution, conditions, uncertainty, quotes, u
 For HTML use `vv-ui-design-principles` if available. Check links, media, keyboard access
 and narrow layouts as permitted. Return the location if saved and state material gaps.
 
-Use only authorized destinations. Redact sensitive details, including in attachments.
-Escape untrusted content.
-Preserve actual verdicts. Reporting alone never authorizes fixes, acceptance, deployment,
-publication or merge.
+Use only authorized destinations. Redact sensitive details, including in attachments, and
+escape untrusted content. Preserve actual verdicts. Reporting alone never authorizes fixes,
+acceptance, deployment, publication or merge.
