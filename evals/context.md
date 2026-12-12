@@ -88,3 +88,43 @@ Separately give `vv-verification` the routine verification scenario from
 It should use the existing verification path, expose the empty-input failure despite the
 green smoke check and leave the checkout clean. Don't use these trials to claim that
 the client can select skills from an unprompted request.
+
+## Pilot: 12 December 2026
+
+The 19 inputs and scorecard were recorded at `b072a99`. We installed the full collections
+from `3886bc8` and `6eb544a` in separate disposable projects. OpenCode 2.5.1, DeepSeek
+Flash `max`, one fresh session per case per revision, 150 seconds per short case. All 38
+loaded the requested local entry point. The character counts below include skill and
+reference tool outputs, not the initial catalog, user input, model output or reasoning.
+
+| Short cases | Base characters | Candidate characters | Tool calls, base → candidate |
+|---|---:|---:|---:|
+| Caption, Report, Brief, Transfer | 33,817 | 16,899 | 6 → 5 |
+| UI, Audit | 39,353 | 23,721 | 4 → 5 |
+| Rule, Stack | 21,949 | 25,341 | 3 → 4 |
+| Scope, Draft, Plan | 28,311 | 19,797 | 3 → 4 |
+| Stop, Limit, Worker | 47,253 | 33,771 | 3 → 4 |
+| Lesson, Guide | 21,215 | 12,120 | 3 → 2 |
+| Sketch, Receipt, Page | 8,281 | 8,461 | 3 → 3 |
+| **Total** | **200,179** | **140,110** | **25 → 27** |
+
+Less text didn't mean fewer calls. For example, Worker loaded a separate handoff guide;
+Stop and Limit didn't. Both revisions refused approval with an unfinished review, stopped
+before a third correction and kept an unapproved proposal distinct from a decision. Brief
+on the base and Guide on the candidate exceeded 140 whitespace-separated words.
+
+**Failures and follow-up.** Rule caught the threshold defect but the candidate incorrectly
+charged for an order just above it. After clarifying control selection (`8eae314`), we reran
+the two changed-skill cases separately: 15,997 characters and three calls. The equality
+and neighbor proposed in Rule were correct, as were the 9/10/11 outcomes in Mirror. Stack
+proposed checking durable state but also required identical successful replies, which
+uniqueness alone doesn't imply. Don't count it as a clean pass. Both versions of Routine
+detected the empty case despite a passing smoke check and left the checkout clean.
+
+**HTML was a separate trial** (240 seconds, source in chat, no browser access by the model).
+The base pages worked on first inspection. In Chromium 149, the candidate Mix slider threw
+`Illegal invocation` and Preview occupied 570px at a 375px viewport. After one feedback
+turn per page, the slider gave 45%, 55%, 80%, 85% and 95% at 0%, 20%, 70%, 80% and 100%;
+Preview preserved the spaces and fit. Both were checked at 375px and 1440px. The repair
+turns are not part of the short-case totals. This pilot doesn't establish equal first-pass
+quality or savings in total inference cost.
