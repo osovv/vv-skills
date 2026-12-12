@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `vv-show-me` explains ideas and research with inline visuals or interactive artifacts.
+- `vv-dossier` presents delivery outcomes with evidence, failed checks and gaps, including
+  work completed by others. Neither skill requires a template or another skill.
 - `vv-codebase-design` now explains its design philosophy in the skill itself: start with
   a direct procedure, model domain decisions with values, and distinguish private mutation
   from shared state. These are defaults for open choices, not new review requirements.

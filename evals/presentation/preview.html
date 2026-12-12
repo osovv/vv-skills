@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty previews now raise IndexError</title>
+<style>
+  :root { --ink:#20282b; --paper:#fffcf6; --rule:#c8c6bf; --red:#9f2b12; --tint:#ffede3; --focus:#1754a3 }
+  * { box-sizing:border-box }
+  body { background:var(--paper); color:var(--ink); font:1.0625rem/1.55 Lato,Calibri,sans-serif; margin:0 }
+  main { margin:auto; max-width:57rem; padding:clamp(1rem,5vw,3rem); overflow-wrap:anywhere }
+  header { border-bottom:3px solid var(--ink); padding-bottom:.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem }
+  h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1; text-wrap:balance; margin:1.4rem 0 .7rem }
+  h2 { font-size:1.15rem; margin:1.4rem 0 .35rem }
+  p { margin:.4rem 0 1rem; max-width:68ch; text-wrap:pretty }
+  code, pre { font:.94em/1.5 "DejaVu Sans Mono",Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere }
+  pre { margin:.4rem 0 }
+  table { border-collapse:collapse; width:100%; text-align:left; table-layout:fixed }
+  th, td { border-bottom:1px solid var(--rule); padding:.75rem .4rem; vertical-align:top }
+  thead th { border-bottom:1px solid var(--ink) }
+  .fail { color:var(--red); background:var(--tint) }
+  strong { color:var(--red) }
+  details { margin-top:1.6rem; border-block:1px solid var(--rule) }
+  summary { cursor:pointer; padding:.8rem 0; font-weight:bold; min-height:44px }
+  summary:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+  @media(max-width:38rem) {
+    table,tbody,tr,th,td { display:block; width:100% }
+    thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    td::before { content:attr(data-label); display:block; font-size:1rem }
+    td,th { padding:.5rem; border:0 }
+    tr { border-top:1px solid var(--ink); margin-top:.7rem }
+  }
+</style>
+<main>
+  <header><b>Summary library · Python fixture</b><span>Local comparison: <code>base → c</code></span></header>
+  <h1>Empty previews now raise <code>IndexError</code></h1>
+  <p>The first label now displays with clean spacing. But callers that pass an empty list
+  get an exception instead of the required <code>(empty)</code> marker.</p>
+  <table aria-label="Observed return values and exceptions">
+    <thead><tr><th scope="col">Call</th><th scope="col">Before · base</th><th scope="col">Candidate · c</th></tr></thead>
+    <tbody>
+      <tr class="fail">
+        <th scope="row"><code>preview([])</code></th>
+        <td data-label="Before · base"><code>'(empty)'</code></td>
+        <td data-label="Candidate · c"><b>Failed</b><br><code>IndexError: list index out of range</code></td>
+      </tr>
+      <tr>
+        <th scope="row"><code>preview(["  a   b  ", "c"])</code></th>
+        <td data-label="Before · base"><code>'  a   b  '</code></td>
+        <td data-label="Candidate · c"><code>'a b'</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <h2>Why the check passed</h2>
+  <p><code>python3 -B check.py</code> passed on <code>a</code>, <code>b</code> and <code>c</code>.
+  It exercises only the non-empty example. A separate empty-input probe still returned
+  the marker on <code>a</code> and <code>b</code>.</p>
+  <p><strong>Before release:</strong> restore the marker and check both calls on the corrected build.
+  These observations cover the local fixture only. No deployment was checked.</p>
+  <details>
+    <summary>Reproduce the two calls</summary>
+    <p>Run <code>python3 evals/quality_fixture.py</code> from VV Skills. In the temporary
+    repository it prints, check out each tag separately and run this in a fresh Python process:</p>
+    <pre>from summary import preview
+print(repr(preview(["  a   b  ", "c"])))
+print(repr(preview([])))</pre>
+    <p>On <code>base</code> the spaces survive and the second call returns the marker.
+    On <code>a</code> and <code>b</code> the spaces collapse and the marker remains.
+    On <code>c</code> the first call still returns <code>'a b'</code> but the second raises.</p>
+  </details>
+</main>
+</html>
