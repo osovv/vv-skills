@@ -36,9 +36,9 @@ fields keep stable semantic types:
 When many sibling blocks share one generic tag, the closing tag is ambiguous — the reader must work
 out which entity closed. A unique closing tag carries the identity by itself.
 
-In .vv spec and plan artifacts, unique identities are required by the VV format (components and
-tasks use unique element identities, and a plan must reuse the identities its spec declared);
-elsewhere they are a strong default.
+In `.vv/` Markdown files, use headings instead of tags. A plan reuses component IDs from the
+spec (`### C-01: Cache store`) and gives each task a unique ID (`### T-001: Read a cache entry`).
+Refer to these IDs, not the section's position.
 
 Unique identity earns its place for: repeated sibling entities, blocks referenced later, pasted
 blocks with later references, long flat sequences, versioned requirements. A single root task, local

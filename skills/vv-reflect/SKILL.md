@@ -84,12 +84,12 @@ approval.
 
 ### Fallback memory
 
-- `.vv/lessons/lesson-<topic-slug>.xml` and `.vv/runbooks/runbook-<topic-slug>.xml` are the entry
-  files; `.vv/lessons/index.xml` and `.vv/runbooks/index.xml` are their indexes.
+- Write lessons to `.vv/lessons/lesson-<topic-slug>.md` and runbooks to
+  `.vv/runbooks/runbook-<topic-slug>.md`. Each directory has its own `index.md`.
 - Create fallback directories and indexes lazily only after an approved fallback write.
 - Use one durable entry per file.
-- The root tag, file stem, and index slug must match exactly, such as
-  lesson-managed-skills-must-update-registration.
+- Use a descriptive title and a stable lowercase, hyphenated filename. Link to the entry from
+  its index by relative filename. Keep any existing notes in other formats intact.
 - If the slug already exists, propose either updating the existing entry for the same durable topic
   or creating a more specific new slug for a distinct topic. Never silently overwrite.
 - After writing fallback memory, update the corresponding index in the same change.
@@ -101,8 +101,7 @@ approval.
   knowledge. If it cannot be generalized without losing the useful content, skip it.
 - If approved content is malformed or materially vague, tighten it before writing. If tightening
   changes meaning, show the revised content and ask again.
-- If the root tag, file stem, or index slug would not match, stop before writing and revise the
-  proposal.
+- If an index link would point to the wrong file, stop and correct the proposal before writing.
 - For an environment change, preserve the target file's local structure, keep the diff minimal, and
   name any unrelated cleanup before doing it.
 
@@ -118,57 +117,53 @@ Proposal fields for what you present to the user — include both groups:
 For an environment improvement, state the friction, the smallest change that removes it, and why the
 existing environment did not already prevent it.
 
-### Lesson schema
+### Lesson
 
-```xml
-<lesson-example-topic>
-  <summary>Short scan-friendly generalized lesson, not a session recap.</summary>
-  <description>Durable explanation of the transferable pattern, why it matters, and how it should change future agent behavior.</description>
-  <context>Brief concrete context that produced the lesson; keep this as evidence, not the main content.</context>
-  <applies-when>Signals that a future, similar-but-not-identical task should load this lesson.</applies-when>
-  <avoid>Wrong assumptions, traps, or actions to avoid in that broader class of tasks.</avoid>
-  <evidence>Commands, files, errors, traces, review findings, or observed behavior that support the lesson.</evidence>
-</lesson-example-topic>
+```markdown
+# What the next contributor should remember
+
+State the lesson in one sentence. Explain why it matters and what to do differently.
+
+## When it applies
+
+Describe the signals that make this lesson relevant and the assumptions to avoid.
+
+## Evidence
+
+Give brief context and cite the files, checks, or observations that support the lesson.
 ```
 
-### Runbook schema
+### Runbook
 
-```xml
-<runbook-example-topic>
-  <summary>Short scan-friendly procedural purpose.</summary>
-  <description>What this procedure is for and why it exists.</description>
-  <when-to-use>Signals that this runbook applies.</when-to-use>
-  <steps>Ordered diagnostic or fix workflow.</steps>
-  <evidence-to-collect>What to inspect before changing code.</evidence-to-collect>
-  <common-traps>Known false paths or mistakes.</common-traps>
-  <related-lessons>Optional related lesson slugs or paths.</related-lessons>
-</runbook-example-topic>
+```markdown
+# Procedure name
+
+Describe the goal and when to use this procedure.
+
+## Before you start
+
+List the evidence to collect before changing anything.
+
+## Steps
+
+1. Describe the first action and the result to look for.
+2. Explain how that result determines the next action and when to stop.
+
+## Common traps
+
+Describe misleading signals and link related lessons if useful.
 ```
 
-### Lesson index schema
+### Indexes
 
-```xml
-<vv-lessons-index>
-  <entry>
-    <slug>lesson-example-topic</slug>
-    <path>.vv/lessons/lesson-example-topic.xml</path>
-    <summary>Short scan-friendly summary.</summary>
-    <applies-when>Signals that this lesson is relevant.</applies-when>
-  </entry>
-</vv-lessons-index>
-```
+Use one bullet per entry. Give the reader enough context to decide whether to open it.
+For example, in `.vv/lessons/index.md`:
 
-### Runbook index schema
+```markdown
+# Lessons
 
-```xml
-<vv-runbooks-index>
-  <entry>
-    <slug>runbook-example-topic</slug>
-    <path>.vv/runbooks/runbook-example-topic.xml</path>
-    <summary>Short scan-friendly procedural purpose.</summary>
-    <when-to-use>Signals that this runbook applies.</when-to-use>
-  </entry>
-</vv-runbooks-index>
+- [Check both cache keys](lesson-cache-rename.md) — When testing a rename, check that the
+  old key disappears as well as checking that the new key works.
 ```
 
 ## Completion

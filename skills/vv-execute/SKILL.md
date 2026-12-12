@@ -1,11 +1,11 @@
 ---
 name: vv-execute
-description: Use when the user explicitly selects the VV plan-package execution workflow — validate an approved plan.xml, execute tasks directly or with requested native delegation, with verification and commits
+description: Use when the user explicitly asks to execute a VV plan. Check the approved Markdown spec and plan, implement tasks in order, verify, collect required reviews, and commit.
 ---
 
 # Execute an approved plan
 
-Execute an approved `plan.xml` from `.vv/specs/<id>/plan.xml`: first validate the plan, then execute
+Execute an approved `.vv/specs/<id>/plan.md`: first check the plan, then execute
 its tasks in dependency order with verification and commits.
 
 Work directly unless the user requests delegation. Use the host's available agents, not assumed
@@ -18,47 +18,28 @@ request a supported arrangement before edits. Never count self-review as indepen
 
 #### Load the plan
 
-Read `plan.xml` from `.vv/specs/<id>/plan.xml`. Use the artifact grep helpers to understand scope
-and execution order.
-
-Also check whether a sibling `design-context.xml` exists (`.vv/specs/<id>/design-context.xml`) —
-note it as available context for reviewers but do not treat it as a requirements source.
+Read `plan.md` and the sibling `spec.md` in full. If `design-context.md` exists, tell reviewers
+it is available as background. Only the spec defines requirements.
 
 #### Validate the plan
 
-Checks:
+Before any writes or delegation, check the following:
 
-- Plan file exists and is readable.
-- The plan path is an active plan under `.vv/specs/<id>/` with the plan as a sibling of `spec.xml`.
-  Reject plans under any archive/ directory.
-- The plan contains a `<plan>` root tag.
-- The plan contains a non-empty top-level `<status>` whose value is approved.
-  - If it is draft, stop and ask the user to approve the plan first. If it is applied, stop and
-    report that the plan has already been applied.
-  - If it is missing or any other value, stop and report the invalid lifecycle status.
-- The plan contains a non-empty `<spec>` path pointing to a readable active spec file at
-  `.vv/specs/<id>/spec.xml`. Stop and report if the spec path is under archive/.
-- The linked spec's top-level `<status>` is approved. If it is draft, applied, missing, or invalid,
-  stop and report that `vv-execute` requires an approved active spec.
-- The plan contains a `<tasks>` section with at least one `<TASK-T-NNN>` element grouped under
-  `<WAVE-N>` elements.
-- Each task element name matches the TASK-T-NNN pattern and the task has non-empty `<title>` and
-  `<file>`. There is no child id element — identity lives in the element name.
-- Each task has `<snippet>` (may be empty but must exist) and an `<acceptance>` section with at
-  least one `<criterion>`.
-- Plan architecture components use COMPONENT-UPPER-SLUG element names and every component exists in
-  the linked spec's components section — plan components are a subset of spec components.
+1. Both files are readable, in the same active `.vv/specs/<id>/` directory, and the plan's spec
+   link resolves to that `spec.md`. Reject archived packages and unsupported formats.
+2. Both documents have a single `**Status:** approved` below the title. Task states, quoted
+   text, code samples, and approval mentioned elsewhere never count. Stop on a missing,
+   conflicting, or unknown status. Ask for approval of drafts; never rerun applied work.
+3. Each component ID and name in the plan matches the spec. The plan may use a subset.
+4. The plan has at least one wave with a task. Each task heading has a unique ID and title
+   (for example `### T-001: Read a cache entry`). Dependencies resolve without cycles.
+5. Each task names a primary file, contract, dependencies, at least one testable acceptance
+   criterion, and a verification command or scenario. Check any write limits and review obligations.
+6. If the plan declares a retired mode (`classic` or `delegated`) or tracked review checkpoints,
+   ask for an approved amendment using per-task checks. A historical mention is not a declaration.
 
-If any check fails, stop and report the issue with line numbers. Do not proceed with a broken plan.
-
-#### Check for retired tracking
-
-Inspect the XML before writing or delegating. If execution mode is classic or delegated, or the plan
-declares review_checkpoints, stop and request an approved amendment using per-task verification
-entries. Never rewrite approved requirements yourself.
-
-Do not silently run a tracked plan inline. Prose that merely mentions checkpoints without a declared
-`<review_checkpoints>` section is historical text and does not block execution.
+On failure, stop and explain the issue with file and line numbers where available. Never infer
+approval or silently convert, repair, or downgrade an approved plan.
 
 #### Assess complexity
 
@@ -112,8 +93,8 @@ the plan still governs task order, verification, required reviews, and commits.
 
 #### Extract the task
 
-Use the extract-task helper to pull the full task content: task id and title, file path, code
-snippet from CDATA, acceptance criteria, and dependencies.
+Read the complete task section through the next task or wave, including nested headings, code
+blocks, dependencies, write scope, acceptance criteria, reviews, and verification instructions.
 
 #### Prepare context
 
@@ -174,22 +155,14 @@ stay in this session.
 For the next dependency-ready task, dispatch one bounded implementation worker with a complete
 packet:
 
-```xml
-<assignment>
-  <goal>Implement [component] per spec and plan</goal>
-  <contract><![CDATA[
-...task's code snippet, copied with its CDATA wrapper from the plan...
-  ]]></contract>
-  <acceptance>...task's criteria...</acceptance>
-  <dependencies>...material dependencies, affected consumers, and a diagnostic scenario exercising the property at risk...</dependencies>
-  <verification>Run the task's verification command from plan.xml and check each criterion against the observed output</verification>
-  <write_scope>...task's declared files, when the plan declares them...</write_scope>
-</assignment>
-```
+- **Goal:** task ID, component, and outcome from the spec and plan.
+- **Contract:** include the task's full contract and preserve any fenced code.
+- **Acceptance:** list each criterion and every material finding from `plan.md`.
+- **Dependencies:** identify affected consumers and a diagnostic scenario for the property at risk.
+- **Verification:** run the specified checks and compare the results with each criterion.
+- **Write scope:** include the task's declared files and restrictions.
 
-Every material finding from `plan.xml` must be enumerated explicitly in the packet body — the
-implementer has zero session context. Keep the snippet inside its CDATA wrapper so code with angle
-brackets cannot blur the packet's element boundaries.
+Assume the implementer has no prior session context.
 
 The worker completes its own local edit, test, and fix cycle before reporting; do not interrupt it
 mid-cycle. One active implementation worker is the default.
@@ -256,10 +229,7 @@ the spec.
   user explicitly requests a different output language, follow that request.
 - Direct execution is the default. Native delegation happens only when the user explicitly requested
   it; an already-stated choice is reused without asking again.
-- If the approved plan declares an `<execution><mode>inline</mode></execution>` section compatible
-  with the user's explicit choice, reuse the declared intent without asking again.
-  - A retired tracked mode stops at [Check for retired tracking](#check-for-retired-tracking)
-    instead of being reused.
+- Reuse an agreed `**Execution:** inline` in the plan when compatible with the user's choice.
 - If execution intent is missing, or the plan and the user conflict, stop and ask for one explicit
   decision before any writes. Do not guess and do not silently switch policy mid-run.
 
@@ -294,19 +264,6 @@ the spec.
 |---|---|---|---|
 | direct | current session | every required review, in addition to acceptance verification | per task or wave |
 | requested native delegation | implementation worker per task, plain subagent calls | every required review; additional review where risk warrants it | per task or wave |
-
-Grep helpers for navigation in template-formatted XML (not a substitute for lint or approval). Set
-`plan` to the approved plan path and substitute the actual task ID.
-
-```sh
-sed -n '/<meta>/,/<\/meta>/p' "$plan"
-sed -n '/<architecture>/,/<\/architecture>/p' "$plan"
-grep '<TASK-T-' "$plan"
-grep '<task_id>' "$plan"
-grep -E '<(file|path)>[^<]+' "$plan"  # architecture paths, primary files, write-scope files
-grep '<command>' "$plan"
-sed -n '/<TASK-T-001>/,/<\/TASK-T-001>/p' "$plan"  # extract-task: contract and criteria
-```
 
 ## Completion
 

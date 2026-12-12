@@ -1,85 +1,68 @@
 ---
 name: vv-handoff
-description: Use at the end of a session to write a project-local XML handoff note from already-visible context only.
+description: Use at the end of a session to write a project-local Markdown handoff note from already-visible context only.
 ---
 
 # Write a session handoff
 
-Preserve the current visible session context as a handoff note for a future agent or human. Write
-exactly one XML file in the current project. You do not investigate, verify, summarize hidden
-history, or collect fresh evidence.
+Leave the next agent or contributor one Markdown note. Use only the visible conversation and
+facts already known in this session. Do not investigate or verify anything during handoff.
 
 ## Workflow
 
-1. Identify the main session goal from the visible context and derive the date-slug directory name.
-2. Draft `handoff.xml` using only visible/known context and the required sections.
-3. Replace every sensitive value with [REDACTED].
-4. Create the destination directory with collision suffixing if needed, then write `handoff.xml`.
-5. Reply with the path written and note that no fresh commands or checks were run.
+1. Identify the main session goal. Derive a short, path-safe slug using lowercase words and hyphens.
+2. Use the local date if already available in the session environment. Otherwise use the date
+   visible in the system context.
+3. Draft the note using the sections below. If evidence is missing, write “not collected in
+   current session” rather than gathering it.
+4. Replace tokens, API keys, passwords, cookies, private URLs, private headers, credentials,
+   private keys, and similar sensitive values with `[REDACTED]`. When in doubt, redact.
+5. Write exactly one file: `.vv/handoff/YYYY-MM-DD-<session-slug>/handoff.md`.
+   If the directory exists, take the first unused suffix (`-2`, `-3`, …) on the directory name.
+   Never overwrite an earlier handoff.
 
 ## Rules
 
-- Use only the current visible chat context and facts already known in this session.
-- Do not reconstruct hidden, compacted, unavailable, or earlier conversation history.
-- Do not run shell commands, tests, lint, build, git status, git diff, web searches, repository
-  scans, or any other fresh context collection step.
-- If git status, git diff, verification, or other evidence was not already collected in the current
-  session, record it as not collected in current session rather than collecting it during handoff.
-
-### Destination
-
-- Write exactly one canonical handoff artifact under the current project:
-  `.vv/handoff/YYYY-MM-DD-<session-slug>/handoff.xml`.
-- Derive `<session-slug>` from the main session goal using lowercase words, hyphens, and only
-  URL/path-safe characters.
-- Use the current local date for YYYY-MM-DD when it is already available in the session environment;
-  otherwise use the date visible in system context.
-- If the destination directory already exists, choose the first available collision suffix: -2, then
-  -3, and later integers, yielding paths such as `.vv/handoff/YYYY-MM-DD-<session-slug>-2/`.
-- Filesystem checks and directory/file creation are allowed only to choose and write the destination
-  path. Do not inspect project files for additional context.
-
-### Redaction and format
-
-- Before writing `handoff.xml`, redact secrets from the handoff content. Replace tokens, API keys,
-  passwords, cookies, private URLs, private headers, credentials, private keys, and similar
-  sensitive values with [REDACTED]. If unsure whether a value is sensitive, redact it.
-- The XML does not need a formal schema and must not be schema-validated.
-- Use clear, grep-friendly element names and concise prose.
-- Do not create a CLI command, plugin, runtime hook, automatic writer, schema validator, or
-  handoff.md artifact.
+- Do not reconstruct hidden, compacted, unavailable, or earlier conversations.
+- Do not run shell commands, tests, lint, builds, Git queries, web searches, or repository scans.
+  Do not inspect project files to fill gaps.
+- Filesystem checks and creation are allowed only to choose and write the destination.
+  Do not add a CLI, plugin, hook, automatic writer, or validator.
 
 ## Output
 
-### Required sections
+```markdown
+# Handoff: Session goal
 
-- `original_request` — the user's original goal or request as visible in this session.
-- `completed_work` — work completed in this session, including files changed when already known.
-- `current_state_and_decisions` — current state, important decisions, accepted assumptions, selected
-  route, and any pending lifecycle state.
-- `important_or_changed_files` — important files and changed files already known from the session.
-  If changed files were not collected, say not collected in current session.
-- `known_commands_and_results` — commands, checks, tests, git status, git diff, and verification
-  results already run in this session. For missing evidence, write not collected in current session.
-- `blockers_risks_unknowns` — blockers, risks, unknowns, skipped checks, residual uncertainty, and
-  anything a future session must not assume.
-- `next_safe_step` — the single safest next action for the next session.
+## Original request
 
-### Template
+State the user's goal as it appears in the conversation.
 
-```xml
-<handoff>
-  <original_request></original_request>
-  <completed_work></completed_work>
-  <current_state_and_decisions></current_state_and_decisions>
-  <important_or_changed_files></important_or_changed_files>
-  <known_commands_and_results></known_commands_and_results>
-  <blockers_risks_unknowns></blockers_risks_unknowns>
-  <next_safe_step></next_safe_step>
-</handoff>
+## Completed work
+
+Describe what was finished during this session.
+
+## Current state and decisions
+
+Record accepted assumptions, decisions, the selected approach, and any pending approval.
+
+## Important files
+
+List known changes and other relevant files.
+
+## Commands and results
+
+Include only checks, test results, Git status, and diffs already observed in this session.
+
+## Blockers, risks, and unknowns
+
+Record skipped checks, uncertainty, and what the next session must not assume.
+
+## Next safe step
+
+Give one concrete next action.
 ```
 
 ## Completion
 
-`handoff.xml` is written at the resolved path. The reply names that path and states that no fresh
-commands or checks were run.
+Report the path to the saved note and state that no fresh commands or checks were run.

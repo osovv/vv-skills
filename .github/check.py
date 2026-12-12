@@ -5,7 +5,6 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
-import xml.etree.ElementTree as ET
 
 import yaml
 
@@ -33,7 +32,7 @@ for folder in sorted(skills.iterdir()):
         raise SystemExit(f"{entry}: invalid description")
     if readme.count(f"[{name}](skills/{name}/SKILL.md)") != 1:
         raise SystemExit(f"Expected one README entry for {name}")
-    for ref in re.findall(r"references/[\w-]+\.(?:md|xml)", text):
+    for ref in re.findall(r"references/[\w-]+\.md", text):
         # The spec and plan optionally use vv-verification's terminology.
         owner = folder
         if name in {"vv-spec", "vv-plan"} and ref in {"references/oracles.md", "references/evidence.md"}:
@@ -41,8 +40,17 @@ for folder in sorted(skills.iterdir()):
         if not (owner / ref).is_file():
             raise SystemExit(f"{entry}: missing {ref}")
 
-for path in skills.rglob("*.xml"):
-    ET.parse(path)
+legacy_path = re.compile(
+    r"\.vv/\S*\.xml\b|\b(?:spec|plan|design-context|handoff)(?:-template)?\.xml\b"
+)
+for path in skills.rglob("*.md"):
+    if legacy_path.search(path.read_text()):
+        raise SystemExit(f"{path}: stale VV artifact path; use Markdown")
+
+for name in ("spec", "plan"):
+    path = skills / f"vv-{name}" / "references" / f"{name}-template.md"
+    if not re.match(r"^# .+\n\n\*\*Status:\*\* draft\n", path.read_text()):
+        raise SystemExit(f"{path}: start new documents as drafts below the title")
 
 with TemporaryDirectory() as project:
     subprocess.run(

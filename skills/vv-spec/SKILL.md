@@ -1,6 +1,6 @@
 ---
 name: vv-spec
-description: Use when the user explicitly selects the VV spec-package workflow — interview the user, propose approaches, present a design, and write spec.xml plus an optional design-context.xml under .vv/specs/YYYY-MM-DD-<slug>/
+description: Use when the user explicitly selects the VV specification workflow. Interview the user, compare approaches, and write a Markdown spec with optional design notes for approval.
 ---
 
 # Design a specification
@@ -52,7 +52,7 @@ You do all analysis, architecture, and synthesis yourself.
    - After each section: "Does this look right?" If yes, move to the next. If no, resolve concerns
      before continuing. Cover every template section listed in [Output](#output).
    - The roadmap shown at the start IS the coverage checklist. A section is "closed" only when its
-     template element is fully decidable.
+     template section is fully decidable.
 10. YAGNI ruthlessly: prune dead branches — remove unnecessary features from every approach.
 
 ### Track decisions and progress
@@ -61,7 +61,7 @@ You do all analysis, architecture, and synthesis yourself.
     - For each decision point, track the decision, options considered, chosen option, rationale,
       rejected alternatives with reasons, and any assumptions, deferred decisions, or revisit
       triggers.
-    - This ledger is the raw material for `design-context.xml` — it is synthesized from curated
+    - This ledger is the raw material for `design-context.md` — it is synthesized from curated
       decisions, not reconstructed from conversation memory.
 12. Mark the CURRENT SECTION on every question message (a short header).
     - The user must always know their location in the tree. After the first substantive exchange,
@@ -82,14 +82,14 @@ You do all analysis, architecture, and synthesis yourself.
 
 14. After design is confirmed, synthesize the spec yourself. Deep analysis and architectural design
     are your responsibility, not a subagent's.
-15. Load `references/spec-template.xml` and fill every element with the decisions confirmed during
-    the interview. Do not invent new elements beyond what the template defines. The template IS the
-    contract.
-16. When the design-context rules in [Rules](#rules) apply, load
-    `references/design-context-template.xml` and write `.vv/specs/<id>/design-context.xml`; fill
-    only the relevant sections, leave unused sections empty or omit them.
-17. Save `spec.xml` to `.vv/specs/<id>/spec.xml` with status draft, then run the self-review in
-    [Rules](#rules) and fix issues inline.
+15. Use [the spec template](references/spec-template.md). Replace its prompts with confirmed
+    decisions. Write ordinary Markdown: headings, short paragraphs, lists, and fenced code
+    where needed. Cover every section without inventing requirements.
+16. For optional [design context](#design-context), use
+    [the design notes template](references/design-context-template.md). Link back to `spec.md`
+    with a relative link. Include only relevant sections.
+17. Save `spec.md` with `**Status:** draft` below the title. Run the
+    [self-review](#self-review-before-presenting) and fix issues inline.
     - Present the spec (and any design-context) to the user and wait for explicit approval. Do not
       proceed to planning until the user explicitly approves.
     - If the user requests changes, keep the status draft, make the changes, re-run self-review, and
@@ -123,28 +123,20 @@ You do all analysis, architecture, and synthesis yourself.
 
 ### Component identity
 
-- A component's identity is its element name in the COMPONENT-UPPER-SLUG pattern:
-  `<COMPONENT-CACHE-STORE>…</COMPONENT-CACHE-STORE>`.
-  - The identity repeats on both boundaries so components stay addressable. Slug rules: uppercase
-    alphanumeric and hyphens only, no leading or trailing hyphen, unique within the document.
-  - Derive the slug from the component's display name. The child `<name>` element holds the
-    human-readable display name.
-  - Do NOT add a child id element — the element name is the single authoritative identity.
-- **Component references use bare slugs:** each `<depends_on>` element contains exactly one
-  component slug declared elsewhere in the same components section. Never reference a component by
-  prose name.
+- Give each component a heading with a unique, stable ID and a readable name, for example
+  `### C-01: Cache store`. Describe its responsibility.
+- List dependencies by ID, for example `**Depends on:** C-02, C-03`, or write `None`.
+  Each ID must resolve to another component in this spec. The plan reuses these IDs.
 
 ### Status and verification
 
-- The top-level `<status>` element is the document lifecycle status and MUST be one of: draft,
-  approved, applied.
+- Use one document status below the title: `draft`, `approved`, or `applied`.
   - When first saving the spec, set draft. Only change it to approved after the user explicitly
     approves the final spec.
   - Never set applied yourself; applied is reserved for `vv-execute` after the approved plan has
     been fully executed.
-- testing.strategy must name each material claim, its oracle, the evidence artifact, and the
-  residual risk. testing.coverage must state what is deliberately not covered and why.
-  - Use the existing testing fields; do not add a new XML element for verification intent.
+- Under **Testing**, use **Strategy** to name each material claim, its oracle, the evidence
+  artifact, and residual risk. Use **Coverage** to state what is deliberately excluded and why.
   - When installed, the sibling skill `vv-verification` (its `references/oracles.md` and
     `references/evidence.md`) supplies the oracle and evidence vocabulary.
 
@@ -156,7 +148,7 @@ You do all analysis, architecture, and synthesis yourself.
 - **Scope:** can one implementation plan cover the spec, or does it need separate sub-projects?
 - **Ambiguity:** resolve engineering questions from established code and contracts. Ask the user
   about genuine business decisions. Never silently pick a business interpretation.
-- **Verification:** compare `testing.strategy` and `testing.coverage` with
+- **Verification:** compare the strategy and coverage with
   [Status and verification](#status-and-verification).
 
 Fix issues inline; no need to re-review.
@@ -165,22 +157,18 @@ Fix issues inline; no need to re-review.
 
 - Design context is optional curated design memory.
   - It preserves decision-relevant rationale, alternatives, scenarios, assumptions, deferred
-    decisions, and revisit triggers — not a raw transcript or chain-of-thought dump. `spec.xml`
-    remains normative; `design-context.xml` is explanatory context for the planner and reviewers and
-    does NOT override or expand the spec.
-- Offer `design-context.xml` when the session involves complex tradeoffs or non-obvious decisions,
+    decisions, and revisit triggers — not a raw transcript or chain-of-thought dump. `spec.md`
+    defines the requirements; `design-context.md` cannot override or expand them.
+- Offer `design-context.md` when the session involves complex tradeoffs or non-obvious decisions,
   rejected alternatives worth preserving, external integrations or third-party constraints,
   sync/import/migration/rollback/cutover semantics, fragile or time-sensitive assumptions, deferred
   decisions with explicit revisit triggers, or an explicit user request to preserve reasoning.
   - Do NOT include the full interview transcript, raw conversation dumps, chain-of-thought traces,
-    or repetitive restatements of `spec.xml` content.
+    or repetitive restatements of `spec.md` content.
 
 ### Files and next steps
 
-- **Canonical layout:** all artifacts for one feature live in a single spec package directory.
-  `spec.xml` is the normative document; `design-context.xml` is optional curated design memory;
-  `plan.xml` is created later by `vv-plan`.
-- Save `spec.xml` to `.vv/specs/<id>/spec.xml`.
+- Keep the feature's files together in `.vv/specs/<id>/`.
   - Use the creation date and a feature slug: `YYYY-MM-DD-<slug>` (for example,
     2026-06-24-cache-store).
   - The slug must match `^[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?$` and must not be draft, archive,
@@ -208,21 +196,13 @@ Predictable structure lowers per-step cognitive cost without lowering depth.
 
 ```text
 .vv/specs/YYYY-MM-DD-<slug>/
-  spec.xml              # normative spec document (required)
-  design-context.xml    # curated design memory (optional)
-  plan.xml              # implementation plan (created by vv-plan)
+  spec.md              # requirements
+  design-context.md    # optional rationale
+  plan.md              # created later by vv-plan
 ```
 
-Spec template sections: goal, architecture, tech_stack, components, data_flow, error_handling,
-testing, non_goals. Field names use snake_case only. These sections are the coverage checklist and
-the contract.
-
-## References
-
-- [`references/spec-template.xml`](references/spec-template.xml) — the normative spec document
-  template; load before writing `spec.xml` and fill every element.
-- [`references/design-context-template.xml`](references/design-context-template.xml) — the optional
-  design-context template; load only when the session warrants curated decision memory.
+Cover the goal, architecture, tech stack, components, data flow, error handling, testing, and
+non-goals. Keep filenames, IDs, and the `**Status:**` line in English even in a translated spec.
 
 ## Completion
 

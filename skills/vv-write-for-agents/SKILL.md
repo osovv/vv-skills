@@ -74,8 +74,8 @@ Structure reduces interpretations; it never repairs contradictory content.
 
 ### Schemas and identifiers
 
-- In .vv spec and plan artifacts, unique element identities are required by the VV format; elsewhere
-  they are a strong default to verify on the target model.
+- In `.vv/` Markdown specs and plans, keep component and task IDs in headings. Reuse component
+  IDs from the spec and refer to tasks by ID. Elsewhere, verify the convention on the target model.
 - When a project defines a task schema, reuse its field names. Otherwise see
   `references/compilation.md` for an optional XML format.
 
