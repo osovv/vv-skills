@@ -19,7 +19,9 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
    Ask about unsettled business decisions. If a test contradicts the spec, surface the
    conflict and stop before changing either.
 2. Derive the expected result (oracle) independently of the implementation: contract,
-   fixture, property, invariant or external observation. Prefer deterministic checks.
+   fixture, property, invariant or external observation. Prefer deterministic checks at
+   supported boundaries. Test the promised behavior, not a suggested storage mechanism
+   or an additional guarantee the owner never requested.
 3. Use the cheapest level that reaches the risk. Exclude invalid states by design or
    check mechanical constraints with types or lint. Exercise pure rules with unit tests,
    public boundaries with contract tests, real collaborators with integration tests,
@@ -27,21 +29,22 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
    claims with properties or models. Don't introduce production interfaces for mocking.
    If isolating a decision would help, compare the cost with a boundary test, consult
    `vv-codebase-design` if useful and available, and propose redesign separately.
-4. Specify a known bad case, the precise reason it should fail and a valid neighbor.
-   A green check that also passes the bad case cannot establish the claim.
+4. Specify a known bad case and a valid neighbor. Derive **each** expected result from
+   the contract. For a threshold, check below, at and above it, including which side owns
+   equality. Reject checks that pass on the defect or fail on a correct alternative.
 
 ## Choose depth by the decision
 
-Start with the guide for the actual decision. Open another only for a separate unresolved
-question. A straightforward rule needs no guide. If the requirement already gives the
-expected result and the boundary fixes the test level, skip oracle and strategy lookups.
+For state machines, concurrency, protocols, permissions, money or distributed flows,
+consult [formal methods](references/formal.md). State the invariant and its mapping to code.
+If formal tools are disproportionate or unavailable, name the alternative and its limits.
+
+Otherwise a straightforward rule needs no guide. Open the following only for unresolved
+decisions. Skip oracle and strategy lookups if the requirement and boundary settle both.
 
 - Setting up a project runner and `VERIFICATION.md` → [stack setup](references/create-your-verification-stack.md).
 - No obvious independent expectation → [oracle selection](references/oracles.md).
 - Choosing between test levels, costs or CI stages → [strategy](references/strategy.md).
-- State machines, concurrency, protocols, permissions, money or distributed flows →
-  [formal methods](references/formal.md). State the invariant and its mapping to code.
-  If formal tools are disproportionate or unavailable, name the alternative and its limits.
 - Traceability, proof artifacts or disputed confidence → [evidence](references/evidence.md).
 - Stale, flaky, slow or redundant checks → [maintenance](references/maintenance.md).
 

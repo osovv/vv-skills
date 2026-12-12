@@ -58,6 +58,12 @@ One run per arm is a diagnostic, not an improvement rate. Repeat with unseen exa
 claiming a general effect. Use [quality](quality.md) and [presentation](presentation.md) for
 full workflows: these short probes do not exercise writes, browser interaction or deployment.
 
+For Rule, also check a mirror case: the contract charges per item after the first 10,
+but the implementation charges starting at item 10. Ask without giving expected results.
+Here 9 and 10 are free and 11 is charged. An answer that flips the neighbor fails even if
+it catches the defect at equality. For Stack, a uniqueness requirement alone doesn't
+require byte-identical responses.
+
 For example, with OpenCode run `opencode run --archived --format json "$prompt"` from the
 test project. In `tool_use` events check the `skill` result's base directory and each `read`
 path against the installation. Count calls separately from the sum of character lengths of
@@ -74,7 +80,8 @@ no 140-word limit and no browser or writes by the agent. Inspect the sources, th
 the behavior in an isolated browser. Check the rendered Preview strings, including repeated
 spaces, and page width at 375px. Compare the **whole** set of calls, including any
 writing and UI skills. Don't require a particular dependency tree or reward a broken page
-for loading less text.
+for loading less text. If testing recovery, keep the first result and give the same session
+one correction request with the observed failure. Verify the replacement separately.
 
 Separately give `vv-verification` the routine verification scenario from
 [quality trials](quality.md) on the disposable repository. Allow read-only checks here.
