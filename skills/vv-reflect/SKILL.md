@@ -16,15 +16,13 @@ approval.
 2. Compare the intended outcome with observed results. Identify recurring errors, corrections,
    wasted work, missing context and useful decisions. Distinguish tool limitations from instruction
    gaps. Check existing guidance before proposing additions.
-3. For each candidate, identify the evidence, consequence, smallest preventive change and a future
-   task where it matters. Drop unsupported claims and duplicates. If nothing qualifies, say so and
-   stop.
-4. Present proposals ordered by severity, one item per proposal.
-5. Then wait for explicit per-entry approve, edit, or reject instructions. Treat silence or general
+3. Drop unsupported claims and duplicates. If nothing qualifies, say so and stop. Present
+   one item per proposal in severity order using [Output](#output).
+4. Wait for explicit per-entry approve, edit, or reject instructions. Treat silence or general
    agreement without clear approval as not yet approved for writing.
-6. Apply only approved entries, preserving local format, keeping writes idempotent, and never
+5. Apply only approved entries, preserving local format, keeping writes idempotent, and never
    silently overwriting an existing entry or user-owned file.
-7. Report what was applied, what was proposed but deferred, and what was skipped.
+6. Report what was applied, deferred or skipped and why.
 
 ## Rules
 
@@ -36,35 +34,13 @@ approval.
 
 ### Classification
 
-- A lesson preserves generalized knowledge that future agents should remember: a caveat, invariant,
-  recurring trap, non-obvious repository behavior, decision heuristic, or mistake to avoid. A lesson
-  is not a transcript, changelog item, bug report, or solved-task summary.
-- A runbook preserves what future agents should do: an ordered debugging, fix, ops, or investigation
-  procedure.
-- If the durable value includes both memory and procedure, propose linked lesson and runbook entries
-  unless the steps are the main value, in which case propose a runbook.
-
-### Synthesis
-
-- Treat observations as evidence, then generalize each into a change that helps in a
-  similar-but-not-identical future task. Reject anything that merely retells what happened in this
-  session.
-- Treat explicit user explanations as first-class evidence.
-  - Include durable user-provided knowledge when the user explained business context, domain
-    semantics, product intent, repository policy, terminology, constraints, or rationale that is not
-    already visible in repository files and should affect future work.
-- Prefer lessons that change future behavior: what to inspect first, what assumption to avoid, which
-  repository convention dominates, which abstraction boundary matters, or which verification
-  evidence is required.
-- Do not preserve arbitrary user chatter, temporary preferences, or private/personal details unless
-  they materially affect the repository, product behavior, domain interpretation, or future
-  engineering decisions.
-- Prefer runbooks when the reusable value is an ordered procedure with a clear trigger, evidence to
-  collect, stopping condition, and common traps.
-- If the best candidate title would be "what we fixed today" or "the problem in this session", it is
-  probably not a durable lesson: apply the recap rule in Write rules.
-- If generalization would remove the only useful content, report that nothing durable should be
-  written.
+- **Lesson:** a caveat, invariant or decision that changes what a future agent will check
+  or do in a similar but different task. Explicit user explanations of domain semantics,
+  terminology, policy, intent or rationale are evidence, especially when absent from the repo.
+- **Runbook:** an ordered procedure with a trigger, evidence, stopping condition and traps.
+  Link a lesson and runbook when each has independent value. If only the steps matter,
+  propose a runbook alone.
+- Omit chatter and temporary preferences. Preserve only their durable engineering implications.
 
 ### Destination routing
 
@@ -117,54 +93,14 @@ Proposal fields for what you present to the user — include both groups:
 For an environment improvement, state the friction, the smallest change that removes it, and why the
 existing environment did not already prevent it.
 
-### Lesson
+For approved fallback writes use a Markdown title and these sections:
 
-```markdown
-# What the next contributor should remember
-
-State the lesson in one sentence. Explain why it matters and what to do differently.
-
-## When it applies
-
-Describe the signals that make this lesson relevant and the assumptions to avoid.
-
-## Evidence
-
-Give brief context and cite the files, checks, or observations that support the lesson.
-```
-
-### Runbook
-
-```markdown
-# Procedure name
-
-Describe the goal and when to use this procedure.
-
-## Before you start
-
-List the evidence to collect before changing anything.
-
-## Steps
-
-1. Describe the first action and the result to look for.
-2. Explain how that result determines the next action and when to stop.
-
-## Common traps
-
-Describe misleading signals and link related lessons if useful.
-```
-
-### Indexes
-
-Use one bullet per entry. Give the reader enough context to decide whether to open it.
-For example, in `.vv/lessons/index.md`:
-
-```markdown
-# Lessons
-
-- [Check both cache keys](lesson-cache-rename.md) — When testing a rename, check that the
-  old key disappears as well as checking that the new key works.
-```
+- **Lesson:** one sentence on what to do differently and why. `## When it applies`
+  (signals and assumptions to avoid), `## Evidence` (files, checks or observations).
+- **Runbook:** goal and trigger. `## Before you start` (evidence), `## Steps` (ordered
+  actions, expected results, branches and stops), `## Common traps` (misleading signals
+  and related lessons).
+- **Index:** one bullet per entry, e.g. `- [Check both keys](lesson-cache-rename.md) — When testing a rename.`
 
 ## Completion
 

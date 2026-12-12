@@ -15,7 +15,8 @@ owns policy. Start read-only. A named topic narrows the pass; no previous report
      skills and docs, including uncommitted work.
    - Note audience and delivery: standing instruction, discovery metadata, on-demand body, human
      guide or shipped asset. If delivery is unknown, say so.
-2. Load the matching entry in [References](#references) when reviewing a file or section.
+2. Trace the decision the guidance affects. For a single stale fact, compare it directly
+   with its owner; no reference is needed. Use a [guide](#references) for deeper work.
    - When checking a rule or verification path, follow one relevant change from the entry
      instructions to the actual command or procedure. Check a neighboring change that should
      not trigger it. An example in the codebase is not necessarily a supported precedent.
@@ -27,19 +28,13 @@ owns policy. Start read-only. A named topic narrows the pass; no previous report
      back to unchanged guidance.
    - When a standing instruction points to a runbook, check both the trigger and whether the
      destination still does the job.
-3. For session evidence use only relevant sanitized summaries supplied for this project.
-   If unavailable, state the gap and continue with Git and repository evidence.
-4. Link episodes to decisions, not just counts.
-   - When relevant, use recurring `.vv/findings/` mechanisms as evidence of a missing guard,
-     confusing API or stale example. Do not copy the backlog into instructions, change finding
-     status or promote a workaround to policy without a decision.
-   - Was a reread after an edit? Was the unopened guide relevant to that task? Look for corrections,
-     errors, late or helpful guidance, and real task candidates.
-   - Cite supplied observations by source and present facts by checkout location. Do not infer
-     intent or task success from activity alone.
-5. Present the [decision ledger](#output) in the response. This is not a request to write
-   `.vv/findings/` records. For an audit-only request, stop here.
-6. Ask only for decisions the evidence cannot settle. Apply the authorized batch under project
+3. Use only supplied, sanitized session summaries for this project. If unavailable, note the
+   gap and continue with Git and repository evidence. Link episodes to decisions: was an
+   unread guide relevant? Did a reread follow an edit? Don't infer intent or success from counts.
+   Recurring `.vv/findings/` can suggest missing guards, confusing APIs or stale examples.
+   Don't copy the backlog, edit findings or promote a workaround to policy.
+4. Present the [decision ledger](#output). For an audit-only request, stop here.
+5. Ask only for decisions the evidence cannot settle. Apply the authorized batch under project
    rules, preserving unrelated work, without asking at each mechanical step.
    - Verify the changed command, route or behavior. Before replacing prose with enforcement, show a
      failing invalid case and a passing valid neighbor.
@@ -64,11 +59,9 @@ owns policy. Start read-only. A named topic narrows the pass; no previous report
 
 ## Output
 
-### Ledger format
-
 - Coverage: checkout/revision and dirty state, period, history selector, examined files/sessions and
   gaps.
-- Per distinct finding: ID, location, evidence, confidence (confirmed / hypothesis / policy
+- Per distinct finding: ID, checkout location, evidence and source, confidence (confirmed / hypothesis / policy
   question), smallest proposed change and expected behavior.
 - Sort by consequence; the maintainer can accept, amend, defer or reject by ID.
 - For audit only, leave recommendations as proposals. After an authorized batch, reconcile each
@@ -77,13 +70,11 @@ owns policy. Start read-only. A named topic narrows the pass; no previous report
 
 ## References
 
-- [`references/agents-md.md`](references/agents-md.md) — when writing or reviewing AGENTS.md or
-  equivalent standing instructions: choose what belongs inline and verify scoped pointers.
-- [`references/repository-docs.md`](references/repository-docs.md) — when reviewing repository
-  prose: judge a guide, reference, spec or decision record by its reader, purpose and status, not by
-  the size of the root prompt.
-- [`references/eval.md`](references/eval.md) — when the disputed claim is about model behavior and
-  static evidence cannot settle it: compare context variants on real tasks.
+Pick by the decision, not by the full list of files in the repo:
+
+- [Standing instructions](references/agents-md.md) — what belongs inline or behind a scoped pointer?
+- [Repository docs](references/repository-docs.md) — who needs this guide or decision record, and what should it cover?
+- [Experiment](references/eval.md) — only when static evidence can't settle a model behavior question.
 
 ## Completion
 

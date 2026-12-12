@@ -33,11 +33,7 @@ for folder in sorted(skills.iterdir()):
     if readme.count(f"[{name}](skills/{name}/SKILL.md)") != 1:
         raise SystemExit(f"Expected one README entry for {name}")
     for ref in re.findall(r"references/[\w-]+\.md", text):
-        # The spec and plan optionally use vv-verification's terminology.
-        owner = folder
-        if name in {"vv-spec", "vv-plan"} and ref in {"references/oracles.md", "references/evidence.md"}:
-            owner = skills / "vv-verification"
-        if not (owner / ref).is_file():
+        if not (folder / ref).is_file():
             raise SystemExit(f"{entry}: missing {ref}")
 
 legacy_path = re.compile(
