@@ -26,6 +26,12 @@ verify it. Leave the full implementation to the implementer.
 - Link to `[Specification](spec.md)` and, if present, `[Design context](design-context.md)`.
   Relative links keep working when the package moves to the archive.
 - Summarize the change, creation date, waves, affected modules, complexity, and why.
+- Before adding a component, search by domain behavior and actual consumers. Identify the
+  existing owner, compatible API or component to reuse. If a new implementation is necessary,
+  name the incompatible contract or boundary. Don't treat repeated legacy code as precedent.
+- Check applicable project and package rules (`REVIEW.md` or equivalent) and verification
+  guidance. Trace cross-cutting invariants beyond the files to edit. Resolve conflicts with the
+  agreed spec before planning a bypass.
 - For each affected component, reuse its ID and name from the spec, for example
   `### C-01: Cache store`. Describe its purpose, contract, and dependencies by component ID.
   Do not invent components the spec does not define.
@@ -48,11 +54,14 @@ For each task:
    or a small algorithm when it defines the behavior. Include constructors, type parameters,
    return types, and fields that define state. Put JSDoc-style behavior comments before
    functions, methods, and types. Do not copy a full implementation.
-4. Give each acceptance criterion its own bullet. Identify the property and its oracle: what
+4. Give each acceptance criterion its own bullet. Include affected mandatory invariants and
+   preserved behavior. Identify the property and its oracle: what
    observable result distinguishes correct behavior from a bug? Cover success, failure, edges,
    boundaries, and concurrency where relevant.
-5. Record mandatory independent reviews and their timing in acceptance. Mark optional reviews
-   as suggestions in the description. Direct implementation never waives a required review.
+5. Name the unit to accept (task or wave), its starting point and any integration check for
+   interactions across tasks. Record mandatory independent reviews, verification and their timing
+   in acceptance. Mark optional reviews as suggestions in the description. Direct implementation
+   never waives a required review.
 6. Give exact verification commands or scenarios, expected results, and inspectable evidence.
    Derive them from the spec and affected consumers, not a preferred implementation. A passing
    check that cannot reach the changed behavior does not count. If installed, use

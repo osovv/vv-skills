@@ -1,9 +1,9 @@
 ---
 name: vv-verification
-description: Use when you need to prove a change works — choose test levels and oracles, design reproduction and target tests, gather evidence, apply evidence-based testing or formal verification, and keep the verification stack maintainable
+description: Design, build or improve a verification stack, choose oracles and test levels, design reproductions, or apply formal methods. For routine evidence on a single delivery use vv-verify.
 ---
 
-# Verify a change
+# Design a verification stack
 
 Turn a correctness claim into sufficient evidence, not into a maximum number of tests. Decide what
 must be proven, which oracle can prove it, which test level reaches the risk, what artifact records
@@ -11,13 +11,19 @@ the result, and what remains unproven.
 
 Work in any language and any stack; the repository's own commands are the source of truth.
 
-Use this skill when a change needs a correctness claim, when a bug needs reproduction, when a test
-suite is slow, weak, or full of stale cases, when a state or concurrency flow needs stronger proof,
-or when a repository has no explicit verification map.
+Use this method for verification design, a slow or weak suite, hard-to-reproduce defects,
+stateful behavior needing stronger proof, or a missing map from claims to checks. For an existing
+stack, start at the actual gap. Designing a check does not authorize implementation or fixes.
+For routine execution use `vv-verify` if installed, or run the relevant existing checks directly.
 
 Do not use it to design a full AI eval program; use an eval only as one oracle.
 
 ## Workflow
+
+Agree on scope: advice, a specific check, or a working stack. Inspect current protections first.
+For project bootstrap load [Create your verification stack](references/create-your-verification-stack.md).
+Only build or modify approved parts. Prefer to eliminate invalid states in the design, then use
+types, lint or architectural checks for mechanical constraints. Reserve judgment for the rest.
 
 ### Choose the evidence
 
@@ -40,9 +46,9 @@ Do not use it to design a full AI eval program; use an eval only as one oracle.
 
 ### Reproduce and verify
 
-5. **Reproduce before fixing.** For a defect, write a failing reproduction or target test first.
-   Confirm that it fails for the reported reason, then fix, then confirm that it passes for the
-   right reason. Do not edit the reproduction to make the fix pass.
+5. **Design a negative control.** Show that the check can reject a known bad case and accept a
+   valid neighbor. For a defect, reproduce the failure for the reported reason before an authorized
+   fix and use the same test afterwards. Do not edit the reproduction to make the fix pass.
 6. **Consider formal methods.** For state machines, concurrency, protocols, permissions, money, or
    distributed flows, load `references/formal.md`.
    - Model the flow, state the invariant, run a model checker or proof, map any counterexample back
@@ -51,7 +57,7 @@ Do not use it to design a full AI eval program; use an eval only as one oracle.
    evidence ledger: claim, property, oracle, exact command, artifact, observed result, residual
    risk, and owner. The artifact must be reproducible from the command, not reconstructed from
    prose.
-8. **Execute and capture.** Run the command in the real environment. Capture exact output, exit
+8. **Execute and capture.** For approved work run the command in a suitable environment. Capture output, exit
    code, screenshots, traces, logs, counterexamples, or proof output. Keep the artifact with the
    change. If the run is flaky, record the flakiness rather than averaging it away.
 9. **Verify independently when material.** Self-verification is the author's feedback loop.
@@ -68,12 +74,8 @@ Do not use it to design a full AI eval program; use an eval only as one oracle.
     quarantine flaky tests, and use mutation or kill-matrix audits only where their cost is
     justified. Coverage is a weak signal; a test that cannot fail for the claimed reason is
     maintenance debt.
-12. For a single change, use the repository's existing checks and report any gap.
-    - A missing map is not permission to scaffold a stack.
-    - If the user wants a durable verification map and tooling, load
-      `references/create-your-verification-stack.md`: use the project's runner, `VERIFICATION.md` or
-      its existing equivalent, and project-local verify and maintain-verification skills.
-    - Register skills only with explicit approval.
+12. Keep `VERIFICATION.md` or its equivalent aligned with the actual runner, check ownership,
+    residual gaps and maintenance triggers. Don't generate local forwarding skills by default.
 
 ## Rules
 
@@ -137,12 +139,9 @@ without asking the author.
   counterexample mapping, tooling, and limits.
 - [`references/maintenance.md`](references/maintenance.md) — stale tests, mutation and kill-matrix
   audits, flaky tests, coverage versus value, and incident-to-regression practice.
-- [`references/create-your-verification-stack.md`](references/create-your-verification-stack.md) — a
-  language-agnostic bootstrap that discovers a repository's verification surface and generates the
-  stack: `VERIFICATION.md`, a thin verification CLI, and the project-local verify and
-  maintain-verification skills.
 
 ## Completion
 
-Every material claim carries an inspectable artifact: claim, property, oracle, exact command,
-result, and residual risk are recorded. Never claim completion without an inspectable artifact.
+For advice, name the checks to build, their discriminating cases and gaps; label them unexecuted.
+For a working stack, show what ran, what failure each protection caught, and what it still misses.
+Never claim a property was verified without inspectable evidence.

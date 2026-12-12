@@ -8,6 +8,9 @@
   and approve the spec and plan again. Renaming a file does not convert it.
 
 - Take a change from a design interview through an approved spec and plan to implementation with `vv-spec`, `vv-plan`, and `vv-execute`.
-- Review changes with `vv-review`. Use `vv-verification` to choose checks or generate a project verification CLI, `VERIFICATION.md`, and two local skills.
+- Separate change review (`vv-review`), evidence collection (`vv-verify`) and controller acceptance (`vv-accept`). `vv-plan` and `vv-execute` look for reuse before creation. Corrections target confirmed blockers, not unrelated legacy issues. Automatic corrections stop after at most two rounds per unit.
+- Use `vv-audit` for wider investigations and `vv-findings` for shared, unresolved Markdown records in `.vv/findings/`. Closed records live in Git history, not an archive directory.
+- Design reusable paths with `vv-codebase-design`. Set up working project checks and guidance with `vv-setup-project`, and maintain them with `vv-improve-context`.
+- **Setup change:** `vv-verification` focuses on verification design and infrastructure. Use `vv-verify` for routine checks. Setup no longer generates two local skill wrappers by default; existing local procedures are preserved.
 - Design interfaces with `vv-ui-design-principles` and write for different audiences with `vv-write-for-humans` and `vv-write-for-agents`.
 - Maintain project guidance with `vv-improve-context`, capture lessons with `vv-reflect`, and record unfinished work with `vv-handoff`.

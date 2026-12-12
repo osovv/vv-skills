@@ -1,6 +1,6 @@
 ---
 name: vv-improve-context
-description: Use when a repository's agent instructions, rules, skills or linked docs need a maintenance review against current Git changes and optional supplied session summaries, with the maintainer's decisions applied and verified
+description: Maintain project guidance after setup or drift. Check agent instructions, review rules, verification maps, skills and linked docs against the actual repository, then apply and verify approved changes.
 ---
 
 # Review project guidance
@@ -17,6 +17,14 @@ named topic narrows the pass; a request for audit only ends before edits.
    - Note audience and delivery: standing instruction, discovery metadata, on-demand body, human
      guide or shipped asset. If delivery is unknown, say so.
 2. Load the matching entry in [References](#references) when reviewing a file or section.
+   - Follow one change from the entry instructions through its applicable review rules and
+     verification map to the real command or procedure. Check a neighboring change that should
+     not trigger them. An example in the codebase is not necessarily a supported precedent.
+   - Check cross-cutting invariants beyond package paths. Flag silently weakened rules, broken
+     scope links and checks that no longer distinguish valid from invalid behavior.
+   - For existing design or architecture guidance, keep approved visual decisions and durable
+     ownership boundaries aligned with their sources. Don't generate an implementation inventory.
+     Use `vv-setup-project` for new environment setup, not as a prerequisite for maintenance.
    - Follow a changed claim to its owning code, config, decision or test; follow changed behavior
      back to unchanged guidance.
    - When a standing instruction points to a runbook, check both the trigger and whether the
@@ -24,6 +32,9 @@ named topic narrows the pass; a request for audit only ends before edits.
 3. Use only relevant sanitized history supplied for this project. If unavailable, state the gap and
    continue with Git and repository evidence.
 4. Link episodes to decisions, not just counts.
+   - When relevant, use recurring `.vv/findings/` mechanisms as evidence of a missing guard,
+     confusing API or stale example. Do not copy the backlog into instructions, change finding
+     status or promote a workaround to policy without a decision.
    - Was a reread after an edit? Was the unopened guide relevant to that task? Look for corrections,
      errors, late or helpful guidance, and real task candidates.
    - Cite supplied observations by source and present facts by checkout location. Do not infer

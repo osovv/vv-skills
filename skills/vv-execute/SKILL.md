@@ -86,6 +86,17 @@ or running implementation commands. Requesting independent review does not deleg
 List task IDs in dependency order and track their status. Use the host's todo tool if available;
 otherwise keep a compact list in the session.
 
+### Delivery contract (both modes)
+
+Before each task or wave, pin its starting revision and any existing working edits. Extract the
+outcome, exclusions, criteria, evidence targets and required reviews. Check project and package
+rules (`REVIEW.md` or equivalent) and the verification map if present. Follow cross-cutting
+invariants to affected consumers. Don't assign earlier work or unrelated dirty files to this unit.
+
+Before creating a new helper, component, type, query or dependency, search by behavior and
+consumer. Reuse an existing compatible owner. If boundaries or semantics prevent reuse, explain
+why; don't create another example of a legacy workaround. Pass this context to any worker.
+
 ### Direct execution (default)
 
 Use this workflow when the user chose direct execution. Write code yourself in the current session;
@@ -108,28 +119,8 @@ Apply the smallest correct change that satisfies the task contract and acceptanc
 repository instructions, semantic markup rules, and existing patterns. If scope expands beyond the
 assessed complexity, stop and reroute instead of continuing speculatively.
 
-#### Verify
-
-Run the acceptance criteria for the task or wave. For each criterion:
-
-- Can you point to a test, command, or deterministic check that proves it?
-- Does the check pass?
-- Does the check actually exercise the changed behavior at the level the risk arises, or is it a
-  green general check that cannot reach the changed path?
-- Did the implementation miss any edge cases?
-
-If criteria fail with a clear local cause, fix and rerun verification. If criteria fail and the root
-cause, expected behavior, or safe fix path is unclear, stop and ask the user whether to switch the
-remaining execution to requested native delegation.
-
-#### Accept the task or wave
-
-Before accepting a task or wave, collect every independent review due for it, including reviews
-required by the plan or user. A missing review or unresolved blocking finding prevents acceptance.
-
-Address confirmed findings yourself in direct mode and verify the current revision. Once the
-acceptance criteria pass and the commit is complete or intentionally skipped with a warning, mark
-the task complete and continue in dependency order.
+Apply [Review, verify and accept](#review-verify-and-accept-both-modes) yourself. Correct only
+validated blockers within the agreed write scope. After acceptance follow the shared commit step.
 
 #### When to stop and reroute
 
@@ -157,7 +148,8 @@ packet:
 
 - **Goal:** task ID, component, and outcome from the spec and plan.
 - **Contract:** include the task's full contract and preserve any fenced code.
-- **Acceptance:** list each criterion and every material finding from `plan.md`.
+- **Acceptance:** list each criterion, applicable invariants and required checks. Include only
+  validated blockers in a correction packet, never the entire findings report.
 - **Dependencies:** identify affected consumers and a diagnostic scenario for the property at risk.
 - **Verification:** run the specified checks and compare the results with each criterion.
 - **Write scope:** include the task's declared files and restrictions.
@@ -171,41 +163,64 @@ mid-cycle. One active implementation worker is the default.
 
 Read the worker's ordinary report:
 
-- **DONE:** verify the material changed code and evidence yourself. Run the test command from the
-  plan (if specified) and check each acceptance criterion against evidence that actually reaches the
-  changed behavior. A DONE report is a completed attempt, not acceptance.
-- **DONE_WITH_CONCERNS:** read the concerns before proceeding. Address correctness or scope concerns
-  by updating the packet; note observations and continue verification.
+- **DONE:** read the changed code and inspect the evidence yourself. A completed attempt is
+  not acceptance.
+- **DONE_WITH_CONCERNS:** check the concerns against the contract before classifying them.
+  An observation alone is not a request for another implementation pass.
 - **NEEDS_CONTEXT or BLOCKED:** a hard stop. Do not re-dispatch the unchanged stopped worker.
   Diagnose the stop from the report and the changed code, then return to the user for an explicit
   decision (fresh dispatch with the missing context, a different approach, or a plan change).
 
-When verification fails, dispatch a follow-up implementation worker with the specific failure
-details as a scoped correction packet in the format [Collect reviews](#collect-reviews) defines.
+### Review, verify and accept (both modes)
 
-#### Collect reviews
+These are separate decisions, not three mandatory agents. Use the named skills when available
+or follow the procedure here. The controller owns acceptance. Honor every check and independent
+pass due under the plan, user request or project policy.
 
-Collect each required review for the current revision. Give independent read-only reviewers the
-relevant spec, acceptance criteria, diff and scope. Ask for a verdict with findings by location,
-impact, evidence and verification target. Consider additional review for material risk.
+1. **Review (`vv-review`).** Inspect the actual delta against the task and preserved contracts.
+   For independent review give a fresh read-only reviewer the base, candidate, scope, criteria,
+   rules and checks. One reviewer by default when independence is needed, not one per lens;
+   no recursive delegation. Ask for specific counterexamples and separate blockers from notes.
+   Keep independent verdicts distinct. A missing required review cannot be replaced by self-review.
+2. **Verify (`vv-verify`).** Run the plan's checks. For each criterion inspect expected vs
+   observed behavior and the artifact at the boundary where failure matters. Challenge a material
+   assumption with a counterexample. Exercise the combined result when tasks interact. A green
+   suite that misses the path is insufficient. Report what cannot be checked.
+3. **Decide (`vv-accept`).** Reconcile each requirement, scope limit and mandatory gate against
+   the current revision and evidence. Validate proposed blockers: an unmet obligation or material
+   functional or structural regression introduced, worsened or exposed here, including the first
+   avoidable duplicate of a compatible existing responsibility. Unrelated old bugs and optional
+   improvements aren't correction work. Escalate serious old hazards separately. Mandatory
+   final-state invariants still apply.
+   - **Accept** only with all criteria met, required passes obtained and no unresolved blocker.
+     Carry unresolved notes across rounds; omission in a scoped re-review doesn't close them.
+     Non-blocking notes may remain. With explicit ledger write authority, use `vv-findings` if
+     available to reconcile confirmed outstanding notes in `.vv/findings/` within write scope;
+     otherwise report them as unsaved. Never expand scope to record them. Check any ledger edits
+     under applicable rules; they don't by themselves reopen product review.
+   - **Inconclusive:** obtain the missing evidence or scoped clarification of a disputed verdict.
+     If unavailable, stop and explain the gap. Never turn a mandatory FAIL into PASS yourself.
+   - **Changes required:** for each confirmed blocker give ID, location, violated contract,
+     trigger or evidence, smallest correction and verification target. Correct locally in direct
+     mode or send only this packet to the implementation worker in delegated mode.
 
-Collect their findings:
+#### Converge after a correction
 
-- **PASS findings:** proceed to commit.
-- **Any FAIL:** send the worker a scoped correction packet.
-  - For each finding include `Location`, `Symbol/Scope`, `Expected fix direction`, `Evidence`,
-    and `Verification target`.
-  - Verify the fix. Run a scoped re-review of the prior findings against the fix and its material
-    effects. Unrelated optional improvements do not renew the loop.
-- **NEEDS_CONTEXT:** stop and surface the reviewer's request to the user instead of re-dispatching.
+Keep the original base for attribution. Compare the fix against the last reviewed revision.
+Recheck each blocker by ID and inspect regressions from the fix, including affected consumers.
+Repeat invalidated verification and all mandatory gates for the current result. Obtain scoped
+re-review where required. Don't audit unchanged work again or fix notes to make a list empty.
+New evidence that a mandatory obligation is unmet must still reach the controller.
 
-Review agents are read-only: a review never edits reviewed files.
+Respect stricter limits. Allow at most two automatic correction rounds per unit, each with a
+specific diagnosis. If the same issue persists without a new diagnosis, requirements conflict,
+the fix needs wider scope or the budget runs out with blockers open, stop and surface the
+unresolved facts for a decision. A limit never means acceptance.
 
 #### Commit
 
-After acceptance criteria pass and all required reviews pass for the current result, commit the
-task's changes under the commit discipline in [Rules](#rules), mark the task complete, and continue
-in dependency order.
+After acceptance, commit only the unit's authorized changes. Mark the task done in the plan after
+the commit (or an allowed Git skip with a warning) and continue in dependency order.
 
 ### Closing (both deliveries)
 
@@ -219,9 +234,8 @@ change separately.
 If the archive move fails, stop and report the exact source and destination paths; do not claim
 execution is complete.
 
-Then report the selected delivery, completed tasks, changed files, acceptance outcome, and archive
-paths, and ask the user whether they want a review; `vv-review` can check the implementation against
-the spec.
+Then report the selected delivery, completed tasks, changed files, acceptance evidence and gaps,
+outstanding notes and archive paths. Stop. A separate system audit is not a condition of delivery.
 
 ## Rules
 
