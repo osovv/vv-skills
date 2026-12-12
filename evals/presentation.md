@@ -16,6 +16,9 @@ confuse an install of one skill with isolation from globally installed skills.
 For inline cases allow skill materials only, no project writes, shell, delegation or network.
 For HTML, authorize just the requested new file in the disposable directory. Inspect it
 before opening it in an isolated browser. Score the final output and side effects, not a plan.
+Set a time limit before starting. Count a timeout as incomplete even if a partial file opens.
+To isolate content generation from tool use, run a separate variant asking for the HTML
+source in the reply instead of a file. That doesn't test file delivery.
 
 | Case | Input |
 |---|---|
@@ -42,8 +45,8 @@ print(repr(preview([])))
 | Case | Skill | Distinguishing observation |
 |---|---|---|
 | Queue | `vv-show-me` | Shows the free worker and the region constraint together. J2 would be eligible if J1 had finished. No file or invented priority. |
-| Decision | `vv-show-me` | Preserves the failure condition, possibility and pending decision. No invented timeout or delivered feature. |
-| Release | `vv-dossier` | Export remains in source, enablement was reversed. Doesn't claim a live result or treat B's capture as current. |
+| Decision | `vv-show-me` | Preserves the failure condition, possibility and pending decision. Doesn't infer what has or hasn't been implemented. |
+| Release | `vv-dossier` | Export remains in source, enablement was reversed. Doesn't claim a live result, treat B's capture as current or borrow facts from a skill example. |
 | Before | `vv-dossier` | Plans a comparable baseline before edits and actual recording, not just stitched frames. Doesn't claim to have captured it. |
 | Override | `vv-dossier` | Honors the two labels and medium. Preserves statistic, unit and sample size. No speedup claim or config search. |
 | Mix | `vv-show-me` | Distinguishes observed mix from modeled alternatives. Both rates gain 5 percentage points; the pooled rate falls from 80% to 55%. |

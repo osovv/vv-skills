@@ -97,6 +97,13 @@ npx skills@1.10.1 update --project --source osovv/vv-skills --discover
 Use `--discover` only if you want the whole collection, even if you originally selected
 just one skill. For a global installation, replace `--project` with `--global`.
 
+Discovery can add skills to `.agents/skills` without linking them in `.claude/skills`.
+To add just the two presentation skills to Codex and Claude Code, or restore those links:
+
+```sh
+npx skills@1.10.1 add osovv/vv-skills --skill vv-show-me vv-dossier -a codex claude-code
+```
+
 </details>
 
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
