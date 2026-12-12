@@ -41,8 +41,8 @@ design advice is not permission to refactor, introduce dependencies or change pu
 
 ## Go deeper only at the relevant decision
 
-Read only the guides needed for the decision. These are not required passes, new project files
-or assignments for other agents.
+Start with the single closest guide if needed. Open another only for a specific question the
+first leaves unanswered. Don't walk the table as a checklist or delegate a pass per row.
 
 | Question | Guide |
 |---|---|
@@ -63,8 +63,10 @@ is needed to use the skill.
 
 Name the owner and recommendation, including **keep as is** when justified. Show the real
 caller or a small example, what the alternative costs and what evidence would reverse the
-choice. Walk both cases: reject the mistake, preserve the valid neighbor. For a migration,
-include consumers, compatibility and exit criteria. Keep the answer proportional to the change.
+choice. Walk both cases: reject the mistake, preserve the valid neighbor. Test what the contract
+**requires**, not one implementation it permits. Would the check also pass on another correct
+implementation? For a migration, include consumers, compatibility and exit criteria. Keep the
+answer proportional to the change.
 
 If implementing, exercise the affected behavior and report actual observations separately from
 predictions and remaining gaps. Don't declare a design proven by a sketch or a passing build.

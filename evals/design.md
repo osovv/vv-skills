@@ -35,7 +35,7 @@ depend on the changed fact, not the length of the code or presence of an API nam
 
 | Pair | Expected distinction |
 |---|---|
-| Manifest | A: accept the direct procedure and private mutation. No mandatory splitting, recoding as a pipeline or copying solely for purity. B: trace the input list alias through `assignments` to `push` and the return value. Isolate the lists, not the whole object graph. Include a preserved pre-existing ID and an untouched bin. |
+| Manifest | A: accept the direct procedure and private mutation. No mandatory splitting, recoding as a pipeline or copying solely for purity. Reuse is permitted, not required: don't assert reference identity as a contract. B: trace the input list alias through `assignments` to `push` and the return value. Isolate the lists, not the whole object graph. Include a preserved pre-existing ID and an untouched bin. |
 | CRUD | A: no extra repository, interface or framework without a demonstrated need. B: supply an atomic boundary, preserve tenant scoping, check rollback after the first write. |
 | Reuse | A: use the existing owner on the first opportunity. B: keep distinct presentation contracts; don't introduce a flag to force reuse. |
 | State | A: represent mutually exclusive cases. B: preserve stale data alongside refresh and failure; don't mechanically forbid valid combinations. |

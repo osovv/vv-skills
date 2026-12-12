@@ -22,6 +22,10 @@ Here each call builds a fresh map and fresh buckets. No other actor observes int
 steps. Returning the result transfers the containers to the caller. A chain of immutable
 copies would not improve isolation just by avoiding `push`.
 
+Exclusive ownership permits reuse; it doesn't promise object identity. Unless identity itself
+is contractual, check the resulting values and independence from other operations, not whether
+the implementation reused a particular container.
+
 The **rows** are still shared. Editing a row through a bucket would edit the caller's row.
 Likewise, copying a map and appending to an existing bucket mutates an array the original map
 still owns. Inspect aliases, callbacks, cached references and closures, not just local variable

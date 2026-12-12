@@ -38,6 +38,14 @@ test("with fresh owned inputs, order, capacity and rejections agree across calls
   assert.deepEqual(first, expected)
 })
 
+test("a transfer permits but does not require reusing the input lists", () => {
+  const source = bins()
+  const direct = planManifest(bins(), parcels)
+  const copied = planManifest(source.map(bin => ({ ...bin, parcelIds: [...bin.parcelIds] })), parcels)
+  assert.deepEqual(copied, direct)
+  assert.notEqual(copied.manifest[1].parcelIds, source[1].parcelIds)
+})
+
 test("the same implementation cannot promise an unchanged borrowed snapshot", () => {
   const input = bins()
   const before = structuredClone(input)
