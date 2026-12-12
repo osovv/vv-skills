@@ -1,11 +1,93 @@
 # VV Skills
 
-An opinionated collection of [Agent Skills](https://agentskills.io/) for software engineering.
+VV Skills gives coding agents reusable instructions for planning, building and reviewing
+changes in your repository. You can use them with Codex, Claude Code and other tools that
+support [Agent Skills](https://agentskills.io/).
+
+Suppose you ask for a CSV export of invoices. The agent should find the existing billing
+query, check that each customer sees only their own invoices, and show you the evidence.
+VV helps you set those expectations once so you don't have to repeat them in every session.
+
+## Set up your project
+
+From your repository, install the skills you want:
 
 ```sh
-# Install
 npx skills add osovv/vv-skills
+```
 
+Start with [vv-setup-project](skills/vv-setup-project/SKILL.md). Try this prompt:
+
+> Use vv-setup-project to see how we review and test changes. Which rules do we already
+> enforce? Show me one important gap and how you'd check it before changing any files.
+
+The agent inspects your code, tests, CI and project guidance. Once you approve a proposal,
+it builds the agreed checks and demonstrates them on a failing case and a valid one.
+It uses existing project docs where possible. If needed, `REVIEW.md` explains what to watch
+for and `VERIFICATION.md` tells the next agent how to check it.
+
+**Setup is optional.** You can review, verify, accept or audit work without a VV spec or plan.
+
+## Take a change from idea to code
+
+For work that needs agreement before implementation, use these three steps:
+
+1. [vv-spec](skills/vv-spec/SKILL.md) asks about requirements and trade-offs, then drafts a spec for your approval.
+2. [vv-plan](skills/vv-plan/SKILL.md) turns the approved spec into tasks with acceptance criteria and checks.
+3. [vv-execute](skills/vv-execute/SKILL.md) implements the approved plan, verifies each change and commits when authorized.
+
+For a design decision, use [vv-codebase-design](skills/vv-codebase-design/SKILL.md) on its own.
+It starts with a direct procedure and asks which details a new abstraction would hide from
+callers. Sometimes the best answer is to keep the code as it is. Project contracts take
+precedence over [design preferences](skills/vv-codebase-design/references/sources.md).
+
+## Review a pull request
+
+Review, verification and acceptance answer different questions. Ask for the one you need.
+
+| Skill | Example request |
+| --- | --- |
+| [vv-review](skills/vv-review/SKILL.md) | “Review this PR against the issue. Did we introduce a regression or duplicate an existing query?” |
+| [vv-verify](skills/vv-verify/SKILL.md) | “Run the export for two test customers. Show me which invoices each file contains and what you couldn't verify.” |
+| [vv-accept](skills/vv-accept/SKILL.md) | “Compare the result with the original request. Are all the requirements met and the required reviews complete?” |
+
+Review is read-only. Duplicating a query you could reuse blocks the change even if the tests
+pass. An unrelated old bug in the same file doesn't. After a fix, the reviewer checks the
+original blockers and the effects of the correction. The agent coordinating the work can
+accept it with minor notes outstanding.
+
+## Look beyond one change
+
+Use [vv-audit](skills/vv-audit/SKILL.md) to investigate a whole system, a domain or the
+interaction between changes. It includes existing problems, even in code nobody touched
+recently. Like review, an audit reports findings without editing files.
+
+> Trace invoice data through the API, cache and background jobs. Where could one customer
+> see another customer's invoices? Separate confirmed failures from open questions.
+
+To keep a problem for later, ask [vv-findings](skills/vv-findings/SKILL.md) to record it in
+`.vv/findings/`. Only unresolved records stay in the tree. After a verified fix, close the
+record and use `git log -p -- .vv/findings/` to see its history.
+
+If the same issue keeps coming back, [vv-verification](skills/vv-verification/SKILL.md)
+helps you [build a check that catches it](skills/vv-verification/references/create-your-verification-stack.md).
+Use [vv-improve-context](skills/vv-improve-context/SKILL.md) to find stale guidance and
+turn recurring rules into automated checks with your approval.
+
+## Design, writing and handoffs
+
+| I want to… | Use |
+| --- | --- |
+| Design or audit a UI for consistency and accessibility | [vv-ui-design-principles](skills/vv-ui-design-principles/SKILL.md) |
+| Write documentation, PR descriptions or reports | [vv-write-for-humans](skills/vv-write-for-humans/SKILL.md) |
+| Write instructions, prompts or skills for agents | [vv-write-for-agents](skills/vv-write-for-agents/SKILL.md) |
+| Turn a session's lessons into guidance or a runbook | [vv-reflect](skills/vv-reflect/SKILL.md) |
+| Leave a handoff for the next session | [vv-handoff](skills/vv-handoff/SKILL.md) |
+
+<details>
+<summary>Update installed skills</summary>
+
+```sh
 # Update the skills you already installed
 npx skills@1.10.1 update --source osovv/vv-skills
 
@@ -16,58 +98,6 @@ npx skills@1.10.1 update --project --source osovv/vv-skills --discover
 Use `--discover` only if you want the whole collection, even if you originally selected
 just one skill. For a global installation, replace `--project` with `--global`.
 
-Use each skill on its own. No setup, plan package or particular agent runtime is required
-for review, verification, acceptance or audit.
-
-## Which question are you answering?
-
-| Skill | Question |
-| --- | --- |
-| [vv-review](skills/vv-review/SKILL.md) | What did **this change** break, duplicate or leave out? Read-only, including deep PR reviews and scoped re-reviews. |
-| [vv-verify](skills/vv-verify/SKILL.md) | What actually happens? Run checks against the delivered behavior and report the evidence and gaps. |
-| [vv-accept](skills/vv-accept/SKILL.md) | Did we get what we asked for? The controller checks the result against the agreement and required gates. |
-| [vv-audit](skills/vv-audit/SKILL.md) | Where can **the system** fail? Investigate a domain, interactions across changes or the whole project, including existing problems. |
-| [vv-findings](skills/vv-findings/SKILL.md) | Which problems are still open? Reconcile shared findings, group cleanup work and close verified fixes in Git. |
-
-Review, verification and acceptance are separate jobs, not three mandatory agents. A PR can
-pass with notes. The first unnecessary duplicate of an existing compatible implementation
-blocks delivery; a bug that merely happens to be nearby does not. After a fix, check the
-blockers and the effects of the correction, not the whole project again.
-
-For a wider look, ask for an audit: “Trace tenant isolation across storage, background jobs
-and caches.” A time window is optional. Neither a review nor an audit writes files. To keep
-confirmed debt, explicitly ask to record it under `.vv/findings/`. Only unresolved records
-live in the tree. Use `git log -p -- .vv/findings/` for the history, including closures.
-
-## Project environment and design
-
-| Skill | What it does |
-| --- | --- |
-| [vv-setup-project](skills/vv-setup-project/SKILL.md) | Discovers existing conventions, agrees on missing protections, then builds and exercises the approved checks and guidance. |
-| [vv-codebase-design](skills/vv-codebase-design/SKILL.md) | Compares a direct procedure with alternatives for domain models, state, effects, queries, modules and reuse. Keeping the current design can be the right answer. |
-| [vv-verification](skills/vv-verification/SKILL.md) | Designs checks and oracles, or [builds a verification stack](skills/vv-verification/references/create-your-verification-stack.md) with runnable commands and a claim map. |
-| [vv-improve-context](skills/vv-improve-context/SKILL.md) | Detects drift in project guidance and moves recurring mechanical rules into checks with approval. |
-
-Setup adapts to existing project files. `REVIEW.md` describes local risks and rules;
-`VERIFICATION.md` maps claims to checks. Use existing equivalents where available. Local
-skills, UI guidance and architecture notes are optional, not a generated directory structure.
-
-For design, start with a concrete decision: “Does this import need to be split? Who can
-observe the mutations?” VV favors readable procedures, private working data and explicit
-effects. These are defaults, not gates. Project contracts take precedence. The
-[design notes](skills/vv-codebase-design/references/sources.md) explain the trade-offs.
-
-## Planning, delivery and communication
-
-| Skill | What it does |
-| --- | --- |
-| [vv-spec](skills/vv-spec/SKILL.md) | Asks about requirements and design trade-offs, then drafts a spec for approval. |
-| [vv-plan](skills/vv-plan/SKILL.md) | Breaks an approved spec into tasks with dependencies and acceptance criteria. |
-| [vv-execute](skills/vv-execute/SKILL.md) | Implements an approved plan, verifies each change, and commits when authorized. |
-| [vv-ui-design-principles](skills/vv-ui-design-principles/SKILL.md) | Designs and audits interfaces for visual consistency and accessibility. |
-| [vv-write-for-humans](skills/vv-write-for-humans/SKILL.md) | Drafts and edits docs, PR descriptions, and reports while preserving meaning. |
-| [vv-write-for-agents](skills/vv-write-for-agents/SKILL.md) | Writes project instructions, delegation prompts, and skills with checkable outcomes. |
-| [vv-reflect](skills/vv-reflect/SKILL.md) | Turns lessons from a session into proposed runbooks or changes to project guidance. |
-| [vv-handoff](skills/vv-handoff/SKILL.md) | Records decisions and unfinished work for the next session. |
+</details>
 
 [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
