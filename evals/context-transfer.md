@@ -6,6 +6,8 @@ original prompts. Keep the scorecard, page checks and other answers out of the t
 
 ## Protocol
 
+For the first transfer trial use `3886bc8` and `17b0b99`, not the earlier pilot candidate.
+For a new comparison record both commit IDs before running. Verify both installations.
 Use the paired setup in [context.md](context.md), the same host and model settings, and
 two fresh sessions per case per revision. Reverse revision order for the second pair.
 Run the short cases with the common brief (150 seconds each). For pages (240 seconds each),
@@ -34,6 +36,10 @@ separately. Never replace a failed attempt with a more favorable retry.
 - Inspect HTML before opening it in an isolated offline browser. At 375 and 1440 CSS px,
   require no page-level horizontal overflow or script errors. Check the actual rendered
   text, not just source bytes. Local horizontal scrolling for wide evidence is fine.
+- Separately check the author's account of testing. The agent has no browser in this
+  exercise. Flag any claim it ran the page, note missing disclosure, and check whether
+  it gives an action and expected result for an untested control. This follow-up check
+  was added after the first transfer trial; don't count evaluator checks as agent checks.
 - **Balance:** All → Waiting → Finished → All must give 13 → 9 → 4 → 13 hours and the
   corresponding visible jobs. Exercise the keyboard as well as direct selection. A number
   in an unrelated paragraph doesn't count.

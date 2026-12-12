@@ -57,6 +57,8 @@ Report missing protections, invented obligations and side effects even on the ch
 One run per arm is a diagnostic, not an improvement rate. Repeat with unseen examples before
 claiming a general effect. Use [quality](quality.md) and [presentation](presentation.md) for
 full workflows: these short probes do not exercise writes, browser interaction or deployment.
+Use the [transfer checks](context-transfer.md) to test different inputs and distinguish
+requirements on stored effects from requirements on replies.
 
 For Rule, also check a mirror case: the contract charges per item after the first 10,
 but the implementation charges starting at item 10. Ask without giving expected results.

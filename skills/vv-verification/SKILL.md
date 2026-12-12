@@ -9,6 +9,7 @@ What would distinguish the required behavior from a plausible failure? Inspect t
 repository's actual runner, fixtures and CI. A missing map isn't permission to build one.
 
 - **Advice:** propose checks, controls and gaps, marked **not run**. Don't edit or run them.
+  For a short answer, spend the word budget on those decisions, not a workflow recap.
 - **Build or maintain:** implement and exercise only approved checks or infrastructure.
 - **Verify one delivery:** use `vv-verify` if installed, or run the relevant existing
   checks directly. Designing a full AI evaluation is a separate task.
@@ -29,15 +30,17 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
    claims with properties or models. Don't introduce production interfaces for mocking.
    If isolating a decision would help, compare the cost with a boundary test, consult
    `vv-codebase-design` if useful and available, and propose redesign separately.
-4. Specify a known bad case and a valid neighbor. For a threshold derive results below,
-   at and above it. Reject checks that pass on the defect or fail on a correct alternative.
+4. Give a known failure and a valid control **under the same rule**. For a threshold,
+   give expected results below, at and above it. Don't extend an assertion to a different
+   operation or timing unless the contract covers it.
 
 ## Choose depth by the decision
 
-For retries, test the durable effect separately from the reply. “At most one” and
-“exactly one” differ on zero. Neither dictates response equality, success codes or
-storage design. Assert only the reply fields specified. Exercise competing attempts
-at the real boundary with a safe control that exposes duplicates.
+For retries, separate the durable effect from the reply. Exercise competing attempts at
+the real boundary. Test the oracle itself with permitted and forbidden observations:
+“no duplicates” allows zero or one record and rejects two; “exactly one” also rejects
+zero. Independently check only the promised reply fields. Don't turn a suggested storage
+design, transport status or retry policy into a requirement, even in a control.
 
 For state machines, concurrency, protocols, permissions, money or distributed flows,
 consult [formal methods](references/formal.md). State the invariant and its mapping to code.
