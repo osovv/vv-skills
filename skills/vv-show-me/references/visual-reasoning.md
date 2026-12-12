@@ -1,52 +1,28 @@
 # Choose what the reader should compare
 
-These are illustrative examples, not required formats.
-
-## Trace a decision
-
-Suppose a scheduler can run jobs in parallel, but only one job per account. Why does a
-newer job start first? A module diagram would hide the deciding fact.
-
-```text
-Running:  A1                      One worker is free.
-Waiting:  A2 → B1
-          │    └─ account B free → start B1
-          └────── account A busy → leave A2 queued
-```
-
-If A1 finishes before selection, A2 starts instead. The rule is “oldest eligible job”,
-not “newest first”. The example needs both the queue order and the account constraint.
-
-For real code, anchor the decision to the relevant symbol or source. Show a *possible*
-interleaving as such. A call tree shows nesting; it doesn't establish the order of two
-independent callbacks. To explain a race, line up the two actors against the same events.
-
-## Compare alternatives at the point of use
-
-For “should we cache a price?”, hold the price change fixed:
+For “should we cache a price?”, try the same hypothetical rate change on two screens:
 
 | Reader | At booking | After a rate change | Which fact matters? |
 |---|---|---|---|
 | Quote screen | $40 | $45 | What would a new booking cost? |
 | Signed receipt | $40 | $40 | What did this customer agree to? |
 
-These are two requirements, not two competing implementations of the same requirement.
-Before recommending a design, establish which question the caller asks. If that is the
-unresolved choice, show its consequences rather than deciding it in the diagram.
+Those are different requirements. If the choice is unresolved, show its consequences
+rather than deciding it in the diagram.
 
-## Make research inspectable
+## Make research explorable
 
-Start with the finding that changes the reader's decision. A short overview can lead to
-a map of dependencies, then to the evidence behind one proposal. Keep a direct route back.
-For each disputed conclusion separate the observation, interpretation and missing test.
-Attribute quotes and link the primary source near the claim. Distinguish a group's decision
-from one participant's suggestion.
+Give the reader a useful action. Selecting a stage might reveal its share of total time
+and cost. Stepping through an algorithm might highlight the state each operation changes.
+For a long discussion, link the decision map to the evidence behind each proposal.
+If interaction adds nothing, keep the comparison static.
 
-- Use aligned positions for magnitude, a line for ordered change, a table for exact lookup.
-  If bar length encodes magnitude, start at zero. Keep scales stable across panels.
-- Show units, sample sizes, denominators, time windows and missing values where relevant.
-  A missing run isn't zero. Compare like populations or expose the change in composition.
-- Check the headline against a subgroup or alternate assumption. If the conclusion reverses,
-  show both readings. Don't turn a correlation into a causal story.
-- Give a readable text or table equivalent for a consequential chart. A color key alone
-  doesn't tell someone which option wins, by how much, or under what conditions.
+- Keep scales comparable and start magnitude bars at zero. Show units, denominators,
+  sample sizes and time windows. Missing isn't zero. Make changes in population visible.
+- Keep the effect near its control. Show assumptions, distinguish projections from
+  observations and let readers recover the original case. Check a boundary independently
+  of the page's calculation. If a subgroup reverses the conclusion, show both readings.
+- Provide text equivalents, keyboard controls, visible focus and non-color cues. Keep the
+  main point readable on narrow screens and if scripts fail. Test reset and empty states.
+- Keep assets local by default. A hidden panel or remote diagram request can expose the
+  same data as the page itself.
