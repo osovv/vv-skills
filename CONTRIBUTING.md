@@ -8,15 +8,29 @@ Use the host's available tools rather than requiring a particular plugin or name
 
 Update the [skill index](README.md) when adding or renaming a skill. Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased). In the PR, include a prompt you tried, the expected result, what you observed, and any untested cases.
 
+### Keep the README useful to a first-time reader
+
+Explain what the collection does and why someone would use it. Lead with a short install
+command and optional project setup. Address prompts to the reader's agent, not a specific
+client. Help readers choose between similar skills by naming the result each returns.
+Keep the method and its trade-offs in the skill and its references.
+
 ## Local checks
 
 Use Python 3 with PyYAML, Node.js 22.20+, npm, Git, and `diff`. Run `python3 .github/check.py` from the checkout. The install test uses a temporary project and compares the installed files for Codex and Claude Code with `skills/`.
+
+For a behavior change, try a case where the skill should act, a counterexample that exposes a
+wrong decision, and a nearby valid case it should leave alone. Grade the recommendation **and**
+the obligations it introduces. Would a proposed test reject a different correct implementation?
+For example, transferring ownership permits reusing a list; it doesn't require returning the
+same object.
 
 For review, verification and acceptance changes, use the [quality skill trials](evals/quality.md)
 to exercise actual decisions. Keep expected answers outside the agent's prompt.
 
 For codebase design, use the [paired design trials](evals/design.md). Run
 `node --test evals/design.test.mjs` to verify the fixture, then evaluate the agent separately.
+See the [design prompt experiment](evals/design-priming.md) for a comparison of wording variants.
 
 ## Versioning
 
@@ -28,5 +42,26 @@ Start at `v0.1.0`. Use patch releases for compatible fixes and minor releases fo
 
 1. Review `CHANGELOG.md`. Move the pending notes under `## vX.Y.Z — YYYY-MM-DD`, leave an empty `## Unreleased` above them, and include migration steps for incompatible changes. Merge the notes into `main`.
 2. Select the exact commit on `main` with a passing **Check skills** run. Check the diff since the previous tag for host-specific dependencies. Exercise changed workflows in a real agent; the automated checks verify installation, not agent behavior.
-3. In GitHub Releases, create a draft for that commit with the new `vX.Y.Z` tag. Use the matching changelog section as the release notes. Check the target SHA and publish only when approved. Never move a published tag.
-4. In a clean project, run `npx skills@1.10.1 add osovv/vv-skills@vX.Y.Z --list` with the actual tag. Compare the list with the tagged README.
+3. If skills were added, removed or renamed, [check the upgrade paths](#check-the-upgrade-paths)
+   before publishing. A clean install alone doesn't show what existing users will get.
+4. In GitHub Releases, create a draft for that commit with the new `vX.Y.Z` tag. Use the matching changelog section as the release notes. Check the target SHA and publish only when approved. Never move a published tag.
+5. In a clean project, run `npx skills@1.10.1 add osovv/vv-skills@vX.Y.Z --list` with the actual tag. Compare the list with the tagged README.
+
+### Check the upgrade paths
+
+Use disposable projects and an isolated home. Point a temporary Git source at the previous
+release (or the pre-change baseline). Track its default branch, not a pinned tag. Prepare two
+full installations and two partial ones with just one retained skill each. Advance the test
+branch to the candidate without changing the source URL.
+
+- **Fresh install:** install all candidate skills in a clean project. Compare names with the
+  candidate README and files with `skills/`.
+- **Normal update:** in one full and one partial installation, run the [README](README.md)
+  update command with `--project --source <test-source>`. Check that retained skills update
+  without adding unselected skills. For removals or renames, compare prompts and remaining
+  files with the migration notes.
+- **Discovery:** run the same update with `--discover` in the other two installations. Compare
+  both with the fresh install. Check for missing skills, obsolete copies and unwanted changes.
+
+Record the CLI version, source revisions and observed differences. If the results disagree with
+the documented behavior, resolve the discrepancy before publishing.

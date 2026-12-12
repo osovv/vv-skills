@@ -9,7 +9,7 @@ Make the intended operation easy to follow, hard to misuse and easy to find next
 Return a proposal unless implementation is explicitly authorized. Keep the caller's scope:
 design advice is not permission to refactor, introduce dependencies or change public contracts.
 
-## What takes precedence
+## Design philosophy
 
 - **Obligations:** preserve the agreed behavior, safety invariants and applicable project rules.
   Check domain decisions, real consumers and supported examples. A repeated workaround isn't
@@ -21,6 +21,18 @@ design advice is not permission to refactor, introduce dependencies or change pu
   model or a concrete trade-off can justify a different choice.
 - **Heuristics:** a long procedure, a short wrapper or similar code is a reason to investigate,
   never a verdict. Don't turn a preference into a project rule or review blocker.
+
+What complexity belongs to the problem, and what did the implementation add?
+That question from *No Silver Bullet* and *Out of the Tar Pit* guides three choices:
+
+- **Information hiding** (Parnas, McConnell's *Code Complete*): keep the business sequence
+  visible and hide the decisions callers can forget. Inlining and extraction are both
+  refactorings (Fowler).
+- **Domain modeling:** establish what terms mean in this bounded context (Evans). In a
+  functional model (Wlaschin), algebraic data types can express exclusive alternatives
+  while independent facts coexist.
+- **Values and time** (Hickey, Clojure): distinguish an identity from a snapshot. A live
+  estimate can follow new inputs; an agreed price is a historical fact.
 
 ## Work from a change, not a target architecture
 

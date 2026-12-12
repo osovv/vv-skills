@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `vv-codebase-design` now explains its design philosophy in the skill itself: start with
+  a direct procedure, model domain decisions with values, and distinguish private mutation
+  from shared state. These are defaults for open choices, not new review requirements.
+
 ## v0.1.0 — 2026-12-12
 
 First release of the 17-skill collection.
