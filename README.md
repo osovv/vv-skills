@@ -16,13 +16,11 @@ along with any other skills you want:
 npx skills add osovv/vv-skills
 ```
 
-Then ask Codex:
+Then ask your agent:
 
 ```text
 Use $vv-setup-project to document our code review rules and set up checks for this repo.
 ```
-
-In Claude Code, use `/vv-setup-project`.
 
 The agent inspects your code, tests and CI before proposing changes. Once you approve,
 it records the rules in your project docs and shows which failures the new checks catch.
