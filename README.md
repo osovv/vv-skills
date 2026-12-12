@@ -49,6 +49,17 @@ For larger changes, you can work in three steps:
 A clean review means the reviewer found no blockers. If a required check is still missing,
 the task can pass review while `vv-accept` returns **inconclusive**.
 
+## Explain an idea or show what shipped
+
+- [vv-show-me](skills/vv-show-me/SKILL.md) explains a concept, design choice or research
+  finding visually, from a sketch in chat to an interactive HTML article.
+- [vv-dossier](skills/vv-dossier/SKILL.md) shows what a task, PR or release delivered,
+  with evidence and gaps. Ask before work starts if you want a before/after comparison.
+  You can also ask about work someone else did.
+
+Both work on their own. Set preferences in your personal or project instructions, or point
+your agent to a report template there. No extra configuration is required.
+
 ## Deep review and audits
 
 Use [vv-audit](skills/vv-audit/SKILL.md) for a deep review of a subsystem or the entire
@@ -85,6 +96,13 @@ npx skills@1.10.1 update --project --source osovv/vv-skills --discover
 
 Use `--discover` only if you want the whole collection, even if you originally selected
 just one skill. For a global installation, replace `--project` with `--global`.
+
+Discovery can add skills to `.agents/skills` without linking them in `.claude/skills`.
+To add just the two presentation skills to Codex and Claude Code, or restore those links:
+
+```sh
+npx skills@1.10.1 add osovv/vv-skills --skill vv-show-me vv-dossier -a codex claude-code
+```
 
 </details>
 

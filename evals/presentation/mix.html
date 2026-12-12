@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Both rates rose. Why did the total fall?</title>
+<style>
+  :root { --ink:#142736; --blue:#174da0; --teal:#006355; --line:#c8d3db; --wash:#eef4f7; }
+  * { box-sizing:border-box }
+  body { margin:0; color:var(--ink); background:white; font:1.0625rem/1.55 Lato,Calibri,sans-serif }
+  main { max-width:58rem; padding:clamp(1rem,5vw,3rem); margin:auto }
+  h1 { font: bold clamp(2rem,4.6vw,3.3rem)/1.08 Georgia,serif; text-wrap:balance; margin:0 }
+  h2 { font-size:1.2rem; margin:0 0 .4rem }
+  p { max-width:68ch; text-wrap:pretty; margin:.8rem 0 1.4rem }
+  table, section { font-variant-numeric:tabular-nums }
+  table { width:100%; border-collapse:collapse; text-align:right }
+  th, td { padding:.5rem .3rem; border-bottom:1px solid var(--line) }
+  tr > :first-child { text-align:left }
+  td span { display:inline-block; min-width:3rem }
+  tbody tr:last-child { background:var(--wash); font-weight:bold }
+  section { margin-top:1.5rem; border-top:3px solid var(--ink); padding-top:1rem }
+  .bar { display:flex; background:var(--wash); height:1.8rem; margin:.3rem 0 .8rem }
+  .bar i:first-child, .short::before { background:var(--blue) }
+  .bar i:last-child, .long::before { background:repeating-linear-gradient(45deg,var(--teal) 0 5px,white 5px 7px) }
+  .bar i { flex:none }
+  .short::before, .long::before { content:""; display:inline-block; width:.9em; height:.9em; margin-right:.4em }
+  .split { display:flex; gap:.3rem 1rem; flex-wrap:wrap; justify-content:space-between }
+  .split strong { font-size:1.2rem }
+  fieldset { margin:1.4rem 0 0; padding:0; border:0; min-width:0 }
+  input { display:block; width:100%; accent-color:var(--blue); height:44px; margin:0; cursor:pointer }
+  button { background:white; color:var(--blue); border:1px solid; border-radius:3px; min-height:44px; padding:.45rem .85rem; font:inherit; cursor:pointer }
+  button:hover { background:var(--wash) }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:3px }
+  @media(max-width:36rem) {
+    td span { display:block; min-width:0 }
+    th,td { padding:.35rem .15rem }
+    table { font-size:1rem }
+  }
+</style>
+<main>
+  <h1>Both rates rose. Why did the total fall?</h1>
+  <p>In these illustrative batches of 100 jobs, both classes improved by five percentage
+  points. But the second batch had far more long jobs, the harder ones to finish.</p>
+  <table aria-label="Completed jobs out of all jobs in each class">
+    <thead><tr><th>Class</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>
+      <tr><th class="short" scope="row">Short</th><td>72 / 80 <span>90%</span></td><td>19 / 20 <span>95%</span></td></tr>
+      <tr><th class="long" scope="row">Long</th><td>8 / 20 <span>40%</span></td><td>36 / 80 <span>45%</span></td></tr>
+      <tr><th scope="row">Overall</th><td>80 / 100 <span>80%</span></td><td>55 / 100 <span>55%</span></td></tr>
+    </tbody>
+  </table>
+  <section>
+    <h2>Change the mix, keep the new rates</h2>
+    <p>Each bar spans 100% of a batch. The solid part shows completions from short jobs,
+    the stripes from long jobs. The rest didn't finish.</p>
+    <div class="split"><span>Before · 80% short</span><strong>80% complete</strong></div>
+    <div class="bar" aria-hidden="true"><i style="width:72%"></i><i style="width:8%"></i></div>
+    <div class="split"><span id="scenario">After · 20% short</span><strong id="rate">55% complete</strong></div>
+    <div class="bar" aria-hidden="true"><i id="short" style="width:19%"></i><i id="long" style="width:36%"></i></div>
+    <div id="parts">19 points from short jobs + 36 points from long jobs</div>
+    <fieldset hidden id="controls">
+      <label for="mix">Share of short jobs in the second batch: <b id="share">20%</b></label>
+      <input id="mix" type="range" min="0" max="100" step="5" value="20">
+      <div class="split">
+        <button id="match">Use the old mix (80%)</button>
+        <button id="restore">Reset to 20%</button>
+      </div>
+    </fieldset>
+    <p role="status" id="difference">At the original 20% share, overall completion fell by 25 percentage points.</p>
+    <p>At the old mix, the new rates would give <strong>85% completion</strong>:
+    80% × 95% + 20% × 45%. That’s a projection, not a third batch.
+    Comparing totals alone hides the shift toward long jobs.</p>
+  </section>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const mix = byId("mix");
+  function draw() {
+    const share = mix.valueAsNumber;
+    const short = 95 * share / 100, long = 45 * (100 - share) / 100;
+    const rate = short + long;
+    byId("short").style.width = `${short}%`;
+    byId("long").style.width = `${long}%`;
+    byId("share").textContent = `${share}%`;
+    mix.setAttribute("aria-valuetext", `${share}% short jobs`);
+    byId("scenario").textContent = `${share === 20 ? "After" : "Model"} · ${share}% short`;
+    byId("rate").textContent = `${rate}% complete`;
+    byId("parts").textContent = `${short} points from short jobs + ${long} points from long jobs`;
+    const delta = rate - 80;
+    const comparison = delta === 0 ? "equal to" :
+      `${Math.abs(delta)} percentage points ${delta > 0 ? "above" : "below"}`;
+    byId("difference").textContent =
+      `${share === 20 ? "Second batch" : "Projection"}: ${rate}% complete, ${comparison} the first batch’s 80%.`;
+  }
+  mix.oninput = draw;
+  byId("match").onclick = () => { mix.value = 80; draw(); };
+  byId("restore").onclick = () => { mix.value = 20; draw(); };
+  draw();
+  byId("controls").hidden = false;
+</script>
+</html>
