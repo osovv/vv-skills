@@ -16,9 +16,9 @@ font or color for a defect, or replace one default with another.
   [design decisions](references/design-md.md) for discovery, conflicts or creating a guide.
   Report deviations; don't rewrite the guide to justify them. If it's missing, propose a
   guide from the plan and ask before writing.
-- **Standalone illustration or report:** use applicable guidance already supplied. No
-  design-system setup. Use the checks below; don't start a product audit for an illustration.
-- **Audit:** inspect the requested surface against its brief, governing decisions and quality
+- **Standalone illustration or report without an audit:** use applicable guidance already
+  supplied and the checks below. No design-system setup.
+- **Audit, in any output format:** check the surface against its brief, `DESIGN.md` and quality
   floor. For an AI-slop audit, use the [catalog](references/slop-tells.md) and count signals
   by section. Otherwise skip the catalog. Report without edits unless fixes are authorized.
 
@@ -36,6 +36,7 @@ brief or `DESIGN.md` and seek confirmation; default to the floor, not the weaker
   44px targets, visible labels, keyboard access, non-color cues and meaningful alternatives.
 - Test at 375px and 200% zoom. Check overflow, errors, empty and loading states, and content
   without scripts. Respect reduced motion; use at most one purposeful reveal plus feedback.
+  Keep feedback on user actions; don't remove it just to pass an audit.
 - Remove what competes with the task. One familiar choice can be intentional. More than
   two signals in a section call for simplification; more than five across the page call for
   redesigning affected areas. Don't add decoration to compensate.

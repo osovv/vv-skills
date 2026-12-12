@@ -71,7 +71,8 @@ The short-answer budget above can hide which materials a longer task brings in. 
 fresh sessions on each revision, try the [Mix and Preview scenarios](presentation.md) with
 the corresponding skill explicitly loaded. Use the source-only variant with a 5 KB target,
 no 140-word limit and no browser or writes by the agent. Inspect the sources, then check
-the behavior in an isolated browser. Compare the **whole** set of calls, including any
+the behavior in an isolated browser. Check the rendered Preview strings, including repeated
+spaces, and page width at 375px. Compare the **whole** set of calls, including any
 writing and UI skills. Don't require a particular dependency tree or reward a broken page
 for loading less text.
 
