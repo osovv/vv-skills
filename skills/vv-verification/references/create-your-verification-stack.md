@@ -57,9 +57,8 @@ Read the repository before writing anything. Record what exists, not what you wi
 - **Deployment:** build, migration, rollout, rollback, and smoke procedure.
 - **Existing tests:** the directories, naming conventions, fixtures, and the tests that are known to
   be flaky or stale.
-- **Skill loading convention:** how this repository loads agent skills — an explicit skills array in
-  the agent config, an `.agents/skills` directory, or another tool-specific location. The generated
-  skills must live where this repository expects them.
+- **Local procedures:** if a project skill exists or is requested, check how the host discovers
+  it before proposing any changes to its location or registration.
 - **Known gaps:** what the project cannot verify today and why.
 
 Ask the user only for information the repository cannot answer, such as a business property or an

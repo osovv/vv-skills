@@ -129,6 +129,8 @@ without asking the author.
 
 ## References
 
+- [Create your verification stack](references/create-your-verification-stack.md) — build a
+  project claim map and exercise checks through the existing runner.
 - [`references/strategy.md`](references/strategy.md) — risk classification, test levels, cost and
   confidence, CI split, and coverage limits.
 - [`references/oracles.md`](references/oracles.md) — the oracle problem, oracle catalog, selection

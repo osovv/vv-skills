@@ -82,6 +82,8 @@ mandatory gate to the controller immediately; don't start a new audit. Notes nev
 ## Output
 
 Report blockers first, notes separately, one item per root cause with all affected sites. No quota.
+Assign each item a short ID (`F1`, `F2`, …) unique within this delivery. Keep it across rounds;
+don't renumber surviving issues or reuse a closed ID. Cite any persistent `RF-…` ID separately.
 
 `ID · Block/Note · impact · path:line (symbol) — trigger → expected vs actual; attribution;
 evidence or rule; smallest fix direction and how to verify it.`

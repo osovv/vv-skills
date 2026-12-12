@@ -234,8 +234,9 @@ change separately.
 If the archive move fails, stop and report the exact source and destination paths; do not claim
 execution is complete.
 
-Then report the selected delivery, completed tasks, changed files, acceptance evidence and gaps,
-outstanding notes and archive paths. Stop. A separate system audit is not a condition of delivery.
+Then report the selected delivery, completed tasks, changed files, acceptance decision, supporting
+evidence, residual gaps, outstanding notes and archive paths. Stop. A separate system audit is
+not a condition of delivery.
 
 ## Rules
 
@@ -285,8 +286,7 @@ All tasks are complete, acceptance criteria passed, requested reviews delivered 
 every review that was required actually completed), and task or wave commits are complete.
 
 The package is archived at `.vv/specs/archive/<id>-<timestamp>/` with the linked spec and plan
-top-level statuses set to applied, the archival change is committed separately, and the final
-summary reports the selected delivery, completed tasks, changed files, acceptance outcome, and
-archive paths.
+top-level statuses set to applied, the archival change is committed separately, and the controller
+has delivered the [final report](#archive-and-report).
 
 A failed archive move means execution is not complete.
