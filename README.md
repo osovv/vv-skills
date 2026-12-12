@@ -1,80 +1,70 @@
 # VV Skills
 
-VV Skills gives coding agents reusable instructions for planning, building and reviewing
-changes in your repository. You can use them with Codex, Claude Code and other tools that
-support [Agent Skills](https://agentskills.io/).
+VV Skills is a collection of [Agent Skills](https://agentskills.io/) for Codex, Claude Code
+and other coding agents.
 
-Suppose you ask for a CSV export of invoices. The agent should find the existing billing
-query, check that each customer sees only their own invoices, and show you the evidence.
-VV helps you set those expectations once so you don't have to repeat them in every session.
+Keep your project's engineering rules in the repository instead of repeating them in every
+prompt. The skills help your agent follow those rules, plan changes and show whether the
+finished work meets your requirements.
 
 ## Set up your project
 
-From your repository, install the skills you want:
+Run this in your repository and select [vv-setup-project](skills/vv-setup-project/SKILL.md)
+along with any other skills you want:
 
 ```sh
 npx skills add osovv/vv-skills
 ```
 
-Start with [vv-setup-project](skills/vv-setup-project/SKILL.md). Try this prompt:
+Then ask Codex:
 
-> Use vv-setup-project to see how we review and test changes. Which rules do we already
-> enforce? Show me one important gap and how you'd check it before changing any files.
+```text
+Use $vv-setup-project to document our code review rules and set up checks for this repo.
+```
 
-The agent inspects your code, tests, CI and project guidance. Once you approve a proposal,
-it builds the agreed checks and demonstrates them on a failing case and a valid one.
-It uses existing project docs where possible. If needed, `REVIEW.md` explains what to watch
-for and `VERIFICATION.md` tells the next agent how to check it.
+In Claude Code, use `/vv-setup-project`.
+
+The agent inspects your code, tests and CI before proposing changes. Once you approve,
+it records the rules in your project docs and shows which failures the new checks catch.
 
 **Setup is optional.** You can review, verify, accept or audit work without a VV spec or plan.
 
-## Take a change from idea to code
+## Design and build a change
 
-For work that needs agreement before implementation, use these three steps:
+[vv-codebase-design](skills/vv-codebase-design/SKILL.md) helps your agent design code that's
+easier to understand, reuse and change.
+
+For larger changes, you can work in three steps:
 
 1. [vv-spec](skills/vv-spec/SKILL.md) asks about requirements and trade-offs, then drafts a spec for your approval.
 2. [vv-plan](skills/vv-plan/SKILL.md) turns the approved spec into tasks with acceptance criteria and checks.
 3. [vv-execute](skills/vv-execute/SKILL.md) implements the approved plan, verifies each change and commits when authorized.
 
-For a design decision, use [vv-codebase-design](skills/vv-codebase-design/SKILL.md) on its own.
-It starts with a direct procedure and asks which details a new abstraction would hide from
-callers. Sometimes the best answer is to keep the code as it is. Project contracts take
-precedence over [design preferences](skills/vv-codebase-design/references/sources.md).
+## Check a change
 
-## Review a pull request
+| Your question | Skill | What you get |
+| --- | --- | --- |
+| What did this change break or miss? | [vv-review](skills/vv-review/SKILL.md) | **Findings** from inspecting the diff and affected code, with blockers separated from minor notes. |
+| Does it work as intended? | [vv-verify](skills/vv-verify/SKILL.md) | **Evidence** from running checks: what worked, what failed and what remains untested. |
+| Is the task complete? | [vv-accept](skills/vv-accept/SKILL.md) | **A decision** based on the original requirements, review findings and evidence: accept, request changes or flag missing proof. |
 
-Review, verification and acceptance answer different questions. Ask for the one you need.
+A clean review means the reviewer found no blockers. If a required check is still missing,
+the task can pass review while `vv-accept` returns **inconclusive**.
 
-| Skill | Example request |
+## Deep review and audits
+
+Use [vv-audit](skills/vv-audit/SKILL.md) for a deep review of a subsystem or the entire
+codebase, including existing problems. Both review and audit are read-only.
+
+## Maintain your project
+
+| I want to… | Use |
 | --- | --- |
-| [vv-review](skills/vv-review/SKILL.md) | “Review this PR against the issue. Did we introduce a regression or duplicate an existing query?” |
-| [vv-verify](skills/vv-verify/SKILL.md) | “Run the export for two test customers. Show me which invoices each file contains and what you couldn't verify.” |
-| [vv-accept](skills/vv-accept/SKILL.md) | “Compare the result with the original request. Are all the requirements met and the required reviews complete?” |
+| Track unresolved review findings in Git and group them for cleanup | [vv-findings](skills/vv-findings/SKILL.md) |
+| Design or improve the project's checks and test strategy | [vv-verification](skills/vv-verification/SKILL.md) |
+| Keep agent instructions and project guides in sync with the code | [vv-improve-context](skills/vv-improve-context/SKILL.md) |
 
-Review is read-only. Duplicating a query you could reuse blocks the change even if the tests
-pass. An unrelated old bug in the same file doesn't. After a fix, the reviewer checks the
-original blockers and the effects of the correction. The agent coordinating the work can
-accept it with minor notes outstanding.
-
-## Look beyond one change
-
-Use [vv-audit](skills/vv-audit/SKILL.md) to investigate a whole system, a domain or the
-interaction between changes. It includes existing problems, even in code nobody touched
-recently. Like review, an audit reports findings without editing files.
-
-> Trace invoice data through the API, cache and background jobs. Where could one customer
-> see another customer's invoices? Separate confirmed failures from open questions.
-
-To keep a problem for later, ask [vv-findings](skills/vv-findings/SKILL.md) to record it in
-`.vv/findings/`. Only unresolved records stay in the tree. After a verified fix, close the
-record and use `git log -p -- .vv/findings/` to see its history.
-
-If the same issue keeps coming back, [vv-verification](skills/vv-verification/SKILL.md)
-helps you [build a check that catches it](skills/vv-verification/references/create-your-verification-stack.md).
-Use [vv-improve-context](skills/vv-improve-context/SKILL.md) to find stale guidance and
-turn recurring rules into automated checks with your approval.
-
-## Design, writing and handoffs
+## UI design, writing and handoffs
 
 | I want to… | Use |
 | --- | --- |
