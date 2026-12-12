@@ -19,8 +19,9 @@ font or color for a defect, or replace one default with another.
 - **Standalone illustration or report without an audit:** use applicable guidance already
   supplied and the checks below. No design-system setup.
 - **Audit, in any output format:** check the surface against its brief, `DESIGN.md` and quality
-  floor. For an AI-slop audit, use the [catalog](references/slop-tells.md) and count signals
-  by section. Otherwise skip the catalog. Report without edits unless fixes are authorized.
+  floor. For an AI-slop audit use the [catalog](references/slop-tells.md). Count only the
+  signals you can identify per section; separate deliberate keeps. Otherwise skip the
+  catalog. Report without edits unless fixes are authorized.
 
 For a product build, plan before coding: 4–8 named hex colors with roles, one or two typefaces
 plus a data face if needed, layout and spacing, and one detail specific to this subject. If

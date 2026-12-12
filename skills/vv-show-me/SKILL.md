@@ -29,10 +29,16 @@ Follow the requested medium, personal and project instructions and named templat
 search for configuration. Apply `vv-write-for-humans` to prose and labels: preserve meaning,
 numbers, units, quotations and identifiers. Load it if available for full articles, not short replies.
 
-For HTML, support keyboard and narrow screens. Consult `vv-ui-design-principles` if available
-for product UI or design audits. When permitted and possible, open the page, exercise its
-main control against an independent expectation and check scripts, links and layout.
-Give the location and any untested behavior.
+For HTML, use native controls and one update path for initial and changed values when
+interactive. Run it after the elements exist. Call DOM methods on their receiver. At 375px
+let grid and flex children shrink (`min-width: 0`); wrap long labels and confine wide
+tables to a scrollable region. Use `vv-ui-design-principles` for product UI or audits
+if available.
+
+When permitted and possible, open the page. Check scripts, links and page overflow. For
+interactive views, change and restore the input by keyboard; compare visible results to
+independent expectations. Give the location and any untested behavior. If you can't run
+an interaction, give a concrete check and expected result instead of claiming it works.
 
 Use only authorized destinations; clarify an unclear path before writing. Keep private
 data out of shareable artifacts and escape untrusted content. Explaining something doesn't

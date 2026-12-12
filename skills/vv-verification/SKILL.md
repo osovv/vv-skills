@@ -18,10 +18,10 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
 1. State the observable claim, boundary and failure mode, including behavior to preserve.
    Ask about unsettled business decisions. If a test contradicts the spec, surface the
    conflict and stop before changing either.
-2. Derive the expected result (oracle) independently of the implementation: contract,
-   fixture, property, invariant or external observation. Prefer deterministic checks at
-   supported boundaries. Test the promised behavior, not a suggested storage mechanism
-   or an additional guarantee the owner never requested.
+2. Derive each expected result (oracle) from the contract, an independent fixture,
+   property, invariant or external observation. Separate required outcomes from suggested
+   mechanisms. Ask: could two correct implementations disagree on this assertion? If so,
+   drop it or flag the missing requirement. Prefer deterministic checks at supported boundaries.
 3. Use the cheapest level that reaches the risk. Exclude invalid states by design or
    check mechanical constraints with types or lint. Exercise pure rules with unit tests,
    public boundaries with contract tests, real collaborators with integration tests,
@@ -29,11 +29,15 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
    claims with properties or models. Don't introduce production interfaces for mocking.
    If isolating a decision would help, compare the cost with a boundary test, consult
    `vv-codebase-design` if useful and available, and propose redesign separately.
-4. Specify a known bad case and a valid neighbor. Derive **each** expected result from
-   the contract. For a threshold, check below, at and above it, including which side owns
-   equality. Reject checks that pass on the defect or fail on a correct alternative.
+4. Specify a known bad case and a valid neighbor. For a threshold derive results below,
+   at and above it. Reject checks that pass on the defect or fail on a correct alternative.
 
 ## Choose depth by the decision
+
+For retries, test the durable effect separately from the reply. “At most one” and
+“exactly one” differ on zero. Neither dictates response equality, success codes or
+storage design. Assert only the reply fields specified. Exercise competing attempts
+at the real boundary with a safe control that exposes duplicates.
 
 For state machines, concurrency, protocols, permissions, money or distributed flows,
 consult [formal methods](references/formal.md). State the invariant and its mapping to code.

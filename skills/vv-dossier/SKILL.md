@@ -38,11 +38,12 @@ probe for configuration. Resolve conflicts affecting obligations or disclosure. 
 `vv-write-for-humans` to captions and prose: preserve attribution, conditions, uncertainty,
 quotes, units and values. Load it if available for full reports, not short updates.
 
-For HTML, protect every displayed code sample, even in headings, from whitespace collapse
-and case changes (`code, pre { white-space: pre-wrap; text-transform: none }`). At 375px
-wrap or scroll wide tables and code within their own region, not the page. Check layout,
-keyboard access, links and media as permitted. Consult `vv-ui-design-principles` if available
-for product UI or design audits. Give the artifact location and material gaps.
+For HTML, protect literal evidence even in headings (`code, pre { white-space: pre-wrap;
+text-transform: none; overflow-wrap: anywhere }`). Confine wide tables to a scrollable
+region. Its grid or flex ancestors must also shrink (`min-width: 0`). At 375px check
+the document width, not just the table. Check displayed values, keyboard access, links
+and media as permitted. Consult `vv-ui-design-principles` for product UI or audits if
+available. Give the location and untested behavior.
 
 Use only authorized destinations. Redact sensitive details, including in attachments, and
 escape untrusted content. Preserve actual verdicts. Reporting alone never authorizes fixes,
