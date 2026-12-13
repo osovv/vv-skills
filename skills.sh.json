@@ -1,0 +1,36 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Project Setup",
+      "description": "Capture project rules and keep agent instructions in sync with the code.",
+      "skills": ["vv-setup-project", "vv-improve-context"]
+    },
+    {
+      "title": "Design & Delivery",
+      "description": "Choose a design or take a change from specification through implementation.",
+      "skills": ["vv-codebase-design", "vv-ui-design-principles", "vv-spec", "vv-plan", "vv-execute"]
+    },
+    {
+      "title": "Review & Verification",
+      "description": "Find regressions, test claims and decide whether the result meets the requirements.",
+      "skills": ["vv-review", "vv-verify", "vv-accept", "vv-verification"]
+    },
+    {
+      "title": "Codebase Health",
+      "description": "Investigate recurring defects and track confirmed findings through cleanup.",
+      "skills": ["vv-audit", "vv-findings"]
+    },
+    {
+      "title": "Explain & Present",
+      "description": "Illustrate how something works or show what changed and how it was checked.",
+      "skills": ["vv-show-me", "vv-dossier"]
+    },
+    {
+      "title": "Writing & Collaboration",
+      "description": "Prepare pull requests, write for people or agents and pass work to the next session.",
+      "skills": ["vv-pr", "vv-write-for-humans", "vv-write-for-agents", "vv-handoff", "vv-reflect"]
+    }
+  ]
+}
