@@ -74,20 +74,27 @@ updates a reference with the server running. It needs npm access but no model.
 
 ## Before recommending a merge
 
-Match the evidence to the change. For a documentation correction, cite the command or
-link you checked. For a behavior change, answer these questions in the PR:
+In the PR, name the decision or preference, the revision checked and what must stay
+intact. Run the [local checks](#local-checks). Choose additional evidence by the
+claim **and** the consequences of getting it wrong:
 
-- What did the agent get wrong? What should change, and which permissions, approval
-  steps and other requirements must stay intact?
-- Which commit or content hash did you test? Give the client, model, prompt, expected
-  result and observed result. Distinguish installation, explicit skill use and discovery.
-- What did the first answer, tool trace and resulting artifact show? Report repairs
-  separately. Check for unintended side effects, new obligations and regressions.
-- How did the loaded instructions and tool calls change on comparable tasks? Explain
-  significant differences. Don't generalize from one run.
+| What the PR asks us to trust | Evidence before recommending merge |
+|---|---|
+| A command, reference, package or fixture works | Exercise it and report the relevant result. |
+| A low-risk edit expresses a default or clarifies guidance | Walk the chosen cases against both texts. Cite where the choice changes and where it must not. This can suffice without a model; report behavior as untested. |
+| A new workflow, a material change to agent decisions, or a change to permissions, protected data, approval stops or irreversible actions | Inspect the instructions and run focused agent trials in a safe fixture, including the boundary case. Check attempted actions, not just the reply. |
+| Agents choose, perform or transfer a skill better, or use fewer resources | Compare matched attempts on the relevant versions. Report regressions and cost alongside gains. A single pair is diagnostic, not a general result. |
+
+Apply every relevant row. A short edit to an approval rule still needs a trial.
+Existing observations can establish a problem, not the effect of an untried fix.
+For model trials, report the client, model, prompt, expected and observed results,
+first answer, tool trace and artifact. Separate repairs, installation, explicit use
+and discovery. Summarize private evidence without publishing sensitive inputs.
 
 Name skipped checks and remaining risks. If an input changes, recheck the affected cases.
 Don't recommend merging while a required boundary is violated or required evidence is missing.
+If a required trial lacks an agreed budget, leave the recommendation open. The
+[release checks](#cut-a-release) still apply separately.
 
 ## Versioning
 

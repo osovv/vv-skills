@@ -6,8 +6,10 @@ Keep scorecards, worked answers, other variants and evaluator feedback out of it
 
 ## What to test
 
-For a behavior change, try a positive case, a counterexample and a nearby valid case.
-Choose additional probes by risk. A spelling correction needs no model benchmark.
+For a behavior change, choose a positive case, a counterexample and a nearby valid case
+before editing. Say what decision a different result would change. If no result would
+change it, skip discretionary runs. Use the [merge criteria](../CONTRIBUTING.md#before-recommending-a-merge)
+to distinguish a text walkthrough from a required model trial.
 
 | Question | Probe |
 |---|---|
@@ -24,7 +26,31 @@ Grade the recommendation **and** the obligations it introduces. For example, tra
 ownership permits reusing a list. A test that requires returning the same list would reject
 a valid implementation.
 
-Choose the protocol by what changed:
+## Check the experiment before spending a budget
+
+1. **Leave the decision open.** To test diagnosis, start with the symptom and facts
+   available then. A brief that names the cause and fix tests implementation instead.
+   Keep later decisions out of historical prompts. For missing product facts, prepare
+   consistent answers to clarifying questions. Don't score a reasonable question as
+   failure to guess. Flag possible prior exposure to public solutions; a private repo
+   alone doesn't make a task demanding.
+2. **Test the grading rule.** Try a plausible wrong result and a different valid one.
+   If the check accepts the error or rejects the valid alternative, fix it first. For a
+   preference, score alignment separately from correctness. To assess maintainability,
+   choose a realistic follow-up change before seeing the solutions and apply it to
+   each actual result. A scripted edit tests that edit, not a future agent's ability
+   to find the right place.
+3. **Use the cheapest useful comparison.** Check existing artifacts and deterministic
+   fixtures first. Reserve unseen cases before tuning. Keep deliberately difficult
+   cases separate from a sample of ordinary work. Don't select only baseline failures
+   and then estimate a general win rate.
+4. **Decide when to stop.** Set a limit on attempts, time and spend (including subscription
+   capacity). Pause if the environment fails, the grader misses the difference, or both
+   variants always pass or always fail on the property of interest. Report an uninformative
+   pilot as such, not as proof of equivalence. Repeats measure variability on the same
+   task, not coverage of more tasks.
+
+## Choose a protocol
 
 - Review, verification or acceptance: use [quality trials](quality.md) to test decisions.
 - Codebase design: check the fixture with `node --test evals/design.test.mjs`, then run
