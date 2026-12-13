@@ -6,6 +6,8 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
+PLUGIN_FILES = {"skills/README.md", "skills/.claude-plugin/plugin.json",
+                "skills/.antigravity-plugin/plugin.json"}
 
 
 def git(*args):
@@ -17,6 +19,8 @@ def resolve(ref):
 
 
 def material(path):
+    if path in PLUGIN_FILES:
+        return None  # Plugin packaging is not an input to single-skill trials.
     if not re.fullmatch(r"skills/vv(?:-[a-z0-9]+)+/(SKILL\.md|references/[\w-]+\.md)", path):
         raise ValueError(f"Unexpected skill material: {path!r}")
     return path.removeprefix("skills/")
@@ -29,7 +33,9 @@ def working_tree(root):
         if path.is_symlink() or not (path.is_dir() or path.is_file()):
             raise ValueError(f"Unexpected skill material: {path}")
         if path.is_file():
-            files[material(path.relative_to(root).as_posix())] = path.read_bytes()
+            key = material(path.relative_to(root).as_posix())
+            if key is not None:
+                files[key] = path.read_bytes()
     return files
 
 
@@ -43,5 +49,6 @@ def snapshot(commit):
         if kind != "blob" or mode not in {"100644", "100755"}:
             raise ValueError(f"Unexpected skill material: {path!r}")
         key = material(path)
-        files[key] = git("cat-file", "blob", oid)
+        if key is not None:
+            files[key] = git("cat-file", "blob", oid)
     return files

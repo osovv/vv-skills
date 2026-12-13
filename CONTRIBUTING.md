@@ -12,9 +12,10 @@ Use the host's available tools rather than requiring a particular plugin or name
 
 When adding, removing or renaming a skill, update the [skill index](README.md) and
 [skills.sh groups](skills.sh.json). We list each shipped skill in exactly one group.
-`skills/` defines the collection; catalogs describe it. Keep packaging metadata outside
-`skills/`. CI and the trial runner accept only regular `SKILL.md` and `references/*.md`
-files in each skill directory, not symlinks or nested guides.
+Also update the sorted paths in [the plugin manifest](skills/.claude-plugin/plugin.json).
+`skills/` is the plugin root. Only the two plugin manifests and the plugin README
+sit alongside skill directories. CI and the trial runner accept only regular `SKILL.md`
+and `references/*.md` files inside each skill directory, not symlinks or nested guides.
 Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased).
 
 ### Keep the README useful to a first-time reader
@@ -53,12 +54,15 @@ Remove only that temporary repository when you're done with it.
 
 ### Check native packaging
 
-For changes to the [local marketplace](PLUGINS.md), build from the candidate commit,
-not uncommitted skill edits. The plugin version identifies a development snapshot
-by Git SHA, not a release tag. CI uploads only this generated directory, including
-the hidden manifests. In disposable client profiles, follow the installation guide.
-Compare installed skills with `skills/` and record client versions. The package
-test checks contents and paths; it does not run the clients.
+When changing plugin content, bump the same version in both `skills/.*-plugin/plugin.json`
+files so clients can detect updates. Use a prerelease for development snapshots.
+Codex and Copilot use the Claude plugin's explicit paths. A single `./` can install
+successfully in Codex but expose no skills. Antigravity discovers skills under `./`.
+
+Follow the [installation guide](README.md#installation) in disposable profiles,
+substituting the candidate checkout or ref for `main`. Verify the discovered skills,
+not just the install status. CI also provides `vv-marketplace` for local testing:
+register the unpacked directory as a marketplace, or its `skills/` as the plugin.
 
 ## Before recommending a merge
 

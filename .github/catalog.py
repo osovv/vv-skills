@@ -1,5 +1,6 @@
 """Static checks for this repository's Markdown conventions, plus advisory PR metrics."""
 
+import json
 import re
 from urllib.parse import unquote, urlsplit
 
@@ -66,6 +67,29 @@ def check_groupings(config, names):
             seen.add(name)
     if seen != set(names):
         raise ValueError(f"skills.sh.json: missing {sorted(set(names) - seen)}; unknown {sorted(seen - set(names))}")
+
+
+def check_marketplace(root, names):
+    for path, source in (
+        (".claude-plugin/marketplace.json", "./skills"),
+        (".agents/plugins/marketplace.json", {"source": "local", "path": "./skills"}),
+    ):
+        catalog = json.loads((root / path).read_text())
+        entries = catalog.get("plugins", [])
+        if (catalog.get("name") != "osovv" or len(entries) != 1
+                or entries[0].get("name") != "vv-skills" or entries[0].get("source") != source):
+            raise ValueError(f"{path}: expected vv-skills@osovv from ./skills")
+
+    versions = []
+    for client in ("claude", "antigravity"):
+        manifest = root / "skills" / f".{client}-plugin/plugin.json"
+        data = json.loads(manifest.read_text())
+        expected = [f"./{name}" for name in sorted(names)] if client == "claude" else "./"
+        if data.get("name") != "vv-skills" or data.get("skills") != expected:
+            raise ValueError(f"{manifest}: expected vv-skills with skills {expected}")
+        versions.append(data.get("version"))
+    if not versions[0] or versions[0] != versions[1]:
+        raise ValueError("Both plugin manifests must specify the same version")
 
 
 def inventory(files, *, validate=True):

@@ -48,6 +48,10 @@ class TrialTests(unittest.TestCase):
                 path = root / "skills" / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(data)
+            for rel in collection.PLUGIN_FILES:
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("not a trial input")
             self.assertEqual(collection.working_tree(root), FILES)
             for extra in ("AGENTS.md", "plugin.json", "references/extra.txt"):
                 path = root / "skills" / SKILL / extra
@@ -58,6 +62,11 @@ class TrialTests(unittest.TestCase):
             (root / "skills" / SKILL / "references/link.md").symlink_to("genres.md")
             with self.assertRaisesRegex(ValueError, "Unexpected skill material"):
                 collection.working_tree(root)
+
+    def test_snapshot_skips_only_packaging(self):
+        tree = "".join(f"100644 blob oid\t{path}\0" for path in collection.PLUGIN_FILES)
+        with patch.object(collection, "git", return_value=tree.encode()):
+            self.assertEqual(collection.snapshot("commit"), {})
 
     def test_snapshot_rejects_non_skill_files_and_symlinks(self):
         for entry in ("120000 blob oid\tskills/vv-a/SKILL.md", "100644 blob oid\tskills/vv-a/AGENTS.md"):

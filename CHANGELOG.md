@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Install the collection as a local plugin in Claude Code, Codex, GitHub Copilot CLI
-  or Antigravity CLI. See [installation options](PLUGINS.md) for the CI download,
-  source build and the shared skills path for DeepSeek Harness.
+- Install the full plugin directly from GitHub in Claude Code, Codex, GitHub Copilot CLI
+  or Antigravity CLI. The [installation guide](README.md#installation) also covers
+  DeepSeek Harness and individual skills.
 - Check that skills.sh groups cover every shipped skill exactly once. Use the same
   file layout rules for local checks and committed trial inputs.
 - Reject inconsistent trial comparisons before printing totals and flag empty final

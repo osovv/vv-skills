@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from catalog import check_groupings, check_links, inventory, report
+from catalog import check_groupings, check_links, check_marketplace, inventory, report
 
 
 def skill(name, body="", description="Test skill"):
@@ -13,6 +13,14 @@ def skill(name, body="", description="Test skill"):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_native_manifest_covers_all_skills(self):
+        root = Path(__file__).resolve().parents[1]
+        names = {p.parent.name for p in (root / "skills").glob("*/SKILL.md")}
+        check_marketplace(root, names)
+        for changed in (names | {"vv-new"}, names - {"vv-review"}):
+            with self.assertRaisesRegex(ValueError, "plugin.json"):
+                check_marketplace(root, changed)
+
     def test_groupings_cover_the_inventory_once(self):
         def check(*groups):
             check_groupings({"groupings": [{"skills": g} for g in groups]}, {"vv-a", "vv-b"})

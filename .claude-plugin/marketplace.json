@@ -1,0 +1,12 @@
+{
+  "name": "osovv",
+  "owner": { "name": "osovv" },
+  "description": "VV Skills for software engineering agents.",
+  "plugins": [
+    {
+      "name": "vv-skills",
+      "source": "./skills",
+      "description": "Plan changes, review code and verify results against your project's rules."
+    }
+  ]
+}

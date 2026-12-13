@@ -1,0 +1,11 @@
+{
+  "name": "osovv",
+  "plugins": [
+    {
+      "name": "vv-skills",
+      "source": { "source": "local", "path": "./skills" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
