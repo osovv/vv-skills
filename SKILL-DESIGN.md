@@ -1,15 +1,14 @@
 # Designing a VV skill
 
-What should the agent do differently? A skill can prevent a recurring mistake or
-express the user's preference between valid solutions. Give one request, the result
-the user wants and a similar request where that result would be wrong. If an existing
-skill covers the decision, improve it before adding another.
+Start with a request and the result the user wants. Then change one detail that
+should lead the agent to choose differently. If an existing skill already covers
+that choice, improve it before adding another.
 
-For a design preference, explain the trade-off and what takes precedence over it.
-For example, prefer a single owner when callers must follow the same rule, but keep
-independently changing policies separate even when their formulas match today.
-Check whether the agent follows the preference separately from whether the code works.
-Neither establishes that the choice makes future changes cheaper.
+Sometimes both solutions work and the user prefers one. Explain why and when to
+make an exception. For example, a team might prefer to define a rounding rule once
+so that a quote and an invoice always agree. If the two documents follow independent
+rules, sharing the calculation just because the formulas match today could make it
+harder to change one without affecting the other.
 
 When revising a skill, read it in full. Identify what the edit replaces, what must
 stay the same and how to tell the two versions apart on the same task.
@@ -71,6 +70,6 @@ counts by four. Tokenizers differ and clients add paths and formatting.
 
 Descriptions can consume context even when a skill isn't selected. A longer entry point
 can save several reads. Don't pad short skills or hide a safety rule to hit a range.
-Explain the trade-off in the PR. To claim a saving in use, measure
-[what the agent loaded](evals/README.md#measure-the-route). Reject a shorter
-version that loses required behavior.
+In the PR, explain what you kept inline and why. A smaller file doesn't show that
+the agent read less. For that claim, compare [what the agent loaded](evals/README.md#measure-the-route)
+on the same tasks. Reject a shorter version that loses required behavior.

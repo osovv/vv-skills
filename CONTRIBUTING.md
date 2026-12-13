@@ -74,27 +74,41 @@ updates a reference with the server running. It needs npm access but no model.
 
 ## Before recommending a merge
 
-In the PR, name the decision or preference, the revision checked and what must stay
-intact. Run the [local checks](#local-checks). Choose additional evidence by the
-claim **and** the consequences of getting it wrong:
+Run the [local checks](#local-checks). In the PR, explain what should change for
+the user, what must stay the same and which revision you checked. If you changed
+a command, link, package or fixture, try it and report the result.
 
-| Change or claim | What to check before recommending a merge |
-|---|---|
-| A command, reference, package or fixture works | Exercise it and report the relevant result. |
-| A low-risk edit states a preference or clarifies guidance | For each chosen case, compare what the old and new instructions tell the agent to do. Cite the difference and what stays the same. This can suffice without a model. Say that agent behavior is untested. |
-| A new workflow, a material change to agent decisions, or a change to permissions, protected data, approval stops or irreversible actions | Inspect the instructions and run focused agent trials in a safe fixture, including the boundary case. Check attempted actions, not just the reply. |
-| A claim that agents select the right skill more often, perform better, generalize to new tasks or use fewer resources | Compare both versions on the same tasks. Report regressions and cost alongside gains. One pair can reveal a problem but can't establish a general improvement. |
+### Do I need to run an agent?
 
-Apply every relevant row. A short edit to an approval rule still needs a trial.
-Existing observations can establish a problem, not the effect of an untried fix.
-For model trials, report the client, model, prompt, expected and observed results,
-first answer, tool trace and artifact. Separate repairs, installation, explicit use
-and discovery. Summarize private evidence without publishing sensitive inputs.
+For a low-risk clarification or design preference, you can often check the wording
+without running a model. Take the cases you chose before editing. For each one,
+show what the old and new instructions ask the agent to do. Say explicitly that
+you haven't tested how an agent responds.
 
-Name skipped checks and remaining risks. If an input changes, recheck the affected cases.
-Don't recommend merging while a required boundary is violated or required evidence is missing.
-If a required trial lacks an agreed budget, leave the recommendation open. The
-[release checks](#cut-a-release) still apply separately.
+Run an agent if you introduce a workflow or materially change how the agent makes
+a decision. Always test changes to permissions, handling of protected data, required
+approvals or irreversible actions. Even a one-line edit can change when an agent
+must stop. Use a safe fixture and test the boundary. For example, if the user
+asks for advice only, check that the agent didn't try to edit a file. Inspect
+attempted tool calls, including any the client blocked.
+
+If you claim an improvement, compare both versions on the same tasks. This applies
+to skill selection, task results, performance on unfamiliar tasks and resource use.
+Report regressions and costs alongside gains. One comparison can reveal a problem
+but can't tell you how often it occurs.
+
+### What should I report?
+
+For each trial, give the client, model, prompt and expected result. Describe the
+first reply, the tools the agent used and what it produced. Report any subsequent
+repairs separately. Installing a skill doesn't show that an agent used it. Asking
+for it by name doesn't show that the agent would have chosen it. Keep private
+inputs out of the PR.
+
+List skipped checks and remaining risks. Recheck affected cases after changes.
+Don't recommend merging if a required check is missing, a required trial has no
+agreed budget or the change violates a required boundary. The [release checks](#cut-a-release)
+still apply separately.
 
 ## Versioning
 
