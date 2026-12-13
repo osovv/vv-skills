@@ -19,6 +19,11 @@ If interaction adds nothing, keep the comparison static.
 
 - Keep scales comparable and start magnitude bars at zero. Show units, denominators,
   sample sizes and time windows. Missing isn't zero. Make changes in population visible.
+- If color identifies a series, keep it attached to that series when filtering or
+  sorting, not to its rank. If color encodes a value instead, label the scale.
+- Plot only what the data supports. A mean and sample size don't give the distribution.
+  Show the summary directly. If illustrating possible distributions, label them as
+  hypothetical and keep them distinct from measurements.
 - Keep the effect near its control. Show assumptions, distinguish projections from
   observations and let readers recover the original case. Check a boundary independently
   of the page's calculation. If a subgroup reverses the conclusion, show both readings.

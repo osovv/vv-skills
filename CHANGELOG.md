@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `vv-reflect` separates observed mistakes from suspected causes. `vv-improve-context`
+  checks which lessons still apply before combining them. `vv-show-me` and `vv-dossier`
+  distinguish measured data from what a summary alone cannot show.
+
 - `vv-setup-project` helps agents run and diagnose applications, isolate concurrent
   work and find authorized paths to deployment and telemetry evidence. `vv-codebase-design`
   and `vv-plan` flag missing ways to observe runtime behavior. `vv-verify` suggests

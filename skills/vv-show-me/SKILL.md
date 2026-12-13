@@ -22,7 +22,9 @@ What should the reader be able to trace, predict or decide?
 - **What did we learn?** Connect findings to sources. Separate decisions from proposals
   and show what would settle an open question.
 - **What if something changes?** Let the reader vary one assumption and see its effect.
-  For data or interactive articles, see [visual reasoning](references/visual-reasoning.md).
+
+For charts or interactive articles, see [visual reasoning](references/visual-reasoning.md).
+Skip it for a simple inline comparison.
 
 Read the visual alone. Do the arrows preserve conditions and uncertainty? “May happen”
 must still be optional. Don't invent causes or durations. Label simulations and examples.
