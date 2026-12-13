@@ -1,0 +1,30 @@
+{
+  "name": "vv-skills",
+  "version": "0.2.0-dev.2",
+  "description": "Plan changes, review code and verify results against your project's rules.",
+  "author": { "name": "osovv" },
+  "repository": "https://github.com/osovv/vv-skills",
+  "license": "MIT",
+  "skills": [
+    "./vv-accept",
+    "./vv-audit",
+    "./vv-codebase-design",
+    "./vv-dossier",
+    "./vv-execute",
+    "./vv-findings",
+    "./vv-handoff",
+    "./vv-improve-context",
+    "./vv-plan",
+    "./vv-pr",
+    "./vv-reflect",
+    "./vv-review",
+    "./vv-setup-project",
+    "./vv-show-me",
+    "./vv-spec",
+    "./vv-ui-design-principles",
+    "./vv-verification",
+    "./vv-verify",
+    "./vv-write-for-agents",
+    "./vv-write-for-humans"
+  ]
+}

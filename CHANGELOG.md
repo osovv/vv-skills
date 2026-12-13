@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Install the OpenCode V2 plugin from GitHub with `opencode plugin add github:osovv/vv-skills#main`.
+  OpenCode tracks the branch and can update just this plugin on demand.
+- Install the full plugin directly from GitHub in Claude Code, Codex, GitHub Copilot CLI
+  or Antigravity CLI. The [installation guide](README.md#installation) also covers
+  DeepSeek Harness and individual skills.
 - Check that skills.sh groups cover every shipped skill exactly once. Use the same
   file layout rules for local checks and committed trial inputs.
 - Reject inconsistent trial comparisons before printing totals and flag empty final

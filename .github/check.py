@@ -8,18 +8,19 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from catalog import check_groupings, check_links, inventory, report
+from catalog import check_groupings, check_links, check_marketplace, inventory, report
 
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "evals"))
-from collection import resolve, snapshot, working_tree
+from collection import PLUGIN_FILES, resolve, snapshot, working_tree
 
 skills = root / "skills"
 readme = (root / "README.md").read_text()
 
 try:
     current = inventory(working_tree(root))
+    check_marketplace(root, current)
     check_groupings(json.loads((root / "skills.sh.json").read_text()), current)
     check_links(root)
     base = os.environ.get("SKILLS_BASE")
@@ -33,7 +34,10 @@ if os.environ.get("GITHUB_STEP_SUMMARY"):
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
         print(summary, file=out)
 
+packaging = {Path(p).parts[1] for p in PLUGIN_FILES}
 for folder in sorted(skills.iterdir()):
+    if folder.name in packaging:
+        continue
     name = folder.name
     entry = folder / "SKILL.md"
     if name not in current:
@@ -60,4 +64,8 @@ with TemporaryDirectory() as project:
         cwd=project, check=True, env={**os.environ, "DISABLE_TELEMETRY": "1"},
     )
     for target in (".agents", ".claude"):
-        subprocess.run(["diff", "-qr", skills, Path(project) / target / "skills"], check=True)
+        installed = Path(project) / target / "skills"
+        if {p.name for p in installed.iterdir()} != current.keys():
+            raise SystemExit(f"{installed}: installed skill names differ from the catalog")
+        for name in current:
+            subprocess.run(["diff", "-qr", skills / name, installed / name], check=True)

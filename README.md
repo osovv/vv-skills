@@ -10,11 +10,96 @@ VV Skills helps Codex, Claude Code, OpenCode and other [Agent Skills](https://ag
 clients follow your project's engineering rules, review changes and verify that the
 result meets your requirements.
 
-Run this in your repository and select just the skills you need:
+## Installation
+
+For **individual skills**, run this in your repository and select the ones you need:
 
 ```sh
 npx skills add osovv/vv-skills
 ```
+
+For **the whole collection**, choose your client below. Use one installation
+method per client to avoid duplicate skills.
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+```sh
+claude plugin install vv-skills --marketplace osovv/vv-skills
+```
+
+In a new session, try `/vv-skills:vv-review`. To update, run
+`claude plugin marketplace update osovv` then `claude plugin update vv-skills@osovv`.
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+```sh
+codex plugin marketplace add osovv/vv-skills
+codex plugin add vv-skills@osovv
+```
+
+Check `codex plugin list` for `vv-skills@osovv`. To refresh the catalog,
+run `codex plugin marketplace upgrade osovv`.
+
+</details>
+
+<details>
+<summary><strong>OpenCode V2</strong></summary>
+
+```sh
+opencode plugin add github:osovv/vv-skills#main
+```
+
+Try `@vv-review`. This installs a global server plugin. Keep `#main` for
+[automatic updates](https://opencode.ai/docs/plugins/#manage) at startup and
+every 24 hours. To update just VV Skills now:
+
+```sh
+opencode plugin update github:osovv/vv-skills#main
+```
+
+Use `opencode plugin list` to see the installed revision. If you only want
+Markdown files without running a plugin, use the Skills CLI above instead.
+
+</details>
+
+<details>
+<summary><strong>GitHub Copilot CLI</strong></summary>
+
+```sh
+copilot plugin marketplace add osovv/vv-skills
+copilot plugin install vv-skills@osovv
+```
+
+Check `/skills` in a new session. To update, run `copilot plugin update vv-skills@osovv`.
+
+</details>
+
+<details>
+<summary><strong>Antigravity CLI</strong></summary>
+
+```sh
+agy plugin install https://github.com/osovv/vv-skills/tree/main/skills
+```
+
+Check `agy plugin list --json` for `vv-skills`. To update, reinstall from the same URL.
+
+</details>
+
+<details>
+<summary><strong>DeepSeek Harness and other clients that read .agents/skills</strong></summary>
+
+```sh
+npx skills@1.10.1 add osovv/vv-skills -a universal --skill '*' -y
+```
+
+Run this in your project. It writes files such as `.agents/skills/vv-review/SKILL.md`
+to a shared directory, not a `dsh` plugin. Use the Skills CLI update commands below.
+
+</details>
 
 ## Where to start
 
@@ -110,7 +195,7 @@ codebase, including existing problems. Both review and audit are read-only.
 | Leave a handoff for the next session | [vv-handoff](skills/vv-handoff/SKILL.md) |
 
 <details>
-<summary>Update installed skills</summary>
+<summary>Update skills installed with the Skills CLI</summary>
 
 ```sh
 # Update the skills you already installed
