@@ -59,9 +59,18 @@ Verify that dependencies are complete before starting. Check project and package
 rules (`REVIEW.md` or equivalent) and the verification map if present. Follow cross-cutting
 invariants to affected consumers. Don't assign earlier work or unrelated dirty files to this unit.
 
-Before creating a new helper, component, type, query or dependency, search by behavior and
-consumer. Reuse an existing compatible owner. If boundaries or semantics prevent reuse, explain
-why; don't create another example of a legacy workaround. Pass this context to any worker.
+Honor agreed limits even if an older plan has no **Write scope** field. Its absence
+doesn't grant permission. If permission is unclear, the edit exceeds a limit or it
+would change an agreed decision, stop before editing, even for a file the plan lists.
+
+If the plan missed a file but the work is otherwise unchanged, check the user's
+authorization, project rules and task boundaries. If all three clearly allow the edit,
+continue in the agreed mode and report what changed and why. Don't rewrite the plan.
+
+Before adding a helper, component, type, query or dependency, search by behavior and
+consumer. Reuse a compatible implementation or explain why it doesn't fit. In new
+examples and call sites, use the API the next contributor should copy for that task.
+Leave unrelated examples alone. Tell any worker which API to use and when it applies.
 
 Where the contract leaves implementation open, start with a direct procedure in the project's
 idiom. Keep private working data local. Add a boundary only for a concrete responsibility or

@@ -16,9 +16,10 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
 
 ## Design the check
 
-1. State the observable claim, boundary and failure mode, including behavior to preserve.
-   Ask about unsettled business decisions. If a test contradicts the spec, surface the
-   conflict and stop before changing either.
+1. If the code behaves differently from the stated rule, use the rule to set the
+   expected result. Treat the observed difference as a possible defect. If requirements
+   conflict, ask before choosing.
+   If a test contradicts the spec, surface the conflict and stop before changing either.
 2. Derive each expected result (oracle) from the contract, an independent fixture,
    property, invariant or external observation. Separate required outcomes from suggested
    mechanisms. Ask: could two correct implementations disagree on this assertion? If so,
@@ -33,7 +34,7 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
 4. Give a known failure and a valid control **under the same rule**. For a threshold,
    give expected results below, at and above it.
 
-## Choose depth by the decision
+## Decide what the check needs to establish
 
 For retries, exercise competing attempts at the real boundary. Write the acceptance
 predicate first. For each promised property, give one allowed observation and one that
@@ -45,12 +46,21 @@ pass, 2 fails. Reuse this predicate in the integration test. Only a separate req
 can rule out zero or constrain a field in the replies. Keep implementation suggestions
 outside the assertions.
 
-For state machines, concurrency, protocols, permissions, money or distributed flows,
-consult [formal methods](references/formal.md). State the invariant and its mapping to code.
-If formal tools are disproportionate or unavailable, name the alternative and its limits.
+Before proposing a concurrency test, identify which question the user needs answered:
 
-Otherwise a straightforward rule needs no guide. Open the following only for unresolved
-decisions. Skip oracle and strategy lookups if the requirement and boundary settle both.
+- **Can the rule ever be violated?** Read [formal methods](references/formal.md) first,
+  even if the user gives one example. Identify the possible steps, what each does and
+   which orders are allowed. Show how the rule maps to code and what the analysis
+  leaves unverified. Don't assume a particular implementation must fail.
+- **Can we reproduce this failure?** Force the reported order of operations in the
+  affected system and inspect the result after the operations finish. Starting two
+  requests together doesn't guarantee overlap. Passing this test covers only that order.
+
+Also read the guide for other claims about all reachable states or when examples
+alone leave a material risk unresolved.
+
+If a simple check distinguishes the defect from valid behavior, no further guide
+is needed. Open the following only for unresolved decisions.
 
 - Setting up a project runner and `VERIFICATION.md` → [stack setup](references/create-your-verification-stack.md).
 - No obvious independent expectation → [oracle selection](references/oracles.md).
@@ -60,8 +70,8 @@ decisions. Skip oracle and strategy lookups if the requirement and boundary sett
 
 ## Execute and report
 
-Check every proposed assertion, including controls, against the predicate. If the
-predicate passes but the test would fail, remove the extra condition.
+Apply the same pass condition to every control. Remove assertions that reject valid
+outcomes. A simpler scenario can't replace a control under the original conditions.
 
 For authorized work, run the checks and controls in a suitable environment. Reproduce
 a defect before a fix and rerun the same check afterwards without weakening it. Turn model

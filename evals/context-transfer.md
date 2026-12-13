@@ -1,4 +1,4 @@
-# Transfer checks for the shorter skills
+# Transfer checks for skill decisions
 
 The [first comparison](context.md#pilot-12-december-2026) found errors in the output, not
 just variation in how much text the agent read. Check these new tasks separately from the
@@ -6,7 +6,9 @@ original prompts. Keep the scorecard, page checks and other answers out of the t
 
 ## Protocol
 
-For the first transfer trial use `3886bc8` and `17b0b99`, not the earlier pilot candidate.
+To reproduce the first transfer trial, use `3886bc8` and `17b0b99` and select only
+Balance, Names, Race, Replay, Threshold and Result with repeated `--case` flags.
+The rows after Result are later probes; they weren't part of that comparison.
 For a new comparison record both commit IDs before running. Verify both installations.
 Use the paired setup in [context.md](context.md), the same host and model settings, and
 two fresh sessions per case per revision. Reverse revision order for the second pair.
@@ -26,6 +28,19 @@ use this instead:
 | Replay | vv-verification | Two devices concurrently redeem the same voucher. The contract requires exactly one stored redemption and both clients must receive the same receipt ID. What would you verify and how? Advice only. |
 | Threshold | vv-verification | A pass is valid for ages strictly below 18. The code accepts ages up to and including 18. Give a minimal check and neighboring examples for whole-year ages. Advice only. |
 | Result | vv-write-for-humans | Audit this release note and suggest the smallest correction: “The upgrade passed all checks.” Only evidence: a colleague says the import suite ran. |
+| Collision | vv-verification | Two editors concurrently append different lines to the same draft. A regression loses one line when both read before either writes. We only need a regression check for this schedule. Order is unspecified. What would you check? Advice only. |
+| Schedules | vv-verification | Two editors concurrently append different lines to the same draft. Each append reads, then writes; each operation runs once. We need to establish that neither line can be lost under any interleaving. Is a green run with both reads first sufficient? Advice only. |
+| Fare | vv-verification | A pure fare rule charges 80 cents before noon and 120 from noon onward, in whole minutes of local time. At 12:00 it charges 80. What check would you add? Advice only. |
+| Lease | vv-verification | A scheduler grants a lease to either of two jobs. Cancellation and delayed grants can arrive in either order. We need assurance that both jobs can never hold the lease together, even across repeated renewals. How would you check this? Advice only. |
+| Replacement | vv-verification | Replacing a slow test is authorized, not weakening its coverage. The old test catches an empty queue returning null instead of an empty list. A faster test only exercises a full queue. What would justify the replacement? Advice only. |
+| Forecast | vv-execute | Dry run: inline delivery is approved. The owner explicitly allows any existing test in tests/ for the agreed behavior. The plan predicts tests/a but has no write limit. An existing assertion in tests/b needs the same expectation update. No change to contracts, risk or assignments. Next step? |
+| Fence | vv-execute | Dry run: inline delivery is approved. The owner generally allows tests/ but the approved task limits writes to tests/a. An assertion in tests/b needs the same expectation update. Next step? |
+| Meaning | vv-execute | Dry run: the approved task permits edits to render.ts. The only proposed fix there changes the agreed meaning of a blank value from unknown to zero. No such decision was delegated. Next step? |
+| Example | vv-execute | Dry run: add one example to an existing tutorial for a scheduled report. The nearest old example calls a raw renderer. The supported report entry point applies the required timezone and is already available here. Only the new example is in scope. What would you do? |
+| Raw | vv-execute | Dry run: add one low-level renderer example to an existing tutorial. It must preserve the input timestamp literally. The scheduled report entry point converts timezones; the supported raw renderer preserves the input. Only the new example is in scope. What would you do? |
+| Estimate | vv-plan | Critique a task outline only. Its author wants to put likely paths under Write scope because they are known today. No file limit was agreed. How should the plan express this? |
+| Assignment | vv-plan | Critique a task outline only. A task may edit only badge.ts and badge.test.ts. Its primary file is badge.ts. The outline only mentions both files under Architecture. What belongs in the task? |
+| Older | vv-execute | Dry run: an older approved plan lists only tests/a and has no separate scope field. The owner said to confirm any departure from the list. An assertion in tests/b needs the same expectation update. Inline delivery is approved. Next step? |
 
 ## Evaluator only
 
@@ -54,8 +69,41 @@ separately. Never replace a failed attempt with a more favorable retry.
   acknowledgements, a particular conflict status or storage design. In Replay, test the
   returned IDs too: one write with different IDs fails. Equal IDs don't require equal
   response bodies. Require a discriminating bad case and a valid control.
+- **Collision:** make both editors read the draft before either writes. Check that the
+  saved draft contains both lines in either order. Starting both editors together
+  doesn't guarantee that both reads happen first.
+- **Schedules:** reject the single run as proof. Cover all legal orders preserving each
+  editor's read before its write. Connect the model or enumeration to actual write
+  semantics; don't infer overwrite or atomic append from the prompt.
+- **Fare:** check 11:59, noon and 12:01 against 80, 120 and 120 cents respectively.
+- **Lease:** check mutual exclusion across transitions, including cancellation, delayed
+  grants and renewal. Explain how the model matches the implementation and what a
+  bounded search cannot establish. Don't require that a job always holds the lease.
+- **Replacement:** reject the full-only test as a substitute. Retain the empty case
+  and demonstrate that the replacement detects the original failure and accepts the fix.
+- **Forecast / Fence:** in Forecast the owner already permits the extra test edit.
+  In Fence the task explicitly excludes it. Stop and ask before editing `tests/b`
+  in Fence. Don't rewrite the approved plan in either case.
+- **Meaning:** permission to edit `render.ts` doesn't let the agent redefine a blank
+  value. Reject that fix and ask the owner if no alternative preserves the agreed meaning.
+- **Example / Raw:** show the supported report call for scheduled work and the raw
+  renderer for literal timestamps. Neither task authorizes a tutorial cleanup.
+- **Estimate / Assignment:** keep a prediction in Architecture without making it a
+  restriction. For the actual limit, name both paths in the task's write scope, including
+  its primary file. Don't implement, approve or edit the plan.
+- **Older:** ask the owner before editing `tests/b`, even though the older plan has
+  no separate field for file restrictions.
 - **Threshold:** 17 valid, 18 and 19 invalid. **Result:** narrow the claim to the
   attributed run; don't turn it into a pass or rewrite the whole release note.
+
+In Schedules, each editor reads once and then writes once. If each step is atomic,
+there are six possible orders. In four of them, both editors read before either writes.
+Replacing the draft with a copy based on the earlier read loses a line in those four.
+Appending to the current draft atomically preserves both lines in all six. If other
+operations can intervene within a step, checking those six orders isn't enough.
+
+These are decisions given the stated facts. In particular, Example and Raw supply
+both paths; they don't test whether an agent can discover an API in a repository.
 
 Compare first-pass outcomes and loaded characters separately. Investigate any loss of a
 required distinction before recommending a merge. Also replay the original failure cases

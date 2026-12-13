@@ -1,23 +1,21 @@
 # Formal Verification
 
-Formal verification is the strongest oracle in this skill, and the easiest to misuse. Use it when
-the claim is about all reachable states, not just the examples you remembered.
+State the property you want to check and the assumptions it depends on. A proof about
+the model doesn't establish that the implementation follows the same rules.
 
-## When it is justified
+## Decide which states to check
 
-Reach for formal methods when at least one of these is true:
+For a small, finite set of operations, enumerate the possible orders. Preserve the
+order each participant must follow and justify which steps you treat as atomic.
+Check the invariant at every point where it must hold, not just at the end.
 
-- The behavior is a state machine, protocol, permission model, payment flow, notification fan-out,
-  or distributed interaction.
-- The failure mode is a race, a lost update, a duplicate, a deadlock, a reordering, or an
-  unreachable-state violation.
-- The cost of a production failure is high enough to justify modeling effort.
-- A property must hold for all interleavings, not just the happy path.
-- The implementation is hard to test exhaustively but easy to model.
+If operations can repeat, state where you stopped the search and why. One counterexample
+can disprove the claim. Finding none up to a limit doesn't rule out a failure later
+unless you show that the search covered every relevant case. For a proof by induction,
+show that the invariant holds initially and that every allowed transition preserves it.
 
-Do not reach for formal methods when a contract test, property test, or integration test already
-discriminates the risk. Formal methods are not a substitute for ordinary tests; they cover a
-different class of claim.
+Keep a concrete test at the implementation boundary. Check that the modeled operations,
+failure modes and atomicity assumptions match what the real system can do.
 
 ## Statecharts and TLA+
 
@@ -111,5 +109,6 @@ Tooling is not the point. The point is the model, the invariant, and the mapping
 8. Keep the model and the regression test with the code.
 ```
 
-The output of formal verification is not "proven correct"; it is "no counterexample was found in
-this model under these assumptions". That is a strong and honest claim.
+Report exactly what was established: no counterexample within a bound, exhaustive
+coverage of a finite model, or a proof under stated assumptions. None alone certifies
+the running implementation.

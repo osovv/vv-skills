@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- `vv-plan` lists the files the agent expects to change separately from the files
+  it may edit. If the plan missed a test file, `vv-execute` can update it and
+  report the change when it already has permission. If permission is unclear,
+  the agent stops and asks.
+- `vv-verification` uses the requirement to decide what a test should expect.
+  If a new fare starts at noon but the code still charges the old fare at 12:00,
+  the test should catch the bug, not preserve it.
+- When two updates can overwrite each other, `vv-verification` explains how to
+  reproduce the lost update and why passing that test doesn't prove that every
+  possible order of operations is safe.
 - Install the OpenCode V2 plugin from GitHub with `opencode plugin add github:osovv/vv-skills#main`.
   OpenCode tracks the branch and can update just this plugin on demand.
 - Install the full plugin directly from GitHub in Claude Code, Codex, GitHub Copilot CLI
