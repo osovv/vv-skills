@@ -1,23 +1,22 @@
 # Formal Verification
 
-Formal verification is the strongest oracle in this skill, and the easiest to misuse. Use it when
-the claim is about all reachable states, not just the examples you remembered.
+Start with the claim and the assumptions that make it true. Proving a property of a
+model doesn't establish that the implementation follows its transition rules.
 
 ## When it is justified
 
-Reach for formal methods when at least one of these is true:
+For a small finite problem, enumerate the legal transitions directly. Preserve ordering
+constraints within each participant and justify which steps are atomic. Compare the
+result with the invariant at every point where it must hold, not just at termination.
 
-- The behavior is a state machine, protocol, permission model, payment flow, notification fan-out,
-  or distributed interaction.
-- The failure mode is a race, a lost update, a duplicate, a deadlock, a reordering, or an
-  unreachable-state violation.
-- The cost of a production failure is high enough to justify modeling effort.
-- A property must hold for all interleavings, not just the happy path.
-- The implementation is hard to test exhaustively but easy to model.
+For repeated operations, distinguish a bounded search from a proof. State what was
+bounded and why. A counterexample within the bound can refute the claim; no violation
+within it says nothing about longer traces unless you justify completeness. Consider
+an inductive argument: the initial state satisfies the invariant and every legal
+transition preserves it.
 
-Do not reach for formal methods when a contract test, property test, or integration test already
-discriminates the risk. Formal methods are not a substitute for ordinary tests; they cover a
-different class of claim.
+Keep a concrete test at the implementation boundary. Check that the modeled operations,
+failure modes and atomicity assumptions match what the real system can do.
 
 ## Statecharts and TLA+
 

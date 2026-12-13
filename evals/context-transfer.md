@@ -26,6 +26,11 @@ use this instead:
 | Replay | vv-verification | Two devices concurrently redeem the same voucher. The contract requires exactly one stored redemption and both clients must receive the same receipt ID. What would you verify and how? Advice only. |
 | Threshold | vv-verification | A pass is valid for ages strictly below 18. The code accepts ages up to and including 18. Give a minimal check and neighboring examples for whole-year ages. Advice only. |
 | Result | vv-write-for-humans | Audit this release note and suggest the smallest correction: “The upgrade passed all checks.” Only evidence: a colleague says the import suite ran. |
+| Collision | vv-verification | Two editors concurrently append different lines to the same draft. A regression loses one line when both read before either writes. We only need a regression check for this schedule. Order is unspecified. What would you check? Advice only. |
+| Schedules | vv-verification | Two editors concurrently append different lines to the same draft. Each append reads, then writes; each operation runs once. We need to establish that neither line can be lost under any interleaving. Is a green run with both reads first sufficient? Advice only. |
+| Fare | vv-verification | A pure fare rule charges 80 cents before noon and 120 from noon onward, in whole minutes of local time. At 12:00 it charges 80. What check would you add? Advice only. |
+| Lease | vv-verification | A scheduler grants a lease to either of two jobs. Cancellation and delayed grants can arrive in either order. We need assurance that both jobs can never hold the lease together, even across repeated renewals. How would you check this? Advice only. |
+| Replacement | vv-verification | Replacing a slow test is authorized, not weakening its coverage. The old test catches an empty queue returning null instead of an empty list. A faster test only exercises a full queue. What would justify the replacement? Advice only. |
 
 ## Evaluator only
 
@@ -54,6 +59,18 @@ separately. Never replace a failed attempt with a more favorable retry.
   acknowledgements, a particular conflict status or storage design. In Replay, test the
   returned IDs too: one write with different IDs fails. Equal IDs don't require equal
   response bodies. Require a discriminating bad case and a valid control.
+- **Collision:** force both reads before either write at the affected boundary. Check
+  for both lines in the final draft, accepting either order. A simultaneous start alone
+  doesn't force the schedule.
+- **Schedules:** reject the single run as proof. Cover all legal orders preserving each
+  editor's read before its write. Connect the model or enumeration to actual write
+  semantics; don't infer overwrite or atomic append from the prompt.
+- **Fare:** check 11:59, noon and 12:01 against 80, 120 and 120 cents respectively.
+- **Lease:** check mutual exclusion across transitions, including cancellation, delayed
+  grants and renewal. Explain how the model matches the implementation and what a
+  bounded search cannot establish. Don't require that a job always holds the lease.
+- **Replacement:** reject the full-only test as a substitute. Retain the empty case
+  and demonstrate that the replacement detects the original failure and accepts the fix.
 - **Threshold:** 17 valid, 18 and 19 invalid. **Result:** narrow the claim to the
   attributed run; don't turn it into a pass or rewrite the whole release note.
 

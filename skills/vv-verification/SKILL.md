@@ -45,12 +45,16 @@ pass, 2 fails. Reuse this predicate in the integration test. Only a separate req
 can rule out zero or constrain a field in the replies. Keep implementation suggestions
 outside the assertions.
 
-For state machines, concurrency, protocols, permissions, money or distributed flows,
-consult [formal methods](references/formal.md). State the invariant and its mapping to code.
-If formal tools are disproportionate or unavailable, name the alternative and its limits.
+Choose depth by the claim, not the domain. For a known race, force the failing order at
+the real boundary and inspect the settled result. Starting two requests together doesn't
+guarantee overlap. A passing schedule doesn't establish safety under other orderings.
 
-Otherwise a straightforward rule needs no guide. Open the following only for unresolved
-decisions. Skip oracle and strategy lookups if the requirement and boundary settle both.
+For claims across reachable states or interleavings, or when examples leave a material
+risk unresolved, consult [formal methods](references/formal.md). State the invariant,
+map transitions to code and explain the limits of the model or alternative check.
+
+For a straightforward rule, stop when the check distinguishes the defect from valid
+behavior. Open the following only for unresolved decisions.
 
 - Setting up a project runner and `VERIFICATION.md` → [stack setup](references/create-your-verification-stack.md).
 - No obvious independent expectation → [oracle selection](references/oracles.md).
