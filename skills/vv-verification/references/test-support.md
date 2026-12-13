@@ -1,4 +1,4 @@
-# Test fixtures and helpers
+# Test support
 
 A **test fixture** prepares isolated state and resources for an automated test
 and cleans up afterwards. **Test helpers** perform actions or read observations.

@@ -109,7 +109,7 @@ Skip these when a simple check distinguishes the defect from valid behavior.
 
 - No independent expectation, weak properties or tests that reward shortcuts → [oracles](references/oracles.md).
 - Choosing test boundaries, cases or CI stages → [strategy](references/strategy.md).
-- Isolating integration tests, driving actions or observing effects → [test fixtures and helpers](references/test-fixtures.md).
+- Isolating integration tests, driving actions or observing effects → [test support](references/test-support.md).
 - Traceability, proof artifacts or disputed confidence → [evidence](references/evidence.md).
 - Replacing a suite, mutation testing or pruning fragile checks → [maintenance](references/maintenance.md).
 
