@@ -81,6 +81,18 @@ def read_results(path):
 def compare(rows, grades, planned):
     if not rows or [row["id"] for row in rows] != planned:
         raise ValueError("incomplete or unexpected run list; compare attempt IDs in results.jsonl and plan.json")
+    pairs = {}
+    for row in rows:
+        pair, _, arm = row["id"].rpartition("-")
+        if not pair or arm != row["arm"]:
+            raise ValueError(f"{row['id']}: attempt ID and arm disagree in trial pair")
+        arms = pairs.setdefault(pair, set())
+        if arm in arms:
+            raise ValueError(f"{row['id']}: duplicate arm in trial pair")
+        arms.add(arm)
+    for pair, arms in pairs.items():
+        if arms != {"base", "candidate"}:
+            raise ValueError(f"{pair}: incomplete trial pair; expected base and candidate")
     models = {tuple(r["observed"]) for r in rows if not r["issues"]}
     sessions = [r["session"] for r in rows if r["session"]]
     if len(models) > 1 or len(sessions) != len(set(sessions)):

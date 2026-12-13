@@ -151,6 +151,32 @@ class TrialTests(unittest.TestCase):
                     self.assertNotIn("Traceback", result.stderr)
                     self.assertEqual(result.stdout, "")
 
+    def test_report_requires_matching_arms_and_complete_pairs(self):
+        def attempt(key, arm):
+            name = f"{key}-{arm}"
+            return dict(id=name, arm=arm, session=name, chars=10, exit=0,
+                        calls=[], observed=["stub/test"], issues=[])
+
+        base = attempt("Caption-1", "base")
+        candidate = attempt("Caption-1", "candidate")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            for rows in (
+                [base, candidate | {"arm": "base"}],
+                [base | {"arm": "candidate"}, candidate | {"arm": "base"}],
+                [base],
+                [base, attempt("Caption-2", "candidate")],
+                [base, candidate, base | {"session": "other"}],
+            ):
+                with self.subTest(rows=rows):
+                    (out / "plan.json").write_text(json.dumps([r["id"] for r in rows]))
+                    (out / "results.jsonl").write_text("\n".join(map(json.dumps, rows)))
+                    result = subprocess.run([sys.executable, "-B", run.__file__, "--report", out],
+                                            capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("pair", result.stderr)
+                    self.assertEqual(result.stdout, "")
+
     def test_plan_and_run_with_fake_client(self):
         projects = []
 
