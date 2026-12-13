@@ -27,6 +27,11 @@ bootstrap tooling or declare acceptance. This works with a task, a PR, a spec or
    | Isolation | An authorized fixture succeeds; another isolated identity cannot see or change it, including after warming shared state |
    | Performance | Comparable workload, environment and baseline; state variance and limits |
 
+   For live interactions, use the project's supported driver or direct interface.
+   Confirm the actual client route and running instance, especially with concurrent
+   checkouts. If choosing a probe for a CLI, API, browser, worker or persistent state,
+   consult [surface probes](references/surface-probes.md). Skip it for pure rules.
+
 3. **Try to break it.** Pair the normal case with a counterexample to a material assumption.
    For a fix, reproduce the failure on the base when feasible, then use the same test on the
    candidate. For a regression, distinguish an existing failure from a new or worsened one.

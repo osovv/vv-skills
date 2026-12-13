@@ -1,4 +1,4 @@
-# What will the next contributor copy?
+# Can the next contributor find and exercise the supported path?
 
 Try the next plausible task without relying on the conversation that produced the design.
 Start from the words in the issue, not the implementation's exact symbol. Follow the first
@@ -31,3 +31,19 @@ fresh attempts on the same task and inspect what callers actually use.
 Keep durable rationale at the decision owner. If documentation is necessary, describe the
 boundary, reason, exceptions and trigger to revisit it. Don't generate an architecture inventory
 or a mandatory new file, and don't reorganize unrelated areas as part of a local change.
+
+## When the result crosses a runtime boundary
+
+Follow one real action from input to the consumer that sees its effect. Imagine the
+original developer's terminal has closed. Can another agent prepare the state, invoke
+the operation, identify the running version and tell a delay from a failure?
+
+For example, after a background import starts, a caller may need a way to distinguish
+“queued” from “finished with rejected rows”. An existing job receipt and a scoped log
+query might answer that diagnostic question. If the **user** needs the outcome, an
+operator's log is no substitute for a product result.
+
+Distinguish a missing product guarantee from missing access to an existing signal.
+Design the former at its owner. For the latter, point out the missing development
+capability and how to demonstrate it; leave tooling changes to approved setup work.
+Don't add public endpoints, new state or layers just to make internals inspectable.

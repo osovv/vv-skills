@@ -39,6 +39,9 @@ That question from *No Silver Bullet* and *Out of the Tar Pit* guides three choi
 1. Pick the requested operation and a nearby case that might need a different answer. Trace
    both from a caller's vocabulary to the code, data and tests. Identify the rule that must
    hold, who owns it and which effects are visible. For new work, label proposed behavior.
+   When adding a runtime boundary or stateful workflow, ask how the next agent can
+   exercise it, observe the outcome and reproduce a failure without the author's session.
+   Skip infrastructure questions for local code with a direct check.
 2. Read the simplest version in execution order. Keep a coherent procedure intact. Local
    mutation of privately owned working data is often clearest. Look for aliases, shared
    writers and hidden I/O before calling it local. Separate a decision from its effects when
@@ -66,7 +69,7 @@ first leaves unanswered. Don't walk the table as a checklist or delegate a pass 
 | What query runs, and what commits together? | [Data access](references/data-access.md) |
 | Is this a derived value, editable state, event or effect? | [Reactive dataflow](references/reactive-dataflow.md) |
 | How can we simplify or retire a path without changing behavior? | [Refactoring](references/refactoring.md) |
-| What example will the next contributor find and copy? | [Designing for agents](references/agent-friendly-design.md) |
+| Can the next contributor find the supported path and diagnose its effects? | [Designing for agents](references/agent-friendly-design.md) |
 
 For rationale and influences, see [design notes](references/sources.md). No external reading
 is needed to use the skill.

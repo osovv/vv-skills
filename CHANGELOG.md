@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `vv-setup-project` helps agents run and diagnose applications, isolate concurrent
+  work and find authorized paths to deployment and telemetry evidence. `vv-codebase-design`
+  and `vv-plan` flag missing ways to observe runtime behavior. `vv-verify` suggests
+  probes for real interactions, and `vv-improve-context` looks for recurring workarounds
+  in supplied session summaries.
+
 - `vv-simplify` rethinks a just-finished change, tries a simpler implementation
   from a checkpoint commit and checks that the required behavior still holds.
 
