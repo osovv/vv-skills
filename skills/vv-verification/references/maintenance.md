@@ -14,10 +14,10 @@ test suites nobody remembers or reviews.
 Policy:
 
 1. Every test should name the property or requirement it protects.
-2. When a requirement changes, update or delete the test in the same change.
-3. A test that cannot fail for the claimed reason is not protecting anything; delete it.
-4. A test that duplicates another test adds maintenance cost without adding discrimination; keep the
-   stronger one.
+2. Surface conflicts with the specification before changing either side. After an agreed
+   requirement change, reconcile affected checks within the approved scope.
+3. If a test cannot fail for the claimed reason, find out what it actually protects.
+4. Compare apparent duplicates before choosing which to keep.
 5. A test written for a one-off investigation is not a permanent regression test unless it is
    promoted deliberately.
 
@@ -27,9 +27,9 @@ measurable outcome, not a vague tidy-up.
 
 ## Mutation testing and kill matrix
 
-Mutation testing changes the implementation in small ways and checks whether a test fails. A test
-that survives a relevant mutation is not discriminating. A kill matrix records which test kills
-which mutation and exposes duplicates.
+Mutation testing changes the implementation in small ways and checks whether a test fails.
+A kill matrix records which test detects which change. If a mutation survives, check that
+it changes promised behavior and that the relevant test ran before concluding there's a gap.
 
 Use mutation testing as a targeted audit:
 
@@ -40,18 +40,18 @@ Use mutation testing as a targeted audit:
 Do not run full mutation testing on every change. Aggressive mutation testing can be extremely
 expensive, with a poor return on tokens and time. A kill matrix is a scalpel, not a default gate.
 
-A practical kill-matrix rule: keep a test only if it catches something no other test catches. A test
-that catches nothing unique is a candidate for deletion.
+Identical results on sampled mutations don't prove redundancy. Check for distinct
+consumers, environments, required gates and diagnostic value before pruning.
 
 ## Flaky tests
 
 A flaky test is worse than a missing test because it trains everyone to ignore failures.
 
-- Quarantine it: move it out of the blocking suite, keep it visible, and assign an owner.
+- Keep required gates. If quarantine is approved, keep the gap visible and assign an owner.
 - Fix the cause: time, ordering, shared state, network, randomness, or an unstated environment
   assumption.
-- If it cannot be made deterministic, replace it with a deterministic oracle at a lower level and
-  keep the flaky scenario as a manual or scheduled check.
+- If a narrower deterministic check can cover part of the risk, name what still requires
+  the original environment. Don't count partial coverage as a replacement.
 - Never average a flaky test into "mostly passing".
 
 ## Coverage versus value
@@ -85,18 +85,32 @@ Test code is code. Apply the same standards:
 - Assert on structured values, not long unstable prose.
 - Make the failure message name the property and the observed value.
 - Keep fixtures small and owned; a fixture that nobody understands is a liability.
-- Prefer the public boundary over private helpers, unless the helper is the unit under test.
+- Exercise the supported interface even when a private helper contains the decision.
 
-## Pruning policy
+## Compare protection before replacing tests
 
-When the suite is large, prune deliberately:
+When a refactor breaks a unit test, check for a real regression first. If only
+private wiring changed, prefer moving the guarantee to a supported boundary over
+rewriting the test around new internals. Propose the move if it's outside scope.
+Don't retire the old check until the replacement demonstrates the same protection.
 
-1. List tests by the claim they protect.
-2. Mark duplicates and tests that cannot fail for the claimed reason.
-3. Run a targeted mutation audit on the critical modules.
-4. Delete or merge the weakest tests.
-5. Re-run the suite and confirm the critical claims still have evidence.
-6. Record the pruning decision and the residual risk.
+Map existing scenarios to obligations and known failures, not production classes.
+Choose a representative slice. Run the candidate alongside the existing checks
+before retiring any protection. In an approved isolated environment, compare:
+
+| Control | Expected signal | Investigate |
+|---|---|---|
+| Known good behavior | Both pass | Setup failures, stale expectations |
+| Historical regression or targeted mutation | The relevant assertion fails | Missed defect, wrong failure reason or equivalent mutation |
+| Different implementation satisfying the same contract | Scenarios still pass | Assertions coupled to internals or a missed obligation |
+
+Use an existing equivalent revision or alternate implementation when available.
+If you can only inspect a hypothetical rewrite, label that judgment untested.
+Distinguish updating a driver from rewriting business expectations. Compare
+runtime, isolation, readability and how easily a failure can be diagnosed.
+
+Retain unique protections and mandatory gates. With pruning in scope, remove or
+merge confirmed duplicates, rerun affected checks and record remaining gaps.
 
 Do not prune by coverage alone. Do not keep a test because it is old, green, or expensive to
 understand. Keep it because it protects a claim.

@@ -1,45 +1,89 @@
 ---
 name: vv-verification
-description: Design, build or maintain a verification stack, choose oracles and test levels, design reproductions or apply formal methods. Use vv-verify for routine checks on one delivery.
+description: Design, build or maintain a verification stack across static checks, automated tests, live acceptance and formal methods. Choose oracles, write behavioral tests or reproduce defects. Use vv-verify to exercise one delivery and report evidence.
 ---
 
-# Design a verification stack
+# Build a verification stack
 
-What would distinguish the required behavior from a plausible failure? Inspect the
-repository's actual runner, fixtures and CI. A missing map isn't permission to build one.
+What must be true? Which failures can we prevent, which should we catch automatically,
+and which need observation of the running system?
 
 - **Advice:** propose checks, controls and gaps, marked **not run**. Don't edit or run them.
   For a short answer, spend the word budget on those decisions, not a workflow recap.
-- **Build or maintain:** implement and exercise only approved checks or infrastructure.
-- **Verify one delivery:** use `vv-verify` if installed, or run the relevant existing
-  checks directly. Designing a full AI evaluation is a separate task.
+- **Build or maintain:** implement and exercise only approved checks and procedures.
+  A missing map isn't permission to build one.
+- **Verify one delivery:** use `vv-verify` if installed, otherwise exercise the
+  approved checks and live scenarios directly. Report evidence, not an acceptance decision.
+  Designing a full AI evaluation is a separate task.
 
-## Design the check
+## Combine complementary levels of verification
 
-1. If the code behaves differently from the stated rule, use the rule to set the
-   expected result. Treat the observed difference as a possible defect. If requirements
-   conflict, ask before choosing.
-   If a test contradicts the spec, surface the conflict and stop before changing either.
-2. Derive each expected result (oracle) from the contract, an independent fixture,
-   property, invariant or external observation. Separate required outcomes from suggested
-   mechanisms. Ask: could two correct implementations disagree on this assertion? If so,
-   drop it or flag the missing requirement. Prefer deterministic checks at supported boundaries.
-3. Use the cheapest level that reaches the risk. Exclude invalid states by design or
-   check mechanical constraints with types or lint. Exercise pure rules with unit tests,
-   public boundaries with contract tests, real collaborators with integration tests,
-   user paths in the browser or end to end, deployments with smoke checks and quantified
-   claims with properties or models. Don't introduce production interfaces for mocking.
-   If isolating a decision would help, compare the cost with a boundary test, consult
-   `vv-codebase-design` if useful and available, and propose redesign separately.
+When building or assessing a stack, read [stack setup](references/create-your-verification-stack.md).
+Inspect existing protections and gaps across the project. For a single check, start
+with its contract and nearby protections; don't redesign the stack.
+
+| Question | Protection |
+|---|---|
+| Which mistakes can we rule out before execution? | Types, schemas and static analysis |
+| Which behavior must survive every change? | Repeatable automated tests with independent expectations |
+| Can a consumer accomplish the task on this build? | Live acceptance and exploration through the Agent Harness |
+| Which claims extend beyond individual examples? | Properties, models or proofs with explicit assumptions |
+| What happens under actual operating conditions? | Runtime observations and measurements |
+
+These are complementary, not ranked. For each material claim, identify a plausible
+failure, what would reveal it and what remains unobserved. Combine levels when
+they expose different failures. Don't require every level for every claim.
+
+Automate stable checks agents repeat by hand. Where the suite misses a user outcome,
+design a [live procedure](references/create-your-verification-stack.md#design-a-live-acceptance-procedure)
+using the project's tools for operating the running product. Confirm the build,
+use approved access and isolated data, inspect the result and clean up. Report
+missing capabilities rather than expanding access or bypassing required approvals.
+
+## Design the observation
+
+1. Follow the governing rule, not current output. Treat a mismatch as a possible
+   defect. If requirements conflict, ask. If a test contradicts the spec, surface
+   the conflict and stop before changing either.
+2. Derive the expectation (oracle) from the contract, independent reference data,
+   an invariant or an external observation. Could two correct implementations
+   disagree on this assertion? Drop it or flag the missing requirement.
+3. Model behavior as `(action, world) → (result, new world, effects)`. Arrange the
+   relevant starting conditions, act through a supported interface and observe what
+   matters to consumers. Check required changes **and forbidden effects**. An error
+   response alone can't show that nothing was published. For a pure transformation
+   the result may suffice.
 4. Give a known failure and a valid control **under the same rule**. For a threshold,
    give expected results below, at and above it.
 
-## Decide what the check needs to establish
+## When writing tests
 
-For retries, exercise competing attempts at the real boundary. Write the acceptance
-predicate first. For each promised property, give one allowed observation and one that
-would fail **that predicate**, keeping the same scenario. Use these as controls rather
-than introducing a different operation or timing.
+Apply the **Testing Trophy** to applications: rule out invalid states statically,
+favor deterministic integration tests at the nearest stable consumer boundary with
+real internal collaborators, and reserve end-to-end runs for risks requiring the
+assembled system.
+
+**Do not add unit tests by default.** Honor explicit requirements, not precedent.
+Otherwise justify any exception: name the independently specified public algorithm,
+its consequential cases and why static and integration checks would miss them.
+Still check how the application uses it. Don't expose internals or add production
+interfaces for mocking. Propose redesign separately.
+
+Apply **fractal testing** at every scale. Look for existing protection first. Test
+what this boundary adds; carry a representative case through the parent to check
+composition, not the whole input matrix. Repeat a variation only if it can fail
+differently here. Could the implementation be replaced without editing the scenario?
+Assert on the contract, not private methods, call order or representation unless
+the contract itself requires that observation.
+
+Challenge a shortcut that could pass without doing the work. Use an independent
+observation or fresh case; writing the test first doesn't make it independent.
+
+## Retries and concurrency
+
+For competing retries, exercise the real boundary. Write the acceptance predicate
+first. Give passing and failing observations for each property without changing the
+operation or timing.
 
 Example: for uniqueness alone, the predicate is `stored count ≤ 1`. Counts 0 and 1
 pass, 2 fails. Reuse this predicate in the integration test. Only a separate requirement
@@ -50,23 +94,24 @@ Before proposing a concurrency test, identify which question the user needs answ
 
 - **Can the rule ever be violated?** Read [formal methods](references/formal.md) first,
   even if the user gives one example. Identify the possible steps, what each does and
-   which orders are allowed. Show how the rule maps to code and what the analysis
+  which orders are allowed. Show how the rule maps to code and what the analysis
   leaves unverified. Don't assume a particular implementation must fail.
 - **Can we reproduce this failure?** Force the reported order of operations in the
   affected system and inspect the result after the operations finish. Starting two
   requests together doesn't guarantee overlap. Passing this test covers only that order.
 
-Also read the guide for other claims about all reachable states or when examples
-alone leave a material risk unresolved.
+Also use formal methods guidance for other claims about all reachable states
+or when examples alone leave a material risk unresolved.
 
-If a simple check distinguishes the defect from valid behavior, no further guide
-is needed. Open the following only for unresolved decisions.
+## Guides for unresolved decisions
 
-- Setting up a project runner and `VERIFICATION.md` → [stack setup](references/create-your-verification-stack.md).
-- No obvious independent expectation → [oracle selection](references/oracles.md).
-- Choosing between test levels, costs or CI stages → [strategy](references/strategy.md).
+Skip these when a simple check distinguishes the defect from valid behavior.
+
+- No independent expectation, weak properties or tests that reward shortcuts → [oracles](references/oracles.md).
+- Choosing test boundaries, cases or CI stages → [strategy](references/strategy.md).
+- Isolating integration tests, driving actions or observing effects → [test support](references/test-support.md).
 - Traceability, proof artifacts or disputed confidence → [evidence](references/evidence.md).
-- Stale, flaky, slow or redundant checks → [maintenance](references/maintenance.md).
+- Replacing a suite, mutation testing or pruning fragile checks → [maintenance](references/maintenance.md).
 
 ## Execute and report
 
@@ -80,7 +125,7 @@ artifacts. Report flakiness; don't average it away. Use fresh independent verifi
 authorized for high-risk, cross-module, security, data or release claims. Never substitute
 self-checks for required independence.
 
-For each executed claim report the property, oracle, reproducible command, artifact, observed
+For each executed claim report the property, oracle, reproducible steps, artifact, observed
 result, residual risk and owner. Name untested consumers and unavailable checks. Show which
 failure each protection caught. Keep the project's verification map aligned with the runner
 and maintenance triggers; don't generate forwarding skills by default. Write artifacts and

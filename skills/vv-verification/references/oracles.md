@@ -2,35 +2,38 @@
 
 ## Contents
 
-- [The oracle problem](#the-oracle-problem)
+- [Agent-written tests and reward hacking](#agent-written-tests-and-reward-hacking)
 - [Oracle catalog](#oracle-catalog)
 - [Selection matrix](#selection-matrix)
-- [Fixtures](#fixtures)
+- [Reference data](#reference-data)
 - [The external-information test](#the-external-information-test)
 - [Anti-patterns](#anti-patterns)
 
 An oracle is the mechanism that decides whether an observed result is correct. The hardest part of
 verification is not running the code; it is knowing what the right answer is.
 
-## The oracle problem
+## Agent-written tests and reward hacking
 
-Every test needs an independent source of truth. When the source of truth is the implementation
-itself, the test tends to mirror the implementation and stops adding information.
+An agent can optimize for the visible check instead of the requirement. This can
+happen even with a real integration test: the same misunderstanding can shape
+the fixture, implementation and assertions.
 
-This is the practical form of the oracle problem: an oracle derived from the same context as the
-code cannot reliably detect that context's mistakes.
+1. State the obligation from the contract before choosing examples. Distinguish
+   an approved example from a snapshot of today's behavior. A characterization
+   test records what happens, not whether it should happen.
+2. Imagine a shortcut: return a constant, handle only the fixture, skip the write,
+   or report success without the effect. Pick the most plausible one and design
+   an observation that would distinguish it. Vary an input whose consequence the
+   rule actually specifies. Don't invent a stricter rule to defeat a shortcut.
+3. Check what actually ran. Inspect changes to fixtures, assertions, snapshots,
+   selection filters and skips. A failure disappearing because the case stopped
+   running isn't a fix. Preserve independent acceptance cases outside the tuning
+   loop when available; don't claim a fresh case was held out if it wasn't.
 
-A concrete failure mode is an agent that can see the exact test suite. It may stop implementing the
-specification and start building for the tests, even against the specification.
-
-The lesson is not that tests are bad; it is that the oracle must be separated from the implementer
-and must carry information the implementer did not produce.
-
-The same pattern appears when an agent writes both the code and the tests. The tests tend to encode
-the implementation's assumptions rather than an external intent.
-
-Human-written tests, target tests, invariants, properties, and real-environment observations are
-stronger because they bring information from outside that loop.
+Test-first development (TDD) can pin down a known defect. Red then green shows
+the check discriminated between two versions, not that it captured the right
+requirement. Revisit the original acceptance criteria, including anything the
+test never observes. If the criteria and test conflict, surface that before edits.
 
 ## Oracle catalog
 
@@ -55,7 +58,10 @@ A property that must hold for all generated inputs: round-trip, idempotence, mon
 invariance under a transformation, bounds, ordering, or a relation between input and output.
 Property-based testing explores inputs a human would not write.
 
-It is only as good as the property; a vacuous property passes forever.
+Try a degenerate implementation against the property. Returning an empty sequence
+always satisfies "sorted"; also require the same elements with the same multiplicities.
+Check that generated cases reach the relevant conditions, keep the seed and reduce
+a failure to a small reproducible example. Sampling isn't proof for all inputs.
 
 ### Invariant plus proof oracle
 
@@ -63,8 +69,8 @@ State an invariant from the specification, require the implementation to produce
 invariant holds, and have a test check the evidence. This is the core of evidence-based testing (see
 `evidence.md`).
 
-The architect formulates invariants, the coding agent carries the burden of proof, and the test
-checks the proof in the log. The oracle is the invariant, not the green status.
+Recompute the predicate from observable facts. A log repeating the implementation's
+verdict is not independent evidence.
 
 ### Formal model oracle
 
@@ -80,10 +86,8 @@ Observe the running system: a screenshot, a video, a DOM state, a network trace,
 metric, or a trace. This is often the only oracle that reaches rendering, deployment, and
 environment behavior.
 
-Browser tests with screenshots can be useful because they create a new context for the model;
-backend tests often do not create new information relative to logs.
-
-The weakness is that a screenshot proves what was rendered, not that every branch is correct.
+Compare the observation with a separately defined expectation. A screenshot shows
+what was rendered, not whether a change persisted.
 
 ### Human acceptance oracle
 
@@ -119,7 +123,7 @@ but a reliable relation exists.
 
 ## Selection matrix
 
-| Claim | First oracle | Stronger oracle | Avoid |
+| Claim | First check | Complementary evidence | Avoid |
 |---|---|---|---|
 | A specific bug is fixed | Target or reproduction test | Property that the bug violated | A new happy-path test only |
 | A public interface is stable | Contract test | Consumer-driven contract | Unit test of a private helper |
@@ -132,9 +136,9 @@ but a reliable relation exists.
 | A model output is acceptable | Eval with a rubric | Held-out eval plus human review | One manual chat |
 | A fuzzy output is acceptable | Human acceptance | LLM judge with calibration | Uncalibrated judge as gate |
 
-## Fixtures
+## Reference data
 
-A fixture is external information made reusable. Prefer fixtures that come from the real contract:
+For expected values, prefer reference data that comes from the real contract:
 official update payloads, provider sandbox responses, recorded production traces with secrets
 removed, or approved golden files.
 

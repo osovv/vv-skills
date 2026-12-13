@@ -1,162 +1,88 @@
-# Verification Strategy
+# Where to test a guarantee
 
-## Contents
+Start with a consumer and a failure they would notice. Find the smallest **stable**
+boundary that can exhibit the failure with realistic inputs. Count setup, diagnosis
+and future rewrites as costs, not just milliseconds per run.
 
-- [Risk first](#risk-first)
-- [Test levels](#test-levels)
-- [Cost and confidence](#cost-and-confidence)
-- [CI split](#ci-split)
-- [Coverage is a weak signal](#coverage-is-a-weak-signal)
-- [Choosing a level](#choosing-a-level)
-- [Layered example](#layered-example)
-- [Anti-patterns](#anti-patterns)
+## Testing Trophy: where to invest
 
-Use this reference to choose **where** to verify a claim. The oracle choice (what counts as correct)
-lives in `oracles.md`; this file decides the level, cost, and CI placement.
+For applications, spend most test design effort on behavior across real components.
+The trophy describes a preference, not a ratio of files, cases or runtime.
 
-## Risk first
+- **Static checks first.** Can a type, schema or lint rule rule out the mistake?
+  Try a rejected example and a legal neighbor. Don't write runtime tests for every
+  impossible combination. Test the point where unchecked external data enters.
+- **Integration by default.** Drive the supported interface a consumer uses. Run
+  the real code on both sides of the interaction at risk, including storage when
+  persistence matters. Control external systems at their edges. If the risk is
+  compatibility with a real provider, a simulator alone can't settle it.
+- **Unit tests are a rare exception.** Speed, ease of mocking, a coverage target
+  or a directory full of similar tests isn't justification. Each new example can
+  encourage the next agent to copy the same pattern. Thousands of passing checks
+  on individual parts can miss that the product connects them incorrectly.
+- **End to end selectively.** Keep critical journeys whose failures require real
+  rendering, wiring or deployment. Don't use a browser to enumerate calculation
+  cases. Conversely, an API response can't show that a user can finish a task.
 
-Classify the claim before choosing a test. The size of the diff is a weak signal; the blast radius
-is the real signal.
+Contract describes **what** you check; integration describes **what runs together**.
+One test can do both. Properties, examples and replayed failures work at any level.
 
-| Risk class | Typical claim | Cheapest useful level | Often too weak |
-|---|---|---|---|
-| Pure logic | A parser, formatter, calculator, or state transition returns the right value | Unit, property-based | End-to-end for a pure function |
-| Module contract | A public function or API keeps its shape and errors | Contract test at the boundary | Unit test of a private helper |
-| Integration | Two real components collaborate through a database, queue, HTTP, or filesystem | Integration with real collaborators and stubbed externals | Mocking both sides and calling it integration |
-| Persisted data | A migration, schema, or backfill preserves data | Migration test plus a rehearsal on a copy | A unit test of the migration function only |
-| Money | A charge, refund, invoice, or balance is exactly right | Contract plus recorded external request plus reconciliation | A UI snapshot |
-| Permissions and security | A role cannot read or mutate what it should not | Contract plus adversarial cases plus a real authorization path | A happy-path login test |
-| Concurrency | No lost update, duplicate, deadlock, or ordering violation | Property or model check plus a stress test | A single-threaded unit test |
-| User-facing flow | A user can complete a scenario and sees the right result | Browser or end-to-end with real rendering | A backend test with no UI |
-| Deployment and environment | The artifact starts, migrates, and serves in the target environment | Smoke test in the target environment | A local unit test |
-| Operational behavior | Latency, error rate, logs, metrics, or traces meet a bound | Runtime observation with a measurable threshold | A green unit suite |
-| AI behavior | A prompt, model, or pipeline produces an acceptable distribution of outcomes | Eval run with a rubric and a held-out set | A single manual chat |
+Consider two calculations with the same arithmetic:
 
-## Test levels
+- A private conversion helper inside an export operation has no independent
+  contract. Exercise the export and inspect the resulting document. A rewrite
+  that inlines the conversion should need no test changes.
+- A public numeric library specifies rounding for both signs, exact ties and
+  precision limits. If exercising that input space through document exports is
+  impractical, check the properties directly against the published rule. Keep
+  a representative export that would fail if it selected the wrong rounding mode.
 
-### Unit
+The distinction is the obligation and the cost of reaching the cases, not whether
+the function is pure. Don't turn this preference into a purge of existing tests.
 
-Fast, deterministic, no network. Best for pure logic, edge cases, and boundary conditions. Weak for
-integration, serialization drift, deployment, and user-visible behavior.
+## Fractal testing: what each boundary adds
 
-### Contract
+At each scale ask: what does this component promise that its children don't?
+If there is no distinct promise, skip the extra suite. If the child is private,
+exercise its behavior through the enclosing interface. Don't manufacture public
+boundaries to fit a diagram.
 
-Exercises a public boundary through its real interface: an HTTP handler, a CLI command, a bot update
-handler, a module export, a schema. Assert on structured payloads and error shapes, not on long
-prose.
+Example: an editor imports a document through a public decoder.
 
-This is usually the highest-value automated layer for agent-written code because it catches
-interface drift without requiring a full environment.
+| Boundary | Distinct obligation | Cases worth keeping |
+|---|---|---|
+| Decoder library | Interpret supported encodings and reject malformed input | Exercise the encoding matrix here |
+| Import command | Use the selected encoding and preserve the original on failure | A non-default encoding that changes the text, and a rejected import |
+| Editor | Let a user select the encoding and see the imported text | One journey through the actual picker and rendered document |
 
-### Integration
+If the picker maps two labels to the same value, exercise both choices there.
+That variation tests a new failure, even though the library already accepts both
+encodings. If the decoder is just an implementation detail, move the relevant
+matrix to the import command instead of testing both.
 
-Runs the real collaborators you own: database, queue, worker, filesystem, HTTP callbacks,
-persistence. Stub only external providers you do not control. This catches orchestration and
-transaction bugs that contract tests cannot see.
+Name scenarios by the outcome a reader can rely on. A contributor should be able
+to find the protected rules without reconstructing the production call graph.
 
-### End-to-end and browser
+## When examples leave a gap
 
-Drives the product as a user would. Use it for a small number of critical paths, rendering, and
-cross-boundary behavior. Browser tests are expensive and can encode an unrealistic safe path; keep
-them scenario-based and few.
+| Remaining question | Add evidence at the source of uncertainty |
+|---|---|
+| Does a relation survive many inputs? | Generate varied inputs and check an independent property |
+| Can any permitted order break an invariant? | Analyze reachable states and check model assumptions against the real boundary |
+| Will existing data survive an upgrade? | Rehearse on an approved representative copy and reconcile before and after |
+| Does the artifact run here? | Smoke-test the built artifact in that environment |
+| Can a user actually complete the task? | Exercise the running product with the project's driver or by hand |
+| Does performance meet a bound? | Measure the specified workload, environment and variance |
+| Is probabilistic output acceptable? | Use a calibrated rubric and held-out examples |
 
-A screenshot or video is evidence of what the user saw, not proof that every branch is correct.
+## CI placement
 
-### Smoke
+Keep required gates. Aim to run static checks and deterministic integration
+scenarios on every change. Measure setup and isolation before moving slow checks
+out of the feedback loop. Reserve expensive rehearsals, live compatibility probes
+and large searches for the appropriate merge, scheduled or release run. Say which
+risks remain open until then. A scheduled report isn't a merge gate.
 
-A tiny set that proves the artifact starts, migrates, and serves in a real environment. Smoke is for
-deployment and environment risk, not for regression coverage. Run it on the environment where the
-risk exists.
-
-### Property and model
-
-Property-based tests assert a relation over many generated inputs. Model checking explores a state
-machine or protocol exhaustively within a model. Both are stronger than examples for quantified
-claims, and both require a good property or model; a bad property proves nothing.
-
-### Eval
-
-An eval is a scored set of tasks, traces, or rubric judgments. Use it when the target is a model or
-an AI pipeline, or when the behavior is probabilistic. An eval is one oracle among others, not a
-replacement for deterministic checks around it.
-
-## Cost and confidence
-
-| Oracle | Cost | Confidence | Best for |
-|---|---|---|---|
-| Exact expected output | Low | High for the covered example | Stable, small, fully specified values |
-| Target or reproduction test | Low to medium | High for the reproduced defect | Bug fixes and regressions |
-| Property-based | Medium | High for the stated property | Parsers, serializers, invariants, ranges |
-| Contract test | Low | High at the boundary | Public interfaces and errors |
-| Integration test | Medium | High for owned collaboration | Transactions, queues, persistence |
-| Browser or end-to-end | High | High for the exercised path | Critical user journeys |
-| Model checking | High | High within the model | State machines, protocols, concurrency |
-| Dependent proof | Very high | High within the formalization | Algorithms with stable specifications |
-| LLM judge or eval | Medium to high | Probabilistic | Fuzzy or distributional behavior |
-
-Choose the cheapest oracle that can still fail for the claimed reason. A cheap oracle that cannot
-reach the risk is not cheap; it is false confidence.
-
-## CI split
-
-- **Per change:** unit, contract, and integration with stubbed external providers. These should be
-  fast enough to run on every change and deterministic enough to trust.
-- **Per merge or nightly:** browser and end-to-end paths, migration rehearsal, cross-environment
-  smoke, and heavier property or model checks.
-- **Per release:** the full eval or acceptance set, the real-environment smoke, and the rollback
-  rehearsal.
-- **On incident:** a new regression test or eval that fails before the fix and passes after it. Keep
-  it in the permanent set.
-
-Do not run the whole live suite on every commit. Do not hide the expensive checks in a dashboard
-that never blocks a merge; a check that cannot block is a report, not a gate.
-
-## Coverage is a weak signal
-
-Coverage measures lines executed, not behavior verified. A suite can have high coverage and still
-miss the risky branch, the stale contract, or the user path.
-
-Use coverage to find unexercised code, then ask what claim that code needs; do not use a coverage
-percentage as evidence for a correctness claim.
-
-## Choosing a level
-
-1. If the claim is about a pure function or a value, start with unit or property.
-2. If the claim is about an interface, start with contract.
-3. If the claim is about collaboration you own, start with integration.
-4. If the claim is about what a user sees or does, use browser or end-to-end.
-5. If the claim is about deployment or environment, use smoke in that environment.
-6. If the claim is about an invariant over many interleavings, use a model or property check.
-7. If the claim is about probabilistic behavior, use an eval with a rubric and a held-out set.
-
-If two levels are plausible, pick the one that would have caught the failure you actually fear, then
-add the cheaper one as a regression net.
-
-## Layered example
-
-A chat bot has four useful layers, and the same shape generalizes to most services:
-
-1. **Unit:** text normalization, callback parsing, permission checks, keyboard builders.
-2. **Contract:** feed a synthetic platform update into the real handler, then assert which route
-   ran, which service was called, and which outgoing API method and payload were produced.
-3. **Integration:** run your own database, queue, worker, and HTTP callbacks; stub the platform,
-   payment, and model providers.
-4. **Live smoke:** a dedicated staging account and sandbox provider, a handful of real scenarios,
-   never the main regression suite.
-
-The lesson is not "use this framework". The lesson is: each layer answers a different claim, and the
-contract layer usually gives the best confidence per unit of maintenance.
-
-## Anti-patterns
-
-- Testing a private helper while the public boundary is broken.
-- Mocking both sides of a collaboration and calling it integration.
-- A browser suite that encodes a safe path a real user cannot reproduce.
-- A snapshot of your own output that changes whenever the implementation changes.
-- A test that passes for any input, or that cannot fail for the claimed reason.
-- A green suite that never reaches the changed behavior.
-- A coverage target used as a proxy for correctness.
-- A live external dependency in the main regression suite.
-- A stale test that contradicts the current specification.
-- A test whose failure message does not identify the property that broke.
+If local conventions differ, protect the next changed behavior within those
+constraints. Propose a migration around one costly or fragile scenario before
+reorganizing a suite. Don't add a second suite just to match the trophy.
