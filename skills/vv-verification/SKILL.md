@@ -16,9 +16,10 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
 
 ## Design the check
 
-1. State the observable claim, boundary and failure mode, including behavior to preserve.
-   Ask about unsettled business decisions. If a test contradicts the spec, surface the
-   conflict and stop before changing either.
+1. Separate the required behavior from what the implementation does today. When a
+   stated rule and an observed result differ, use the rule as the expectation and the
+   observation as a possible failure. If requirements conflict, ask before choosing.
+   If a test contradicts the spec, surface the conflict and stop before changing either.
 2. Derive each expected result (oracle) from the contract, an independent fixture,
    property, invariant or external observation. Separate required outcomes from suggested
    mechanisms. Ask: could two correct implementations disagree on this assertion? If so,
@@ -45,13 +46,18 @@ pass, 2 fails. Reuse this predicate in the integration test. Only a separate req
 can rule out zero or constrain a field in the replies. Keep implementation suggestions
 outside the assertions.
 
-For a known race, force the failing order at the real boundary and inspect the settled
-result. Starting two requests together doesn't guarantee overlap. A passing schedule
-doesn't establish safety under other orderings.
+For concurrency, decide which question the user asked **before** proposing a test:
 
-For claims across reachable states or interleavings, or when examples leave a material
-risk unresolved, consult [formal methods](references/formal.md). State the invariant,
-map transitions to code and explain the limits of the model or alternative check.
+- **Safety across orderings or reachable states:** read [formal methods](references/formal.md)
+  first, even if the user gives a specific schedule. Identify the legal steps and what
+  each step actually does. Don't assume a particular implementation must fail.
+  Map the invariant to code and state the limits of the argument.
+- **Reproduce one failure:** force the reported order at the real boundary and inspect
+  the settled result. Starting two requests together doesn't guarantee overlap.
+  A passing schedule doesn't establish safety under other orderings.
+
+Use the same formal guide for other state-space claims or material risks that examples
+can't resolve.
 
 For a straightforward rule, stop when the check distinguishes the defect from valid
 behavior. Open the following only for unresolved decisions.
