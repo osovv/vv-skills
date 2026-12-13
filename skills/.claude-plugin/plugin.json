@@ -1,6 +1,6 @@
 {
   "name": "vv-skills",
-  "version": "0.2.0-dev.3",
+  "version": "0.2.0-dev.4",
   "description": "Plan changes, review code and verify results against your project's rules.",
   "author": { "name": "osovv" },
   "repository": "https://github.com/osovv/vv-skills",
@@ -20,6 +20,7 @@
     "./vv-review",
     "./vv-setup-project",
     "./vv-show-me",
+    "./vv-simplify",
     "./vv-spec",
     "./vv-ui-design-principles",
     "./vv-verification",

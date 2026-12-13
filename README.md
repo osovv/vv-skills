@@ -110,6 +110,7 @@ to a shared directory, not a `dsh` plugin. Use the Skills CLI update commands be
 | Check whether a feature actually works | [`vv-verify`](#check-a-change) |
 | Look for recurring defects across a subsystem | [`vv-audit`](#deep-review-and-audits) |
 | Plan and implement a larger change | [`vv-spec` → `vv-plan` → `vv-execute`](#design-and-build-a-change) |
+| Simplify what we just built | [`vv-simplify`](#design-and-build-a-change) |
 
 **Setup is optional.** You can review, verify, accept or audit work without a VV spec or plan.
 To set up project rules, ask your agent:
@@ -131,6 +132,10 @@ For larger changes, you can work in three steps:
 1. [vv-spec](skills/vv-spec/SKILL.md) asks about requirements and trade-offs, then drafts a spec for your approval.
 2. [vv-plan](skills/vv-plan/SKILL.md) turns the approved spec into tasks with acceptance criteria and checks.
 3. [vv-execute](skills/vv-execute/SKILL.md) implements the approved plan, verifies each change and commits when authorized.
+
+Once the change works, ask [vv-simplify](skills/vv-simplify/SKILL.md) to try a simpler
+implementation and check that it preserves the required behavior. It needs a checkpoint
+commit before editing. For advice without edits, ask `vv-codebase-design` instead.
 
 ## Check a change
 
