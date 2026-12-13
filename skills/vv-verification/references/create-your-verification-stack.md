@@ -4,8 +4,10 @@
 
 - [When to use](#when-to-use)
 - [Discover the repository](#discover-the-repository)
+- [Combine protections for one outcome](#combine-protections-for-one-outcome)
 - [Write VERIFICATION.md](#write-verificationmd)
   - Commands
+  - Live acceptance
   - Claim map
   - Environments and fixtures
   - Known gaps
@@ -20,7 +22,8 @@ Map claims to evidence and make the checks runnable with the repository's existi
 A working stack consists of:
 
 - `VERIFICATION.md` — the data: claim → oracle → command → evidence → gap → owner.
-- Working checks exposed through the repository's own runner. Existing commands can be sufficient.
+- Runnable checks and a way to operate and inspect the product at the relevant boundaries.
+  Existing commands and drivers can be sufficient.
 - A maintenance trigger and an owner for changes to each check and its documented contract.
 
 ## When to use
@@ -50,6 +53,8 @@ Read the repository before writing anything. Record what exists, not what you wi
   required to merge.
 - **Environments:** local, container, staging, production, sandboxes, required fixtures and
   access prerequisites. Record variable names, never credential values.
+- **Agent harness:** how to reach a known build, arrange isolated state, perform a real
+  operation, observe the result and reset. Try the supported route, not just the runner.
 - **Observability:** logs, metrics, traces, screenshots, videos, and where they are stored.
 - **Deployment:** build, migration, rollout, rollback, and smoke procedure.
 - **Existing tests:** the directories, naming conventions, fixtures, and the tests that are known to
@@ -61,11 +66,35 @@ Read the repository before writing anything. Record what exists, not what you wi
 Ask the user only for information the repository cannot answer, such as a business property or an
 environment you cannot inspect.
 
+## Combine protections for one outcome
+
+Start from an important outcome and work across the available levels. For example,
+a user selects a display preference and expects it to survive reopening:
+
+| Protection | Failure it can reveal | What it leaves open |
+|---|---|---|
+| Static check on supported choices | A caller passes an unsupported value | A valid choice might never be saved |
+| Automated integration test through the settings interface and real storage | A fresh reader gets the old value after a save | The visible control might submit the wrong choice |
+| Live acceptance through the running client | Selecting one option actually applies another after reopening | One run won't catch a regression on tomorrow's build |
+
+Keep the automated regression in the normal feedback loop and leave a runnable
+way to investigate the client. If a live probe repeatedly finds a mapping bug,
+add a focused automated check at that boundary. Don't repeat every storage case
+in the client. If an existing automated journey already covers the exact risk,
+use live exploration for a different uncertainty rather than replaying it by rote.
+
+Decide when each protection runs: on edits, in CI, on a relevant change, during
+acceptance or in operation. For each approved addition, exercise it from the
+documented starting state and inspect the evidence yourself. A stack is usable
+when the next contributor can both run the recurring checks and investigate
+outcomes the suite doesn't anticipate.
+
 ## Write VERIFICATION.md
 
 Use the project's existing verification location, otherwise `VERIFICATION.md` at the root.
 Adapt the example to the project's actual commands, owners and required gates. Omit irrelevant
-rows. For a required check with no command, write `missing` and describe the gap.
+rows. A repeatable interaction can be a valid procedure without a command. For a
+required check with no usable path, write `missing` and describe the gap.
 
 ```markdown
 # Verification
@@ -74,18 +103,25 @@ rows. For a required check with no command, write `missing` and describe the gap
 
 | Purpose | Command | Runtime | When required |
 |---|---|---|---|
-| Unit and contract tests | `<the CLI command>` | `<seconds>` | before merge |
-| Integration tests | `<the CLI command>` | `<seconds>` | before merge |
+| Integration and contract tests | `<the CLI command>` | `<seconds>` | before merge |
 | Browser or end-to-end | `<the CLI command>` | `<seconds>` | nightly |
 | Smoke against staging | `<the CLI command>` | `<seconds>` | release |
 | Lint and types | `<the CLI command>` | `<seconds>` | before merge |
 
+## Live acceptance
+
+- When required and which build to use:
+- Approved environment, driver, isolated starting state and cleanup:
+- Consumer actions, expected observations and a distinguishing variation:
+- What to inspect if the result is unclear and where to keep sanitized evidence:
+
 ## Claim map
 
-| Claim | Oracle | Command | Evidence | Residual gap | Owner |
+| Claim | Oracle | Command or procedure | Evidence | Residual gap | Owner |
 |---|---|---|---|---|---|
-| A user can complete the checkout flow | Browser test plus screenshot | `<command>` | Screenshot and trace | Payment sandbox differs from production | Payments |
-| An expired card creates no charge | Contract test plus recorded provider request | `<command>` | Test output and request body | Provider sandbox only | Payments |
+| Callers use supported options | Declared option set | `<static check>` | Diagnostic on invalid choice | Runtime input | Settings |
+| Saved preference persists | Last saved selection | `<integration test>` | Fresh reader's value | Client wiring | Settings |
+| Visible choice survives restart | User's selection | Live acceptance: reopen the same profile | Before and after values | One client only | Settings |
 | A migration preserves existing rows | Migration test plus rehearsal on a copy | `<command>` | Row counts and checksum | Production data volume not reproduced | Data |
 
 ## Environments and fixtures
@@ -117,7 +153,7 @@ reusable, and cheaper for an agent than a wall of instructions.
 
 - Use the repository's own runner: package scripts, a Makefile or justfile, a scripts directory, or
   the language's standard task runner.
-- Expose one command per level you actually use — for example unit, contract, integration, e2e,
+- Expose one command per level you actually use — for example static, contract, integration, e2e,
   smoke — or a single command with a level argument.
 - Each command must exit nonzero on failure and print where the evidence artifact landed (report
   path, screenshot directory, trace) when one exists.

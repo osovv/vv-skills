@@ -77,6 +77,11 @@ idiom. Keep private working data local. Add a boundary only for a concrete respo
 guarantee, not to meet a size target or make mocking convenient. For a consequential choice,
 consult `vv-codebase-design` if available. A design preference cannot amend an approved plan.
 
+When adding tests, use `vv-verification` if available. Otherwise exercise the supported
+boundary against an independent expectation. Default to integration tests; don't copy
+nearby unit tests without a specific requirement or a justified gap at the boundary.
+Pass the same guidance to workers writing tests.
+
 ### Direct execution
 
 Implement in this session only while the work is clear, bounded and low-risk. Read targets,

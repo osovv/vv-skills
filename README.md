@@ -194,7 +194,7 @@ codebase, including existing problems. Both review and audit are read-only.
 | I want to… | Use |
 | --- | --- |
 | Track unresolved review findings in Git and group them for cleanup | [vv-findings](skills/vv-findings/SKILL.md) |
-| Design or improve the project's checks and test strategy | [vv-verification](skills/vv-verification/SKILL.md) |
+| Design a verification stack with live acceptance scenarios and automated checks | [vv-verification](skills/vv-verification/SKILL.md) |
 | Keep agent instructions and project guides in sync with the code | [vv-improve-context](skills/vv-improve-context/SKILL.md) |
 
 ## UI design, writing and handoffs

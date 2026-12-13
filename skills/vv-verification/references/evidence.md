@@ -48,17 +48,16 @@ A compact engineering variant that works with agents:
 5. The verification code merges with the implementation; the invariant and proof can often be very
    small.
 
-This is stronger than an example test because the oracle is the invariant, and the evidence is
-produced by the implementation rather than copied from it. It also gives the agent a concrete
-obligation: prove this claim, not "make the tests green".
+Treat the trace as a witness to check, not as proof by itself. A wrong implementation
+can emit a convincing trace. Cross-check it against the actual outcome.
 
 A generic shape:
 
 ```text
 invariant I(requirement)
-implementation produces evidence E when I holds
-test asserts E is present and well-formed
-test also asserts the observable behavior
+collect observations for the same action, including failures
+independently evaluate I over the observations
+compare the trace with the consumer-visible outcome
 ```
 
 The evidence must be specific enough that a wrong implementation cannot produce it accidentally. A
@@ -88,11 +87,10 @@ asking the author. "Tests pass" is not a row.
 Self-verification is the author's feedback loop: run the tests, build, screenshots, and traces while
 implementing. It is necessary and cheap.
 
-Independent verification runs in a fresh context and does not inherit the assumptions that produced
-the code. It is appropriate for high-risk, cross-module, security, data, or release claims.
-
-A common long-running-agent practice distinguishes the two and runs the verifier in a fresh context
-so the verdict is not colored by the implementation's assumptions.
+For independent verification, start a fresh context from the governing contract and
+the exact candidate. Derive a challenge before relying on the author's examples.
+A fresh context can still repeat the same mistake if it only reruns the same checks.
+Use this when authorized for high-risk, cross-module, data or release claims.
 
 Code review is not verification: review checks intent, risk, and specification fit; verification
 checks behavior.
@@ -113,7 +111,10 @@ smallest useful check. A material verification gap is a finding, not a stylistic
 
 ## Confidence tiers
 
-Use explicit tiers when a claim is contested or when sources disagree:
+Separate what **should** happen from what **did** happen. The contract governs
+the former; observations establish the latter. If they disagree, investigate a
+possible defect rather than ranking a run above the requirement. For disputed
+claims, identify the kind of source:
 
 1. **Executed observation in this repository:** a command you ran, an artifact you inspected, a test
    that failed before and passed after.
