@@ -80,7 +80,7 @@ def check_marketplace(root, names):
                 or entries[0].get("name") != "vv-skills" or entries[0].get("source") != source):
             raise ValueError(f"{path}: expected vv-skills@osovv from ./skills")
 
-    versions = []
+    versions = [json.loads((root / "package.json").read_text()).get("version")]
     for client in ("claude", "antigravity"):
         manifest = root / "skills" / f".{client}-plugin/plugin.json"
         data = json.loads(manifest.read_text())
@@ -88,8 +88,8 @@ def check_marketplace(root, names):
         if data.get("name") != "vv-skills" or data.get("skills") != expected:
             raise ValueError(f"{manifest}: expected vv-skills with skills {expected}")
         versions.append(data.get("version"))
-    if not versions[0] or versions[0] != versions[1]:
-        raise ValueError("Both plugin manifests must specify the same version")
+    if not versions[0] or any(version != versions[0] for version in versions[1:]):
+        raise ValueError("package.json and both plugin manifests must specify the same version")
 
 
 def inventory(files, *, validate=True):

@@ -9,7 +9,6 @@ import sys
 from tempfile import TemporaryDirectory
 
 from catalog import check_groupings, check_links, check_marketplace, inventory, report
-from opencode_catalog import check_index
 
 
 root = Path(__file__).resolve().parents[1]
@@ -20,9 +19,7 @@ skills = root / "skills"
 readme = (root / "README.md").read_text()
 
 try:
-    files = working_tree(root)
-    current = inventory(files)
-    check_index(root, files)
+    current = inventory(working_tree(root))
     check_marketplace(root, current)
     check_groupings(json.loads((root / "skills.sh.json").read_text()), current)
     check_links(root)

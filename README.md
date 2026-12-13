@@ -49,19 +49,20 @@ run `codex plugin marketplace upgrade osovv`.
 <details>
 <summary><strong>OpenCode V2</strong></summary>
 
-Add the catalog URL to `skills` in your project's `opencode.json` or your global
-`~/.config/opencode/opencode.json`. Keep any existing entries.
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "skills": ["https://raw.githubusercontent.com/osovv/vv-skills/main/skills/"]
-}
+```sh
+opencode plugin add github:osovv/vv-skills#main
 ```
 
-Try `@vv-review` in OpenCode. This [HTTP catalog](https://opencode.ai/docs/skills/#catalogs)
-follows `main`. When OpenCode reads the catalog again, it refreshes cached skills
-whose versions changed, including changes to their reference files.
+Try `@vv-review`. This installs a global server plugin. Keep `#main` for
+[automatic updates](https://opencode.ai/docs/plugins/#manage) at startup and
+every 24 hours. To update just VV Skills now:
+
+```sh
+opencode plugin update github:osovv/vv-skills#main
+```
+
+Use `opencode plugin list` to see the installed revision. If you only want
+Markdown files without running a plugin, use the Skills CLI above instead.
 
 </details>
 

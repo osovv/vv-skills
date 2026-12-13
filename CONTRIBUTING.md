@@ -13,11 +13,8 @@ Use the host's available tools rather than requiring a particular plugin or name
 When adding, removing or renaming a skill, update the [skill index](README.md) and
 [skills.sh groups](skills.sh.json). We list each shipped skill in exactly one group.
 Also update the sorted paths in [the plugin manifest](skills/.claude-plugin/plugin.json).
-After editing a skill or reference, run `python3 -B .github/opencode_catalog.py`
-and commit the updated [OpenCode index](skills/index.json). Its per-skill version
-hash covers relative paths and file contents. CI rejects a stale index.
 
-`skills/` is the plugin root. Only the two plugin manifests, OpenCode index and plugin README
+`skills/` is the marketplace plugin root. Only the two plugin manifests and plugin README
 sit alongside skill directories. CI and the trial runner accept only regular `SKILL.md`
 and `references/*.md` files inside each skill directory, not symlinks or nested guides.
 Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased).
@@ -38,6 +35,7 @@ may need access to the npm registry.
 ```sh
 SKILLS_BASE=main python3 -B .github/check.py
 python3 -B -m unittest discover -s .github
+npx --yes --package=@opencode/cli@2.5.1 -c 'python3 -B .github/check_opencode.py'
 python3 -B -m unittest discover -s evals
 node --test evals/design.test.mjs
 python3 evals/quality_fixture.py
@@ -59,7 +57,7 @@ Remove only that temporary repository when you're done with it.
 ### Check native packaging
 
 When changing plugin content, bump the same version in both `skills/.*-plugin/plugin.json`
-files so clients can detect updates. Use a prerelease for development snapshots.
+files and `package.json`. Use a prerelease for development snapshots.
 Codex and Copilot use the Claude plugin's explicit paths. A single `./` can install
 successfully in Codex but expose no skills. Antigravity discovers skills under `./`.
 
@@ -67,6 +65,12 @@ Follow the [installation guide](README.md#installation) in disposable profiles,
 substituting the candidate checkout or ref for `main`. Verify the discovered skills,
 not just the install status. CI also provides `vv-marketplace` for local testing:
 register the unpacked directory as a marketplace, or its `skills/` as the plugin.
+
+OpenCode installs from Git, not the marketplace ZIP. The private package includes
+the server adapter and Markdown skills, not the contributor tools. Keep the `files`
+list in `package.json` narrow. The OpenCode check installs from a temporary Git
+branch into an isolated profile, compares registered skills and references, then
+updates a reference with the server running. It needs npm access but no model.
 
 ## Before recommending a merge
 

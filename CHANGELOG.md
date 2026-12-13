@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Subscribe to the full collection in OpenCode V2 with an HTTP catalog. Each skill's
-  cache version tracks its instructions and reference files independently.
+- Install the OpenCode V2 plugin from GitHub with `opencode plugin add github:osovv/vv-skills#main`.
+  OpenCode tracks the branch and can update just this plugin on demand.
 - Install the full plugin directly from GitHub in Claude Code, Codex, GitHub Copilot CLI
   or Antigravity CLI. The [installation guide](README.md#installation) also covers
   DeepSeek Harness and individual skills.

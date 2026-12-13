@@ -1,4 +1,3 @@
-import json
 import os
 import subprocess
 import sys
@@ -7,7 +6,6 @@ import unittest
 from pathlib import Path
 
 from catalog import check_groupings, check_links, check_marketplace, inventory, report
-from opencode_catalog import check_index, render
 
 
 def skill(name, body="", description="Test skill"):
@@ -15,38 +13,6 @@ def skill(name, body="", description="Test skill"):
 
 
 class CatalogTests(unittest.TestCase):
-    def test_opencode_versions_track_only_the_changed_skill(self):
-        files = skill("vv-a") | skill("vv-b") | {"vv-a/references/help.md": b"help"}
-        original = render(files)
-        self.assertEqual(original, render(dict(reversed(list(files.items())))))
-        first, second = json.loads(original)["skills"]
-        self.assertEqual(first["files"], ["SKILL.md", "references/help.md"])
-        self.assertEqual(second["files"], ["SKILL.md"])
-        base = skill("vv-a") | skill("vv-b")
-        for updated in (
-            files | skill("vv-a", body="changed"),
-            files | {"vv-a/references/help.md": b"changed"},
-            base | {"vv-a/references/renamed.md": b"help"},
-            base,
-        ):
-            a, b = json.loads(render(updated))["skills"]
-            self.assertNotEqual(a["version"], first["version"])
-            self.assertEqual(b, second)
-
-    def test_opencode_check_rejects_stale_and_missing_indexes(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "skills").mkdir()
-            path = root / "skills/index.json"
-            files = skill("vv-a")
-            for content in (None, render(files | skill("vv-b")), render(skill("vv-a", body="old"))):
-                if content is not None:
-                    path.write_bytes(content)
-                with self.assertRaisesRegex(ValueError, "opencode_catalog.py"):
-                    check_index(root, files)
-            path.write_bytes(render(files))
-            check_index(root, files)
-
     def test_native_manifest_covers_all_skills(self):
         root = Path(__file__).resolve().parents[1]
         names = {p.parent.name for p in (root / "skills").glob("*/SKILL.md")}
