@@ -59,9 +59,15 @@ Verify that dependencies are complete before starting. Check project and package
 rules (`REVIEW.md` or equivalent) and the verification map if present. Follow cross-cutting
 invariants to affected consumers. Don't assign earlier work or unrelated dirty files to this unit.
 
-Before creating a new helper, component, type, query or dependency, search by behavior and
-consumer. Reuse an existing compatible owner. If boundaries or semantics prevent reuse, explain
-why; don't create another example of a legacy workaround. Pass this context to any worker.
+Distinguish predicted files from permissions. If a necessary edit differs only from the
+forecast and is clearly authorized within this assignment, make it and report the deviation.
+Don't rewrite the approved plan. A file list can't grant authority; an explicit write limit
+still binds. Stop before crossing a limit or changing an agreed decision, even in a listed file.
+
+Search by behavior and consumer before adding another path. Reuse a compatible owner or
+explain the mismatch. When adding an example or call site, show the supported operation
+the next caller should copy. Don't expand the task to clean up old examples. Pass the
+chosen path and its limits to any worker.
 
 Where the contract leaves implementation open, start with a direct procedure in the project's
 idiom. Keep private working data local. Add a boundary only for a concrete responsibility or
