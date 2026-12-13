@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `vv-simplify` rethinks a just-finished change, tries a simpler implementation
+  from a checkpoint commit and checks that the required behavior still holds.
+
 - `vv-plan` lists the files the agent expects to change separately from the files
   it may edit. If the plan missed a test file, `vv-execute` can update it and
   report the change when it already has permission. If permission is unclear,

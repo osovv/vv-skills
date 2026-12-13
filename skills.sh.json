@@ -10,7 +10,7 @@
     {
       "title": "Design & Delivery",
       "description": "Choose a design or take a change from specification through implementation.",
-      "skills": ["vv-codebase-design", "vv-ui-design-principles", "vv-spec", "vv-plan", "vv-execute"]
+      "skills": ["vv-codebase-design", "vv-ui-design-principles", "vv-spec", "vv-plan", "vv-execute", "vv-simplify"]
     },
     {
       "title": "Review & Verification",
