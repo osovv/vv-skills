@@ -59,13 +59,15 @@ Verify that dependencies are complete before starting. Check project and package
 rules (`REVIEW.md` or equivalent) and the verification map if present. Follow cross-cutting
 invariants to affected consumers. Don't assign earlier work or unrelated dirty files to this unit.
 
-Distinguish predicted files from permissions. If a necessary edit differs only from the
-forecast and is clearly authorized within this assignment, make it and report the deviation.
-Don't rewrite the approved plan. A file list can't grant authority; an explicit write limit
-still binds. Stop before crossing a limit or changing an agreed decision, even in a listed file.
+Honor agreed limits regardless of wording or plan age. A missing **Write scope** grants
+nothing. If only a forecast was off and the user's authorization, project rules and task
+boundaries clearly permit the edit, proceed in the agreed mode and report the deviation.
+Don't rewrite the plan. If authority is unclear or the edit would cross a limit or change
+an agreed decision, stop before editing, even in a listed file.
 
-Search by behavior and consumer before adding another path. Reuse a compatible owner or
-explain the mismatch. When adding an example or call site, show the supported operation
+Before adding a helper, component, type, query or dependency, search by behavior and
+consumer. Reuse a compatible owner or explain the mismatch. When adding an example
+or call site, show the supported operation
 the next caller should copy. Don't expand the task to clean up old examples. Pass the
 chosen path and its limits to any worker.
 

@@ -3,7 +3,7 @@
 Start with the claim and the assumptions that make it true. Proving a property of a
 model doesn't establish that the implementation follows its transition rules.
 
-## When it is justified
+## Choose the scope of the argument
 
 For a small finite problem, enumerate the legal transitions directly. Preserve ordering
 constraints within each participant and justify which steps are atomic. Compare the
@@ -110,5 +110,6 @@ Tooling is not the point. The point is the model, the invariant, and the mapping
 8. Keep the model and the regression test with the code.
 ```
 
-The output of formal verification is not "proven correct"; it is "no counterexample was found in
-this model under these assumptions". That is a strong and honest claim.
+Report exactly what was established: no counterexample within a bound, exhaustive
+coverage of a finite model, or a proof under stated assumptions. None alone certifies
+the running implementation.

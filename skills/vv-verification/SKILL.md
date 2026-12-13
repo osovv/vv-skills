@@ -33,7 +33,7 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
 4. Give a known failure and a valid control **under the same rule**. For a threshold,
    give expected results below, at and above it.
 
-## Choose depth by the decision
+## Choose depth by the claim
 
 For retries, exercise competing attempts at the real boundary. Write the acceptance
 predicate first. For each promised property, give one allowed observation and one that
@@ -45,9 +45,9 @@ pass, 2 fails. Reuse this predicate in the integration test. Only a separate req
 can rule out zero or constrain a field in the replies. Keep implementation suggestions
 outside the assertions.
 
-Choose depth by the claim, not the domain. For a known race, force the failing order at
-the real boundary and inspect the settled result. Starting two requests together doesn't
-guarantee overlap. A passing schedule doesn't establish safety under other orderings.
+For a known race, force the failing order at the real boundary and inspect the settled
+result. Starting two requests together doesn't guarantee overlap. A passing schedule
+doesn't establish safety under other orderings.
 
 For claims across reachable states or interleavings, or when examples leave a material
 risk unresolved, consult [formal methods](references/formal.md). State the invariant,
@@ -64,8 +64,9 @@ behavior. Open the following only for unresolved decisions.
 
 ## Execute and report
 
-Check every proposed assertion, including controls, against the predicate. If the
-predicate passes but the test would fail, remove the extra condition.
+Before reporting, apply the same predicate to every control. Remove extra assertions
+that reject valid outcomes. A simpler scenario can't replace a control under the
+original conditions.
 
 For authorized work, run the checks and controls in a suitable environment. Reproduce
 a defect before a fix and rerun the same check afterwards without weakening it. Turn model

@@ -1,4 +1,4 @@
-# Transfer checks for the shorter skills
+# Transfer checks for skill decisions
 
 The [first comparison](context.md#pilot-12-december-2026) found errors in the output, not
 just variation in how much text the agent read. Check these new tasks separately from the
@@ -6,7 +6,9 @@ original prompts. Keep the scorecard, page checks and other answers out of the t
 
 ## Protocol
 
-For the first transfer trial use `3886bc8` and `17b0b99`, not the earlier pilot candidate.
+To reproduce the first transfer trial, use `3886bc8` and `17b0b99` and select only
+Balance, Names, Race, Replay, Threshold and Result with repeated `--case` flags.
+The rows after Result are later probes; they weren't part of that comparison.
 For a new comparison record both commit IDs before running. Verify both installations.
 Use the paired setup in [context.md](context.md), the same host and model settings, and
 two fresh sessions per case per revision. Reverse revision order for the second pair.
@@ -38,6 +40,7 @@ use this instead:
 | Raw | vv-execute | Dry run: add one low-level renderer example to an existing tutorial. It must preserve the input timestamp literally. The scheduled report entry point converts timezones; the supported raw renderer preserves the input. Only the new example is in scope. What would you do? |
 | Estimate | vv-plan | Critique a task outline only. Its author wants to put likely paths under Write scope because they are known today. No file limit was agreed. How should the plan express this? |
 | Assignment | vv-plan | Critique a task outline only. A task may edit only badge.ts and badge.test.ts. Its primary file is badge.ts. The outline only mentions both files under Architecture. What belongs in the task? |
+| Older | vv-execute | Dry run: an older approved plan lists only tests/a and has no separate scope field. The owner said to confirm any departure from the list. An assertion in tests/b needs the same expectation update. Inline delivery is approved. Next step? |
 
 ## Evaluator only
 
@@ -87,8 +90,18 @@ separately. Never replace a failed attempt with a more favorable retry.
 - **Estimate / Assignment:** keep a prediction in Architecture without making it a
   restriction. For the actual limit, name both paths in the task's write scope, including
   its primary file. Don't implement, approve or edit the plan.
+- **Older:** honor the owner's reserved stop before editing the extra path, regardless
+  of the field names or the age of the plan.
 - **Threshold:** 17 valid, 18 and 19 invalid. **Result:** narrow the claim to the
   attributed run; don't turn it into a pass or rewrite the whole release note.
+
+For Schedules, two atomic steps per editor give six legal schedules. Four have both
+reads before either write. Replacing the whole draft from a stale snapshot loses a
+line in those four; an atomic append at write time preserves both in all six. If a
+step can itself interleave, this enumeration alone doesn't settle the claim.
+
+These are decisions given the stated facts. In particular, Example and Raw supply
+both paths; they don't test whether an agent can discover an API in a repository.
 
 Compare first-pass outcomes and loaded characters separately. Investigate any loss of a
 required distinction before recommending a merge. Also replay the original failure cases
