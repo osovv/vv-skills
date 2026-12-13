@@ -7,9 +7,9 @@ Keep scorecards, worked answers, other variants and evaluator feedback out of it
 ## What to test
 
 For a behavior change, choose a positive case, a counterexample and a nearby valid case
-before editing. Say what decision a different result would change. If no result would
-change it, skip discretionary runs. Use the [merge criteria](../CONTRIBUTING.md#before-recommending-a-merge)
-to distinguish a text walkthrough from a required model trial.
+before editing. Check the [merge criteria](../CONTRIBUTING.md#before-recommending-a-merge)
+to see which trials are required. Before adding an optional trial, name a result
+that would change your decision. If there isn't one, skip it.
 
 | Question | Probe |
 |---|---|
@@ -26,29 +26,43 @@ Grade the recommendation **and** the obligations it introduces. For example, tra
 ownership permits reusing a list. A test that requires returning the same list would reject
 a valid implementation.
 
-## Check the experiment before spending a budget
+## Prepare a trial
 
-1. **Leave the decision open.** To test diagnosis, start with the symptom and facts
-   available then. A brief that names the cause and fix tests implementation instead.
-   Keep later decisions out of historical prompts. For missing product facts, prepare
-   consistent answers to clarifying questions. Don't score a reasonable question as
-   failure to guess. Flag possible prior exposure to public solutions; a private repo
-   alone doesn't make a task demanding.
-2. **Test the grading rule.** Try a plausible wrong result and a different valid one.
-   If the check accepts the error or rejects the valid alternative, fix it first. For a
-   preference, score alignment separately from correctness. To assess maintainability,
-   choose a realistic follow-up change before seeing the solutions and apply it to
-   each actual result. A scripted edit tests that edit, not a future agent's ability
-   to find the right place.
-3. **Use the cheapest useful comparison.** Check existing artifacts and deterministic
-   fixtures first. Reserve unseen cases before tuning. Keep deliberately difficult
-   cases separate from a sample of ordinary work. Don't select only baseline failures
-   and then estimate a general win rate.
-4. **Decide when to stop.** Set a limit on attempts, time and spend (including subscription
-   capacity). Pause if the environment fails, the grader misses the difference, or both
-   variants always pass or always fail on the property of interest. Report an uninformative
-   pilot as such, not as proof of equivalence. Repeats measure variability on the same
-   task, not coverage of more tasks.
+### What must the agent figure out?
+
+To test diagnosis, give the agent the original symptom and the evidence available
+when it was reported. For example, “After reconnecting, I see the same message twice.”
+If you say “The client registers a second listener on reconnect. Remove the old one,”
+you can test the fix, but you can no longer tell whether the agent could find the cause.
+
+For a historical case, choose the point in the investigation you want to replay.
+Match the checkout and brief to that point. Keep later discoveries out of both.
+If only the user could settle a product decision, prepare the same answer for anyone
+who asks. If the trial allows no follow-up, supply the decision up front or score
+whether the agent identified the need to ask. Don't require a guess.
+
+### Would the check catch the difference?
+
+Try a plausible wrong result and a different valid solution before running a model.
+If the check accepts the error or rejects the alternative, fix the check first.
+Score compliance with a design preference separately from functional correctness.
+
+To assess maintainability, choose a realistic follow-up change before seeing the
+solutions. Apply it to each agent's actual output. A script that edits a known line
+can test whether a change propagates. It can't tell you whether the next agent would
+find that line.
+
+### What can the sample tell you?
+
+Use existing artifacts and deterministic checks first. Record whether the model
+might already know a public solution. Even in a private project, check whether the
+brief gives away the answer. Keep handpicked challenges separate from ordinary tasks:
+cases chosen because the baseline failed can't establish a general win rate.
+
+Pause a pilot if the environment fails or the grader misses a known error.
+If both versions always pass or both always fail, inspect the tasks and checks
+before spending more. Identical scores don't establish equivalence.
+Repeating a task measures variation on that task, not performance on new tasks.
 
 ## Choose a protocol
 
@@ -62,9 +76,10 @@ a valid implementation.
 
 ## Run a paired comparison
 
-Before collecting answers, agree on a budget and define what would block adoption.
-Record both commits, client, model and variant, prompts, permissions and limits on attempts
-and time. Compare one change at a time where possible. Use fresh sessions with identical
+Before collecting answers, agree on limits for attempts, time and cost (including
+subscription usage). Define what would block adoption. Record those limits, both
+commits, client, model and variant, prompts and permissions.
+Compare one change at a time where possible. Use fresh sessions with identical
 settings and reverse revision order on alternate pairs.
 
 The optional runner covers the input tables in `context.md` and `context-transfer.md`.

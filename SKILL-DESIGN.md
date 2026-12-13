@@ -1,9 +1,9 @@
 # Designing a VV skill
 
-Start with a decision the user wants to influence. It may be a recurring mistake or
-a preference between valid solutions. Name one request, the result the user wants
-and a nearby case where that choice should change. If an existing skill covers the
-decision, improve it before adding another.
+What should the agent do differently? A skill can prevent a recurring mistake or
+express the user's preference between valid solutions. Give one request, the result
+the user wants and a similar request where that result would be wrong. If an existing
+skill covers the decision, improve it before adding another.
 
 For a design preference, explain the trade-off and what takes precedence over it.
 For example, prefer a single owner when callers must follow the same rule, but keep

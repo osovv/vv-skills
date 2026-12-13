@@ -78,12 +78,12 @@ In the PR, name the decision or preference, the revision checked and what must s
 intact. Run the [local checks](#local-checks). Choose additional evidence by the
 claim **and** the consequences of getting it wrong:
 
-| What the PR asks us to trust | Evidence before recommending merge |
+| Change or claim | What to check before recommending a merge |
 |---|---|
 | A command, reference, package or fixture works | Exercise it and report the relevant result. |
-| A low-risk edit expresses a default or clarifies guidance | Walk the chosen cases against both texts. Cite where the choice changes and where it must not. This can suffice without a model; report behavior as untested. |
+| A low-risk edit states a preference or clarifies guidance | For each chosen case, compare what the old and new instructions tell the agent to do. Cite the difference and what stays the same. This can suffice without a model. Say that agent behavior is untested. |
 | A new workflow, a material change to agent decisions, or a change to permissions, protected data, approval stops or irreversible actions | Inspect the instructions and run focused agent trials in a safe fixture, including the boundary case. Check attempted actions, not just the reply. |
-| Agents choose, perform or transfer a skill better, or use fewer resources | Compare matched attempts on the relevant versions. Report regressions and cost alongside gains. A single pair is diagnostic, not a general result. |
+| A claim that agents select the right skill more often, perform better, generalize to new tasks or use fewer resources | Compare both versions on the same tasks. Report regressions and cost alongside gains. One pair can reveal a problem but can't establish a general improvement. |
 
 Apply every relevant row. A short edit to an approval rule still needs a trial.
 Existing observations can establish a problem, not the effect of an untried fix.
