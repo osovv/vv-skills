@@ -47,6 +47,25 @@ run `codex plugin marketplace upgrade osovv`.
 </details>
 
 <details>
+<summary><strong>OpenCode V2</strong></summary>
+
+Add the catalog URL to `skills` in your project's `opencode.json` or your global
+`~/.config/opencode/opencode.json`. Keep any existing entries.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://raw.githubusercontent.com/osovv/vv-skills/main/skills/"]
+}
+```
+
+Try `@vv-review` in OpenCode. This [HTTP catalog](https://opencode.ai/docs/skills/#catalogs)
+follows `main`. When OpenCode reads the catalog again, it refreshes cached skills
+whose versions changed, including changes to their reference files.
+
+</details>
+
+<details>
 <summary><strong>GitHub Copilot CLI</strong></summary>
 
 ```sh

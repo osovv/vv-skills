@@ -6,7 +6,7 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN_FILES = {"skills/README.md", "skills/.claude-plugin/plugin.json",
+PLUGIN_FILES = {"skills/README.md", "skills/index.json", "skills/.claude-plugin/plugin.json",
                 "skills/.antigravity-plugin/plugin.json"}
 
 

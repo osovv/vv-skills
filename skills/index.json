@@ -1,0 +1,182 @@
+{
+  "skills": [
+    {
+      "name": "vv-accept",
+      "version": "d9cc49bc8dafd8b026e80d54b472dfa6a8fe0a4c00f2a14f43f7563ffcbd641d",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "vv-audit",
+      "version": "7be1568ac7ce5418ec4cd631f2e1cda6dc53319a762a856ef30ccd57855c65aa",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "vv-codebase-design",
+      "version": "ca50f662f7fdd9f3bd2537e6f6091e8aa01ab1214fa7e26f9f9e3c9118a7ad5a",
+      "files": [
+        "SKILL.md",
+        "references/agent-friendly-design.md",
+        "references/complexity.md",
+        "references/data-access.md",
+        "references/domain-modeling.md",
+        "references/modules-and-boundaries.md",
+        "references/procedures-and-effects.md",
+        "references/reactive-dataflow.md",
+        "references/refactoring.md",
+        "references/sources.md",
+        "references/state-and-time.md"
+      ]
+    },
+    {
+      "name": "vv-dossier",
+      "version": "b4c908db9c2fce54eb523e11a6ec53397afaa9f77e2d744946fedcaef4495f84",
+      "files": [
+        "SKILL.md",
+        "references/evidence.md"
+      ]
+    },
+    {
+      "name": "vv-execute",
+      "version": "7e354544c35dfc18f4e7b63a0472d1da72d8dc7019ea5978234cd7ab365f5427",
+      "files": [
+        "SKILL.md",
+        "references/delegation.md"
+      ]
+    },
+    {
+      "name": "vv-findings",
+      "version": "049a1dac2ff88c6dbba3fa4071085218813b7aae1e2acf8546e40f81e39f882c",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "vv-handoff",
+      "version": "235b324d0f08c9ae16f381dbcf77d84ba764daa16f6c06921b6ce4ffb9841ff9",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "vv-improve-context",
+      "version": "38b18054a7771b71b40450aa761a4b98f94402111c98c56a3cd9dfb4479a5398",
+      "files": [
+        "SKILL.md",
+        "references/agents-md.md",
+        "references/eval.md",
+        "references/repository-docs.md"
+      ]
+    },
+    {
+      "name": "vv-plan",
+      "version": "20df06f9ceb15d6d037395f7c9e07ab7eb441c05aabe9eeaf3e7e8389365d7f9",
+      "files": [
+        "SKILL.md",
+        "references/plan-template.md"
+      ]
+    },
+    {
+      "name": "vv-pr",
+      "version": "c54d6342b29eb843eb71c219aa767caa18dcc3d36e111a9626fd9c284d28b50b",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "vv-reflect",
+      "version": "15bcc9513bb91cf04cf13166406a5383a4be3f959e7e6239bb281ba21bd6af4d",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "vv-review",
+      "version": "1c84e69a40535cfd82005be809d47eb485d4cb30d0b023e493c1fa66ada0c9f0",
+      "files": [
+        "SKILL.md",
+        "references/failure-probes.md"
+      ]
+    },
+    {
+      "name": "vv-setup-project",
+      "version": "021d7a9b486571b53810f03e15b4b782a940b94ea5b384567562dddde38adaef",
+      "files": [
+        "SKILL.md",
+        "references/prevention.md",
+        "references/project-guidance.md"
+      ]
+    },
+    {
+      "name": "vv-show-me",
+      "version": "1c98a5a32538a7e4cdd7026690b5db87af8f353d3d331631fb2f703f30b057e1",
+      "files": [
+        "SKILL.md",
+        "references/visual-reasoning.md"
+      ]
+    },
+    {
+      "name": "vv-spec",
+      "version": "95a37e2d49dd0c318dcb583e46bccb7b5fe1cddc2df8be60ec32266b19e598a4",
+      "files": [
+        "SKILL.md",
+        "references/design-context-template.md",
+        "references/spec-template.md"
+      ]
+    },
+    {
+      "name": "vv-ui-design-principles",
+      "version": "0be8809706de6ce44d94eb1a80d7d5d7238cb9d9dd734a1c5654aa297f678635",
+      "files": [
+        "SKILL.md",
+        "references/design-md.md",
+        "references/quality-floor.md",
+        "references/slop-tells.md"
+      ]
+    },
+    {
+      "name": "vv-verification",
+      "version": "41b6dad2dcf4ba07ca858c24662d7cd9e1e0e416c8be61daee5348ea72e14c2a",
+      "files": [
+        "SKILL.md",
+        "references/create-your-verification-stack.md",
+        "references/evidence.md",
+        "references/formal.md",
+        "references/maintenance.md",
+        "references/oracles.md",
+        "references/strategy.md"
+      ]
+    },
+    {
+      "name": "vv-verify",
+      "version": "bfbc805316cd5cd59b07fe2da35d60adda15e98ced1a6ae5683ab809e4e0ff94",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "vv-write-for-agents",
+      "version": "58b008eb48803134226b0f17b6fab9a67ba00d331889f48fd1259112b10701cb",
+      "files": [
+        "SKILL.md",
+        "references/compilation.md",
+        "references/session.md",
+        "references/structure.md",
+        "references/validation.md"
+      ]
+    },
+    {
+      "name": "vv-write-for-humans",
+      "version": "5967ea84926e32a7d074cc9e421b848d05d1e7479f0a74ca059554df8b70313a",
+      "files": [
+        "SKILL.md",
+        "references/fidelity.md",
+        "references/genres.md",
+        "references/patterns.md"
+      ]
+    }
+  ]
+}

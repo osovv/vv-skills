@@ -13,7 +13,11 @@ Use the host's available tools rather than requiring a particular plugin or name
 When adding, removing or renaming a skill, update the [skill index](README.md) and
 [skills.sh groups](skills.sh.json). We list each shipped skill in exactly one group.
 Also update the sorted paths in [the plugin manifest](skills/.claude-plugin/plugin.json).
-`skills/` is the plugin root. Only the two plugin manifests and the plugin README
+After editing a skill or reference, run `python3 -B .github/opencode_catalog.py`
+and commit the updated [OpenCode index](skills/index.json). Its per-skill version
+hash covers relative paths and file contents. CI rejects a stale index.
+
+`skills/` is the plugin root. Only the two plugin manifests, OpenCode index and plugin README
 sit alongside skill directories. CI and the trial runner accept only regular `SKILL.md`
 and `references/*.md` files inside each skill directory, not symlinks or nested guides.
 Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased).

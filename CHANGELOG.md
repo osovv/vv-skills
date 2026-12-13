@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Subscribe to the full collection in OpenCode V2 with an HTTP catalog. Each skill's
+  cache version tracks its instructions and reference files independently.
 - Install the full plugin directly from GitHub in Claude Code, Codex, GitHub Copilot CLI
   or Antigravity CLI. The [installation guide](README.md#installation) also covers
   DeepSeek Harness and individual skills.
