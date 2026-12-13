@@ -28,6 +28,10 @@ owns policy. Start read-only. A named topic narrows the pass; no previous report
      back to unchanged guidance.
    - When a standing instruction points to a runbook, check both the trigger and whether the
      destination still does the job.
+   - When consolidating lessons or runbooks, group by the decision and when it applies.
+     Check current owners and exceptions before proposing a merge. If a guard now
+     prevents the mistake, keep any useful rationale or recovery steps. Trace incoming
+     links and index entries so readers can still reach the surviving guidance.
    - If a workflow depends on local helpers, check whether the intended audience
      receives them through version control or documented provisioning. Distinguish
      intentional personal setup from a broken path in a fresh checkout.

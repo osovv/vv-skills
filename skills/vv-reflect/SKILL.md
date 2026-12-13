@@ -15,7 +15,10 @@ approval.
    private session stores.
 2. Compare the intended outcome with observed results. Identify recurring errors, corrections,
    wasted work, missing context and useful decisions. Distinguish tool limitations from instruction
-   gaps. Check existing guidance before proposing additions.
+   gaps. Check existing guidance. Ask what would have changed the decision. Did the agent
+   miss an existing instruction, lack a way to observe the result, or misunderstand a
+   requirement? Cite what distinguishes those explanations. If the cause is uncertain,
+   label it as a hypothesis rather than turning it into standing guidance.
 3. Drop unsupported claims and duplicates. If nothing qualifies, say so and stop. Present
    one item per proposal in severity order using [Output](#output).
 4. Wait for explicit per-entry approve, edit, or reject instructions. Treat silence or general

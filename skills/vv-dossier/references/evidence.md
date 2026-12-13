@@ -19,6 +19,11 @@ waive verification.
 | Can we roll back? | Data checks across migration and rollback on a safe copy | An untested down script |
 | Is it faster? | Comparable workload, hardware, sample size, distribution and measurement window | A single fast run |
 
+For a numerical comparison, show units, sample sizes and the population on each side.
+If a rate improved only among completed runs, show how many attempts timed out or
+were excluded. Don't plot missing observations as zero or infer a distribution from
+averages. If only a summary is available, report it and name the comparison it can't support.
+
 Keep original captures separate from retries. A later replay can't establish what happened
 during deployment. Check attachments from the reader's destination. A trace can expose
 private inputs even when its thumbnail looks harmless.
