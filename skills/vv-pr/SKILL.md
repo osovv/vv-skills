@@ -28,13 +28,30 @@ Preserve unrelated author content.
 Name the main effect in the title. Follow the project's naming conventions and
 terminology. Put relevant ticket, design and dependency links above the first section.
 
-Use the following `##` headings in order, skipping only empty review notes. Translate them
-consistently into the project's language. An existing project template takes precedence.
+Use the following `##` headings in order. Skip Demonstration if users see no change
+and Review notes if empty. Translate headings consistently into the project's language.
+An existing project template takes precedence.
 
 ### Why
 
 Explain the problem and how the change addresses it in one or two sentences.
 Give enough context to understand the decision without opening the ticket.
+
+### Demonstration
+
+Show what users get for each material change. Commands and passing checks alone
+don't show the result. Choose the smallest example that makes the effect clear:
+
+- CLI: the invocation and its actual output in a fenced block.
+- UI: a screenshot or short clip of the interaction and resulting state.
+- API or tool: a request and the relevant part of the response.
+- Configuration: the setting and its effect.
+- Bug fix: the same input before and after the fix, with both outcomes.
+
+Prefer artifacts from the revision under review. Use only permissions already
+granted to run commands or capture results. Preserve formatting, redact private
+data and mark omissions. If an observation is unavailable, say so. Label any
+illustration as such; never invent observed results.
 
 ### Review notes
 
@@ -64,7 +81,8 @@ a sentence may suffice.
 ### Evidence
 
 Connect each important outcome to an observation that distinguishes it from a
-plausible failure. Prefer comparable before and after results.
+plausible failure. Prefer comparable before and after results. Refer back to
+demonstrated results rather than repeating them.
 
 Give the scenario, the observed result and a way to inspect or reproduce it.
 Use screenshots for visible differences, measurements for performance claims and
@@ -90,7 +108,8 @@ For a routine change, a single sentence explaining why it's easy to undo is enou
 
 ## Deliver
 
-Read the description without the conversation. Can a reviewer tell what changed,
+Read the description without the conversation. Can a reviewer see what users get
+without checking out the branch or running anything? Can they tell what changed,
 where to concentrate attention, what supports the change and what remains uncertain?
 Remove material that serves none of those purposes.
 
