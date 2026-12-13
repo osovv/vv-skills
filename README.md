@@ -16,6 +16,10 @@ Run this in your repository and select just the skills you need:
 npx skills add osovv/vv-skills
 ```
 
+Prefer one plugin with the whole collection? See [native installation](PLUGINS.md)
+for Claude Code, Codex, GitHub Copilot CLI and Antigravity, or use the
+[shared skills directory for DeepSeek Harness](PLUGINS.md#deepseek-harness).
+
 ## Where to start
 
 | I want to… | Start with |

@@ -51,6 +51,15 @@ The tests check the tools and fixtures, not the agent's decisions. The last comm
 the path to a [temporary repository](evals/quality.md#single-skill-trials) for manual trials.
 Remove only that temporary repository when you're done with it.
 
+### Check native packaging
+
+For changes to the [local marketplace](PLUGINS.md), build from the candidate commit,
+not uncommitted skill edits. The plugin version identifies a development snapshot
+by Git SHA, not a release tag. CI uploads only this generated directory, including
+the hidden manifests. In disposable client profiles, follow the installation guide.
+Compare installed skills with `skills/` and record client versions. The package
+test checks contents and paths; it does not run the clients.
+
 ## Before recommending a merge
 
 Match the evidence to the change. For a documentation correction, cite the command or
