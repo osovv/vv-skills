@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `vv-plan` and `vv-execute` distinguish expected paths from binding write limits.
+  An authorized edit can differ from a forecast without reopening the plan.
+- `vv-verification` distinguishes reproducing a specific race from establishing a
+  guarantee across schedules. A simple boundary check no longer calls for a formal
+  methods guide just because the rule involves money.
 - Install the OpenCode V2 plugin from GitHub with `opencode plugin add github:osovv/vv-skills#main`.
   OpenCode tracks the branch and can update just this plugin on demand.
 - Install the full plugin directly from GitHub in Claude Code, Codex, GitHub Copilot CLI
