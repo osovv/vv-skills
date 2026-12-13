@@ -50,6 +50,24 @@ def check_links(root):
                     raise ValueError(f"{source}: missing heading {dest}")
 
 
+def check_groupings(config, names):
+    """This collection assigns each shipped skill to one skills.sh section."""
+    groups = config.get("groupings") if isinstance(config, dict) else None
+    if not isinstance(groups, list) or not groups:
+        raise ValueError("skills.sh.json: expected a nonempty groupings list")
+    seen = set()
+    for i, group in enumerate(groups):
+        entries = group.get("skills") if isinstance(group, dict) else None
+        if not isinstance(entries, list) or not entries or not all(isinstance(s, str) for s in entries):
+            raise ValueError(f"skills.sh.json: invalid groupings[{i}].skills")
+        for name in entries:
+            if name in seen:
+                raise ValueError(f"skills.sh.json: duplicate skill {name}")
+            seen.add(name)
+    if seen != set(names):
+        raise ValueError(f"skills.sh.json: missing {sorted(set(names) - seen)}; unknown {sorted(seen - set(names))}")
+
+
 def inventory(files, *, validate=True):
     """Return character counts for the description, body and all guides, plus sibling IDs per skill."""
     names = {path.split("/")[0] for path in files if path.count("/") == 1 and path.endswith("/SKILL.md")}

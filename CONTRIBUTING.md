@@ -10,7 +10,12 @@ Keep each skill in `skills/vv-<name>/`. The `name` in `SKILL.md` must match the 
 
 Use the host's available tools rather than requiring a particular plugin or named agent. If the task needs a capability the host lacks, say what cannot be done. For example, a self-review cannot satisfy a requirement for independent review.
 
-Update the [skill index](README.md) when adding or renaming a skill. Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased).
+When adding, removing or renaming a skill, update the [skill index](README.md) and
+[skills.sh groups](skills.sh.json). We list each shipped skill in exactly one group.
+`skills/` defines the collection; catalogs describe it. Keep packaging metadata outside
+`skills/`. CI and the trial runner accept only regular `SKILL.md` and `references/*.md`
+files in each skill directory, not symlinks or nested guides.
+Record user-visible changes under [Unreleased](CHANGELOG.md#unreleased).
 
 ### Keep the README useful to a first-time reader
 

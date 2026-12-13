@@ -41,6 +41,24 @@ END = event("text", text="Reply") + event("step_finish", reason="stop")
 
 
 class TrialTests(unittest.TestCase):
+    def test_working_tree_matches_snapshot_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel, data in FILES.items():
+                path = root / "skills" / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+            self.assertEqual(collection.working_tree(root), FILES)
+            for extra in ("AGENTS.md", "plugin.json", "references/extra.txt"):
+                path = root / "skills" / SKILL / extra
+                path.write_text("extra")
+                with self.assertRaisesRegex(ValueError, "Unexpected skill material"):
+                    collection.working_tree(root)
+                path.unlink()
+            (root / "skills" / SKILL / "references/link.md").symlink_to("genres.md")
+            with self.assertRaisesRegex(ValueError, "Unexpected skill material"):
+                collection.working_tree(root)
+
     def test_snapshot_rejects_non_skill_files_and_symlinks(self):
         for entry in ("120000 blob oid\tskills/vv-a/SKILL.md", "100644 blob oid\tskills/vv-a/AGENTS.md"):
             with patch.object(collection, "git", return_value=entry.encode() + b"\0"):
@@ -79,6 +97,16 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(row["chars"], row["calls"][0]["chars"] + 2 * len("Private tool result"))
         self.assertNotIn("Private", json.dumps(row))
         self.assertEqual(row["reply"], "Reply")
+
+    def test_progress_is_not_a_final_reply(self):
+        project = Path("/tmp/fixture")
+        trace = (event("step_start") + event("text", text="Checking") + load(project)
+                 + event("step_finish", reason="tool-calls") + event("step_start"))
+        row = opencode.parse_trace(trace + event("step_finish", reason="stop"), project, FILES, SKILL)
+        self.assertIn("incomplete reply", row["issues"])
+        complete = opencode.parse_trace(trace + END, project, FILES, SKILL)
+        self.assertFalse(complete["issues"])
+        self.assertEqual(complete["reply"], "Checking\nReply")
 
     def test_composed_route_checks_both_skills(self):
         project = Path("/tmp/fixture")
@@ -177,6 +205,39 @@ class TrialTests(unittest.TestCase):
                     self.assertIn("pair", result.stderr)
                     self.assertEqual(result.stdout, "")
 
+    def test_saved_report_checks_evidence_before_totals(self):
+        revisions = {"base": "a" * 40, "candidate": "b" * 40}
+        rows = [dict(id=f"Caption-1-{arm}", arm=arm, session=f"ses_{arm}", chars=10,
+                     exit=0, calls=[], observed=["stub/test"], issues=[], model="stub/test",
+                     case="Caption", client="stub", suite="context", discovery=False,
+                     revision=revision, timeout=150, prompt_sha256="a" * 64)
+                for arm, revision in revisions.items()]
+        ids = [row["id"] for row in rows]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            def report(change, plan):
+                (out / "plan.json").write_text(json.dumps(plan))
+                (out / "results.jsonl").write_text("\n".join(map(json.dumps, [rows[0], rows[1] | change])))
+                return subprocess.run([sys.executable, "-B", run.__file__, "--report", out],
+                                      capture_output=True, text=True)
+
+            plan = {"ids": ids, "revisions": revisions}
+            for valid in (plan, ids):
+                self.assertEqual(report({}, valid).returncode, 0)
+            for change in ({"case": "Other"}, {"prompt_sha256": "b" * 64}, {"timeout": 1},
+                           {"client": "other"}, {"suite": "other"}, {"discovery": True},
+                           {"revision": revisions["base"]}, {"model": "other/model"},
+                           {"chars": -1}, {"chars": True}, {"exit": False}, {"exit": "timeout"},
+                           {"exit": 1}, {"session": None}, {"calls": [{"forbidden": True}]}):
+                with self.subTest(change=change):
+                    result = report(change, plan)
+                    self.assertEqual(result.returncode, 1)
+                    self.assertNotIn("Traceback", result.stderr)
+                    self.assertEqual(result.stdout, "")
+            timeout = report({"exit": "timeout", "issues": ["timeout"], "observed": []}, plan)
+            self.assertEqual(timeout.returncode, 1)
+            self.assertRegex(timeout.stdout, r"candidate\s+1\s+1\s+0\s+1\s")
+
     def test_plan_and_run_with_fake_client(self):
         projects = []
 
@@ -205,7 +266,9 @@ class TrialTests(unittest.TestCase):
             self.assertFalse(any(p.exists() for p in projects))
             rows = [json.loads(l) for l in (out / "results.jsonl").read_text().splitlines()]
             self.assertEqual([r["arm"] for r in rows], ["base", "candidate", "candidate", "base"])
-            ids = json.loads((out / "plan.json").read_text())
+            plan = json.loads((out / "plan.json").read_text())
+            self.assertEqual(plan["revisions"], {"base": "main", "candidate": "HEAD"})
+            ids = plan["ids"]
             grades = {ids[0]: {"first": "fail", "repair": "pass"}}
             with patch.object(sys, "argv", ["run.py", "--report", str(out)]):
                 self.assertTrue(run.main())

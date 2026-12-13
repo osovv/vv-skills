@@ -1,5 +1,6 @@
 """Check the index, skill metadata, references and a project-local install."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -7,19 +8,20 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from catalog import check_links, inventory, report
+from catalog import check_groupings, check_links, inventory, report
 
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "evals"))
-from collection import resolve, snapshot
+from collection import resolve, snapshot, working_tree
 
 skills = root / "skills"
 readme = (root / "README.md").read_text()
 
 try:
+    current = inventory(working_tree(root))
+    check_groupings(json.loads((root / "skills.sh.json").read_text()), current)
     check_links(root)
-    current = inventory({p.relative_to(skills).as_posix(): p.read_bytes() for p in skills.rglob("*.md")})
     base = os.environ.get("SKILLS_BASE")
     summary = report(current, inventory(snapshot(resolve(base)), validate=False) if base else None)
 except subprocess.CalledProcessError:

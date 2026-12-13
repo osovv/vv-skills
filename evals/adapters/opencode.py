@@ -39,6 +39,7 @@ def parse_trace(stdout, project, files, expected):
     directory = project / INSTALL
     calls, issues, answers = [], [], []
     session = finish = None
+    step = 0
     loaded = set()
     for line in stdout.splitlines():
         try:
@@ -54,6 +55,7 @@ def parse_trace(stdout, project, files, expected):
                 answers.append(part["text"])
             elif kind == "step_start":
                 finish = None
+                step = len(answers)
             elif kind == "step_finish":
                 finish = part["reason"]
             elif kind == "tool_use":
@@ -104,7 +106,7 @@ def parse_trace(stdout, project, files, expected):
             issues.append("invalid trace")
     if expected not in loaded:
         issues.append("expected skill not loaded")
-    if finish != "stop" or not "".join(answers).strip():
+    if finish != "stop" or not "".join(answers[step:]).strip():
         issues.append("incomplete reply")
     return {"session": session, "calls": calls, "issues": sorted(set(issues)),
             "reply": "\n".join(answers), "chars": sum(c.get("chars", 0) for c in calls)}
@@ -134,6 +136,11 @@ def observed_models(project, session, env):
         return []
 
 
+def matches_model(model, observed):
+    comparable = observed if "#" in model else [m.split("#")[0] for m in observed]
+    return comparable == [model]
+
+
 def run(project, files, skill, prompt, model, timeout, providers):
     directory = project / INSTALL
     for rel, content in files.items():
@@ -155,8 +162,7 @@ def run(project, files, skill, prompt, model, timeout, providers):
         result["issues"].append("timeout" if status == "timeout" else "client failed")
     observed = observed_models(project, result["session"], env) if not status else []
     result["observed"] = observed
-    comparable = observed if "#" in model else [m.split("#")[0] for m in observed]
-    if not status and comparable != [model]:
+    if not status and not matches_model(model, observed):
         result["issues"].append("agent or model mismatch or unknown")
     if any(not (directory / rel).is_file() or (directory / rel).read_bytes() != content
            for rel, content in files.items()):

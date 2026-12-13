@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Check that skills.sh groups cover every shipped skill exactly once. Use the same
+  file layout rules for local checks and committed trial inputs.
+- Reject inconsistent trial comparisons before printing totals and flag empty final
+  replies even after progress messages. New `plan.json` files store `ids` and `revisions`
+  instead of a bare ID list. The updated reporter reads both formats.
 - Choose skills by task in the README and on skills.sh. The README includes a worked
   verification example from [PR #8](https://github.com/osovv/vv-skills/pull/8).
 - `vv-accept` now describes the request to decide whether a change meets its requirements.
