@@ -89,6 +89,11 @@ Test code is code. Apply the same standards:
 
 ## Compare protection before replacing tests
 
+When a refactor breaks a unit test, check for a real regression first. If only
+private wiring changed, prefer moving the guarantee to a supported boundary over
+rewriting the test around new internals. Propose the move if it's outside scope.
+Don't retire the old check until the replacement demonstrates the same protection.
+
 Map existing scenarios to obligations and known failures, not production classes.
 Choose a representative slice. Run the candidate alongside the existing checks
 before retiring any protection. In an approved isolated environment, compare:

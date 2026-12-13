@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `vv-verification` combines static checks, automated tests and live acceptance
+  with properties, models and runtime evidence. It favors integration tests over
+  isolated tests of implementation details. `vv-execute` carries that preference
+  into assignments, and `vv-verify` describes when to exercise the running product.
+
 - `vv-reflect` separates observed mistakes from suspected causes. `vv-improve-context`
   checks which lessons still apply before combining them. `vv-show-me` and `vv-dossier`
   distinguish measured data from what a summary alone cannot show.

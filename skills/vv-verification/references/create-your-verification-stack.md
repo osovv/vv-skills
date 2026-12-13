@@ -5,6 +5,7 @@
 - [When to use](#when-to-use)
 - [Discover the repository](#discover-the-repository)
 - [Combine protections for one outcome](#combine-protections-for-one-outcome)
+- [Design a live acceptance procedure](#design-a-live-acceptance-procedure)
 - [Write VERIFICATION.md](#write-verificationmd)
   - Commands
   - Live acceptance
@@ -21,7 +22,7 @@
 Map claims to evidence and make the checks runnable with the repository's existing tools.
 A working stack consists of:
 
-- `VERIFICATION.md` — the data: claim → oracle → command → evidence → gap → owner.
+- `VERIFICATION.md` — claim → oracle → command or procedure → evidence → gap → owner.
 - Runnable checks and a way to operate and inspect the product at the relevant boundaries.
   Existing commands and drivers can be sufficient.
 - A maintenance trigger and an owner for changes to each check and its documented contract.
@@ -53,8 +54,8 @@ Read the repository before writing anything. Record what exists, not what you wi
   required to merge.
 - **Environments:** local, container, staging, production, sandboxes, required fixtures and
   access prerequisites. Record variable names, never credential values.
-- **Agent harness:** how to reach a known build, arrange isolated state, perform a real
-  operation, observe the result and reset. Try the supported route, not just the runner.
+- **Agent Harness:** tools the agent can use to operate and inspect a running product,
+  such as a CLI, browser or supported API. Trace the route from launch to cleanup.
 - **Observability:** logs, metrics, traces, screenshots, videos, and where they are stored.
 - **Deployment:** build, migration, rollout, rollback, and smoke procedure.
 - **Existing tests:** the directories, naming conventions, fixtures, and the tests that are known to
@@ -77,17 +78,36 @@ a user selects a display preference and expects it to survive reopening:
 | Automated integration test through the settings interface and real storage | A fresh reader gets the old value after a save | The visible control might submit the wrong choice |
 | Live acceptance through the running client | Selecting one option actually applies another after reopening | One run won't catch a regression on tomorrow's build |
 
-Keep the automated regression in the normal feedback loop and leave a runnable
-way to investigate the client. If a live probe repeatedly finds a mapping bug,
-add a focused automated check at that boundary. Don't repeat every storage case
-in the client. If an existing automated journey already covers the exact risk,
-use live exploration for a different uncertainty rather than replaying it by rote.
-
 Decide when each protection runs: on edits, in CI, on a relevant change, during
 acceptance or in operation. For each approved addition, exercise it from the
 documented starting state and inspect the evidence yourself. A stack is usable
 when the next contributor can both run the recurring checks and investigate
 outcomes the suite doesn't anticipate.
+
+## Design a live acceptance procedure
+
+Use the existing Agent Harness. Live means running the product, not using production.
+If the agent can't start, drive or inspect it, name the missing capability and
+propose the smallest setup change. For approved setup use `vv-setup-project` if
+available; otherwise extend the project's supported tools within scope.
+
+Write a procedure another agent can repeat. When authorized, run it yourself:
+
+1. Confirm the build, environment and instance the client reaches. Use approved
+   access and disposable data. Plan cleanup before changing state.
+2. Choose a starting state that differs from success. Perform the actual consumer
+   action, not a shortcut through setup. A direct request can diagnose a broken
+   browser interaction but can't substitute for it.
+3. Inspect the result and downstream effects. For the preference above, change it
+   in the client and reopen the same profile. A success banner with the old value
+   after reopening contradicts the claim. If reopening is blocked, report the gap.
+4. Vary one relevant condition. Predict the outcome from the contract; flag
+   unspecified behavior as a question. Correlate surprising results with traces.
+5. Record the steps, observations and sanitized artifacts. Clean up only resources
+   owned by the run and report failures, including incomplete cleanup.
+
+Use exploration to resolve uncertainty rather than replaying an automated journey
+by rote. Automation doesn't retire required live acceptance or human approval.
 
 ## Write VERIFICATION.md
 

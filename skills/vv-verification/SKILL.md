@@ -13,7 +13,8 @@ and which need observation of the running system?
 - **Build or maintain:** implement and exercise only approved checks and procedures.
   A missing map isn't permission to build one.
 - **Verify one delivery:** use `vv-verify` if installed, otherwise exercise the
-  approved checks and live scenarios directly. Report evidence, not a release decision.
+  approved checks and live scenarios directly. Report evidence, not an acceptance decision.
+  Designing a full AI evaluation is a separate task.
 
 ## Combine complementary levels of verification
 
@@ -25,7 +26,7 @@ with its contract and nearby protections; don't redesign the stack.
 |---|---|
 | Which mistakes can we rule out before execution? | Types, schemas and static analysis |
 | Which behavior must survive every change? | Repeatable automated tests with independent expectations |
-| Can a consumer accomplish the task on this build? | A harness for agent-led live acceptance and exploration |
+| Can a consumer accomplish the task on this build? | Live acceptance and exploration through the Agent Harness |
 | Which claims extend beyond individual examples? | Properties, models or proofs with explicit assumptions |
 | What happens under actual operating conditions? | Runtime observations and measurements |
 
@@ -33,23 +34,20 @@ These are complementary, not ranked. For each material claim, identify a plausib
 failure, what would reveal it and what remains unobserved. Combine levels when
 they expose different failures. Don't require every level for every claim.
 
-Look for gaps in both directions. If agents repeatedly replay routine regressions,
-automate the stable assertions and keep the harness for exploration. If a green
-suite leaves a user journey unobserved, exercise it through the project's harness.
-Use approved access and isolated data, confirm the build, inspect the outcome and
-clean up. Report missing capabilities rather than expanding access. A live run
-doesn't replace required human approval.
+Automate stable checks agents repeat by hand. Where the suite misses a user outcome,
+design a [live procedure](references/create-your-verification-stack.md#design-a-live-acceptance-procedure)
+using the project's tools for operating the running product. Confirm the build,
+use approved access and isolated data, inspect the result and clean up. Report
+missing capabilities rather than expanding access or bypassing required approvals.
 
 ## Design the observation
 
-1. If the code behaves differently from the stated rule, use the rule to set the
-   expected result. Treat the observed difference as a possible defect. If requirements
-   conflict, ask before choosing.
-   If a test contradicts the spec, surface the conflict and stop before changing either.
-2. Derive each expected result (oracle) from the contract, an independent fixture,
-   property, invariant or external observation. Separate required outcomes from suggested
-   mechanisms. Ask: could two correct implementations disagree on this assertion? If so,
-   drop it or flag the missing requirement. Prefer deterministic checks at supported boundaries.
+1. Follow the governing rule, not current output. Treat a mismatch as a possible
+   defect. If requirements conflict, ask. If a test contradicts the spec, surface
+   the conflict and stop before changing either.
+2. Derive the expectation (oracle) from the contract, independent reference data,
+   an invariant or an external observation. Could two correct implementations
+   disagree on this assertion? Drop it or flag the missing requirement.
 3. Model behavior as `(action, world) → (result, new world, effects)`. Arrange the
    relevant starting conditions, act through a supported interface and observe what
    matters to consumers. Check required changes **and forbidden effects**. An error
@@ -60,21 +58,16 @@ doesn't replace required human approval.
 
 ## When writing tests
 
-Use the **Testing Trophy** for applications:
-exclude invalid states by design, enforce mechanical rules statically, then center the
-suite on integration tests through the nearest stable consumer boundary with real
-internal collaborators. Reserve end-to-end runs for risks that require the assembled
-system.
+Apply the **Testing Trophy** to applications: rule out invalid states statically,
+favor deterministic integration tests at the nearest stable consumer boundary with
+real internal collaborators, and reserve end-to-end runs for risks requiring the
+assembled system.
 
-**Do not add unit tests by default.** Honor explicit project requirements, but
-nearby unit tests are precedent, not a mandate. Copying them can lock in private
-design choices and leave the product path untested. Don't expose internals or add
-production interfaces for mocking.
-
-Justify any proposed exception: name the independently specified public algorithm,
-the consequential cases it needs, and why static checks and a realistic integration
-scenario would leave a material gap. If you can't, test the consumer path instead.
-Where the application composes that algorithm, still check the wiring.
+**Do not add unit tests by default.** Honor explicit requirements, not precedent.
+Otherwise justify any exception: name the independently specified public algorithm,
+its consequential cases and why static and integration checks would miss them.
+Still check how the application uses it. Don't expose internals or add production
+interfaces for mocking. Propose redesign separately.
 
 Apply **fractal testing** at every scale. Look for existing protection first. Test
 what this boundary adds; carry a representative case through the parent to check
@@ -83,9 +76,8 @@ differently here. Could the implementation be replaced without editing the scena
 Assert on the contract, not private methods, call order or representation unless
 the contract itself requires that observation.
 
-When writing both code and tests, ask how a shortcut could pass without doing the
-work. Challenge it with an independent observation or a fresh case. Writing the test
-first doesn't make its expectation independent.
+Challenge a shortcut that could pass without doing the work. Use an independent
+observation or fresh case; writing the test first doesn't make it independent.
 
 ## Retries and concurrency
 
@@ -108,16 +100,16 @@ Before proposing a concurrency test, identify which question the user needs answ
   affected system and inspect the result after the operations finish. Starting two
   requests together doesn't guarantee overlap. Passing this test covers only that order.
 
-Also read the guide for other claims about all reachable states or when examples
-alone leave a material risk unresolved.
+Also use formal methods guidance for other claims about all reachable states
+or when examples alone leave a material risk unresolved.
 
 ## Guides for unresolved decisions
 
 Skip these when a simple check distinguishes the defect from valid behavior.
 
 - No independent expectation, weak properties or tests that reward shortcuts → [oracles](references/oracles.md).
-- Dividing guarantees across levels or CI stages → [strategy](references/strategy.md).
-- Live acceptance, controlled effects or fixtures → [agent harness](references/harness.md).
+- Choosing test boundaries, cases or CI stages → [strategy](references/strategy.md).
+- Isolating integration tests, driving actions or observing effects → [test fixtures and helpers](references/test-fixtures.md).
 - Traceability, proof artifacts or disputed confidence → [evidence](references/evidence.md).
 - Replacing a suite, mutation testing or pruning fragile checks → [maintenance](references/maintenance.md).
 

@@ -5,7 +5,7 @@
 - [Agent-written tests and reward hacking](#agent-written-tests-and-reward-hacking)
 - [Oracle catalog](#oracle-catalog)
 - [Selection matrix](#selection-matrix)
-- [Fixtures](#fixtures)
+- [Reference data](#reference-data)
 - [The external-information test](#the-external-information-test)
 - [Anti-patterns](#anti-patterns)
 
@@ -136,9 +136,9 @@ but a reliable relation exists.
 | A model output is acceptable | Eval with a rubric | Held-out eval plus human review | One manual chat |
 | A fuzzy output is acceptable | Human acceptance | LLM judge with calibration | Uncalibrated judge as gate |
 
-## Fixtures
+## Reference data
 
-A fixture is external information made reusable. Prefer fixtures that come from the real contract:
+For expected values, prefer reference data that comes from the real contract:
 official update payloads, provider sandbox responses, recorded production traces with secrets
 removed, or approved golden files.
 

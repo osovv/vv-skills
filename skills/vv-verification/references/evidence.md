@@ -73,13 +73,13 @@ or a project `VERIFICATION.md`.
 | Claim | The one-sentence statement under test |
 | Property | The invariant or behavior that must hold |
 | Oracle | The independent source of truth |
-| Command | The exact reproducible command |
+| Command or procedure | Exact command or repeatable interactions, including starting state |
 | Artifact | The output, screenshot, trace, log, proof, or counterexample |
 | Result | Observed pass, fail, or inconclusive, with the relevant values |
 | Residual risk | What the evidence does not prove |
 | Owner | Who can reproduce or update it |
 
-A row is complete only when another person can run the command and inspect the artifact without
+A row is complete only when another person can repeat the check and inspect the artifact without
 asking the author. "Tests pass" is not a row.
 
 ## Self-verification versus independent verification
@@ -90,7 +90,7 @@ implementing. It is necessary and cheap.
 For independent verification, start a fresh context from the governing contract and
 the exact candidate. Derive a challenge before relying on the author's examples.
 A fresh context can still repeat the same mistake if it only reruns the same checks.
-Use this when authorized for high-risk, cross-module, data or release claims.
+Use this when authorized for high-risk, cross-module, security, data or release claims.
 
 Code review is not verification: review checks intent, risk, and specification fit; verification
 checks behavior.

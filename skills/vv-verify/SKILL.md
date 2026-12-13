@@ -1,6 +1,6 @@
 ---
 name: vv-verify
-description: Verify one change or deliverable. Run live acceptance scenarios and project checks, try counterexamples and report evidence and limits. Use vv-verification to design or maintain the stack instead.
+description: Verify one delivery against observable claims. Run project checks and use live acceptance where the claim needs the running system. Report evidence and limits. Use vv-verification to design or maintain the stack instead.
 ---
 
 # Verify the result
@@ -27,7 +27,7 @@ bootstrap tooling or declare acceptance. This works with a task, a PR, a spec or
    | Isolation | An authorized fixture succeeds; another isolated identity cannot see or change it, including after warming shared state |
    | Performance | Comparable workload, environment and baseline; state variance and limits |
 
-   For live acceptance, perform the task yourself through the project's harness or
+   For live acceptance, perform the task yourself through the Agent Harness or
    supported interface. Use isolated data, inspect the outcome and clean up only
    resources owned by the run. Don't substitute a test report for a required interaction.
    Confirm the actual client route and running instance, especially with concurrent
