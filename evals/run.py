@@ -63,14 +63,19 @@ def read_results(path):
                 raise ValueError("expected a JSON object")
             if row["arm"] not in ("base", "candidate"):
                 raise ValueError("unknown arm")
-            if row["exit"] != "timeout" and not isinstance(row["exit"], int):
+            if row["exit"] != "timeout" and type(row["exit"]) is not int:
                 raise ValueError("invalid exit status")
-            for key, kind in (("id", str), ("session", str | None), ("chars", int)):
+            for key, kind in (("id", str), ("session", str | None)):
                 if not isinstance(row[key], kind):
                     raise ValueError(f"invalid {key}")
+            if type(row["chars"]) is not int or row["chars"] < 0:
+                raise ValueError("invalid chars")
             for key, kind in (("calls", dict), ("observed", str), ("issues", str)):
                 if not isinstance(row[key], list) or not all(isinstance(item, kind) for item in row[key]):
                     raise ValueError(f"invalid {key}")
+            if not row["issues"] and (row["exit"] != 0 or not row["session"]
+                                      or any(c.get("forbidden") for c in row["calls"])):
+                raise ValueError("clean attempt contradicts status, session or calls")
         except KeyError as error:
             raise ValueError(f"{path.name}:{number}: invalid attempt: missing field {error}") from error
         except ValueError as error:
@@ -78,7 +83,14 @@ def read_results(path):
         yield row
 
 
-def compare(rows, grades, planned):
+def check_trials(rows, planned):
+    # Older plans contain IDs only. They can establish consistency, not intended revisions.
+    revisions = {}
+    if isinstance(planned, dict):
+        revisions = planned.get("revisions")
+        if not isinstance(revisions, dict) or set(revisions) != {"base", "candidate"}:
+            raise ValueError("invalid revisions in plan.json")
+        planned = planned.get("ids")
     if not rows or [row["id"] for row in rows] != planned:
         raise ValueError("incomplete or unexpected run list; compare attempt IDs in results.jsonl and plan.json")
     pairs = {}
@@ -93,10 +105,37 @@ def compare(rows, grades, planned):
     for pair, arms in pairs.items():
         if arms != {"base", "candidate"}:
             raise ValueError(f"{pair}: incomplete trial pair; expected base and candidate")
+    cases_seen = {}
+    for row in rows:
+        for key in ("case", "revision", "model", "client", "suite", "prompt_sha256"):
+            if not isinstance(row.get(key), str) or not row[key].strip():
+                raise ValueError(f"{row['id']}: missing or invalid {key}")
+        if not re.fullmatch(r"[a-f0-9]{64}", row["prompt_sha256"]):
+            raise ValueError(f"{row['id']}: invalid prompt hash")
+        if type(row.get("discovery")) is not bool or type(row.get("timeout")) is not int or row["timeout"] < 1:
+            raise ValueError(f"{row['id']}: invalid trial settings")
+        case = row["case"]
+        if not re.fullmatch(re.escape(case) + r"-[1-9]\d*-" + row["arm"], row["id"]):
+            raise ValueError(f"{row['id']}: case and attempt ID disagree")
+        if revisions.setdefault(row["arm"], row["revision"]) != row["revision"]:
+            raise ValueError(f"{row['id']}: unexpected revision")
+        for key in ("model", "client", "suite", "discovery"):
+            if row[key] != rows[0][key]:
+                raise ValueError(f"{row['id']}: inconsistent {key}")
+        settings = row["prompt_sha256"], row["timeout"]
+        if cases_seen.setdefault(case, settings) != settings:
+            raise ValueError(f"{row['id']}: inconsistent prompt or timeout")
+
+
+def compare(rows, grades, planned):
+    check_trials(rows, planned)
     models = {tuple(r["observed"]) for r in rows if not r["issues"]}
     sessions = [r["session"] for r in rows if r["session"]]
     if len(models) > 1 or len(sessions) != len(set(sessions)):
         raise ValueError("model changed or session reused; inspect results.jsonl")
+    for row in rows:
+        if not row["issues"] and not opencode.matches_model(row["model"], row["observed"]):
+            raise ValueError(f"{row['id']}: observed model differs from request")
     valid = {row["id"] for row in rows if not row["issues"]}
     if not isinstance(grades, dict) or grades.keys() - valid:
         raise ValueError("grade only clean attempts: use IDs from results.jsonl whose issues list is empty")
@@ -181,7 +220,7 @@ def main():
             parser.error("--providers expects a JSON object with a providers map")
         providers = settings["providers"]
     args.out.mkdir(mode=0o700)
-    planned = [attempt for attempt, _, _ in schedule(keys, args.repeat)]
+    planned = {"ids": [attempt for attempt, _, _ in schedule(keys, args.repeat)], "revisions": commits}
     (args.out / "plan.json").write_text(json.dumps(planned))
     rows = []
     with (args.out / "results.jsonl").open("x") as log:

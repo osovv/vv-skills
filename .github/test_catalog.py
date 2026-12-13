@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from catalog import check_links, inventory, report
+from catalog import check_groupings, check_links, inventory, report
 
 
 def skill(name, body="", description="Test skill"):
@@ -13,6 +13,21 @@ def skill(name, body="", description="Test skill"):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_groupings_cover_the_inventory_once(self):
+        def check(*groups):
+            check_groupings({"groupings": [{"skills": g} for g in groups]}, {"vv-a", "vv-b"})
+
+        check(["vv-b"], ["vv-a"])
+        for groups, reason in [
+            ((["vv-a"],), "missing.*vv-b"),
+            ((["vv-a", "vv-b", "vv-old"],), "unknown.*vv-old"),
+            ((["vv-a", "vv-b"], ["vv-a"]), "duplicate"),
+            ((["vv-a", "vv-a", "vv-b"],), "duplicate"),
+            ((["vv-a", "vv-b"], None), "invalid"),
+        ]:
+            with self.subTest(groups=groups), self.assertRaisesRegex(ValueError, reason):
+                check(*groups)
+
     def test_missing_base_reports_the_requested_revision(self):
         check = Path(__file__).with_name("check.py")
         result = subprocess.run([sys.executable, "-B", check], text=True, capture_output=True,

@@ -94,7 +94,9 @@ python3 -B evals/run.py --suite context --case Caption --base "$BASE" --candidat
 
 ## Grade first results
 
-Keep the output directory private. `plan.json` lists the expected attempt IDs.
+Keep the output directory private. `plan.json` records the ordered attempt `ids` and
+the expected base and candidate `revisions`. The reporter also reads old ID-only plans;
+for those it can check revision consistency per arm but not the intended commits.
 `results.jsonl` records each reply, prompt hash, revision, client, model, session ID,
 tool calls, skill paths, sizes and issues.
 
@@ -124,6 +126,12 @@ Example format, not scores for a real run:
 ```sh
 python3 -B evals/run.py --report ../vv-caption-trial
 ```
+
+Before printing totals the reporter checks the case ID, prompt hash and timeout across
+each case's attempts, and the suite, client, requested model and discovery mode across
+the run. It rejects contradictory records such as a timeout with no issues. A real timeout
+with recorded issues counts as invalid. Progress text alone before an empty final step
+doesn't qualify as a reply in new trials.
 
 The runner doesn't repeat failed sessions. `Recovered` never cancels a first failure.
 Bad input, an invalid attempt or a failed first grade gives a nonzero exit. **Exit zero
