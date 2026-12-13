@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "vv-skills",
-  "version": "0.2.0-dev.6",
+  "version": "0.2.0-dev.7",
   "displayName": "VV Skills",
   "description": "Plan changes, review code and verify results against your project's rules.",
   "skills": "./"
