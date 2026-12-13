@@ -105,7 +105,7 @@ to a shared directory, not a `dsh` plugin. Use the Skills CLI update commands be
 
 | I want to… | Start with |
 |---|---|
-| Record project rules instead of repeating them in every prompt | [vv-setup-project](skills/vv-setup-project/SKILL.md) |
+| Record project rules or help an agent run and diagnose the application | [vv-setup-project](skills/vv-setup-project/SKILL.md) |
 | Find regressions before merging a PR | [`vv-review`](#check-a-change) |
 | Check whether a feature actually works | [`vv-verify`](#check-a-change) |
 | Look for recurring defects across a subsystem | [`vv-audit`](#deep-review-and-audits) |
@@ -121,6 +121,15 @@ Use $vv-setup-project to document our code review rules and set up checks for th
 
 The agent inspects your code, tests and CI before proposing changes. Once you approve,
 it records the rules in your project docs and shows which failures the new checks catch.
+
+You can also ask for an **agent harness**: a repeatable way to run the application,
+perform a real operation and inspect the result without relying on someone else's
+terminal. Start with a task where the agent currently needs help:
+
+```text
+Use $vv-setup-project to assess how two checkouts can run side by side.
+Can each agent identify its own server, test data and logs? Propose changes first.
+```
 
 ## Design and build a change
 

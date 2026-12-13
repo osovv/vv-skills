@@ -1,6 +1,6 @@
 ---
 name: vv-setup-project
-description: Set up or extend a repository's working engineering environment. Discover local rules, agree on invariants and build review guidance, runnable verification and preventive checks. Not required to use other VV skills.
+description: Set up or extend a repository's engineering environment, including an agent harness to run, exercise and diagnose the application. Discover local rules, agree on invariants and build review guidance, runnable verification and preventive checks. Optional for other VV skills.
 ---
 
 # Set up a project
@@ -17,6 +17,21 @@ consumers. Find the project's entry instructions, packages, adopted decisions, p
 review and verification guides, tooling, CI gates, fixtures, and UI conventions if applicable.
 Check how the host discovers scoped instructions and local skills. Identify the maintained sources
 of generated files. Don't inspect private session stores or global config.
+Discovery grants no live access. Confirm the target and permitted operations before any
+probe. Keep credentials and sensitive payloads out of artifacts.
+
+For application setup, ask how a fresh agent could perform one real operation, see its
+effects and explain a failure without the author's terminal. Skip harness work for
+unrelated setup. Read only the guide for the decision at hand:
+
+- [Agent harness](references/agent-harness.md) — assess gaps or choose between existing
+  tools, instructions, a driver and a product change.
+- [Runtime feedback](references/runtime-feedback.md) — connect actions to live processes,
+  browser events, logs and resulting state.
+- [Environment isolation](references/environment-isolation.md) — support concurrent
+  worktrees or runs without interference or resource exhaustion.
+- [Operational access](references/operational-access.md) — establish which deployment
+  and telemetry evidence an agent or operator can obtain in each environment.
 
 Return a short inventory: **area → existing owner → what works → missing protection**. Distinguish
 observed habits, intended policy, transitional code and debt. A second implementation may be a
@@ -42,11 +57,15 @@ Present what to keep, link, update, create and leave out. For each new guard, us
 Stop before writes until the scope is approved. Call out new dependencies, CI or permission changes
 and local skill registration for explicit approval. A setup request alone does not authorize
 enabling services, scheduling jobs, changing user configuration or publishing.
+Propose changes to product interfaces, access or infrastructure separately unless
+explicitly in scope.
 
 ## 3. Build the approved path
 
 Apply only approved items. Edit maintained sources, not generated outputs. Preserve unrelated
 edits and existing equivalents. Keep one authority per decision.
+For an approved harness, implement the missing step in the project's toolchain.
+Prefer extending a supported command over adding a parallel entry point.
 
 1. Route agents from the existing entry point to applicable decisions **before** implementation.
    Record review-specific risks and exceptions, not a copy of the universal review procedure.
@@ -66,6 +85,9 @@ edits and existing equivalents. Keep one authority per decision.
 - Run the documented entry points from the stated starting state. Inspect results and artifact
   paths. Exercise each new guard on an invalid case and a valid neighbor in a safe fixture.
   Show that the failing case failed for the intended reason and the runner propagated the failure.
+- For a harness, actually perform the operation on the intended build, observe its result,
+  exercise a safe failure where relevant and clean up only resources owned by the run.
+  Check what the next agent receives, not just what exists on this machine.
 - Walk a representative change and an unrelated one from the contributor's entry point. Check
   that applicable rules are discoverable and irrelevant procedures can be skipped. This checks
   routing, not whether every model will follow it.

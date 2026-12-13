@@ -63,6 +63,10 @@ For each task:
 6. Give exact verification commands or scenarios, expected results and inspectable evidence.
    Derive them from the spec and consumers, not a preferred implementation. Consult the
    oracle or evidence guide in `vv-verification` if installed and the choice is unclear.
+   For runtime checks, trace how the executor will reach the intended build, prepare
+   state and observe the effect. Identify shared resources that require isolation or
+   sequencing. If a necessary capability is missing, plan it only within approved
+   scope; otherwise flag the prerequisite and the check it blocks.
 
 For example, to check that reads refresh eviction priority, fill a two-entry cache with A
 and B, read A, then insert C. A must remain and B must be absent. Don't require a particular
