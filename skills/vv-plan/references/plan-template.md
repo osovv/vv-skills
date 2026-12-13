@@ -21,16 +21,17 @@ Use the ID and name from the spec. Describe the component's purpose, contract, a
 
 ## Wave 1: Goal
 
-Describe the outcome of this wave. Identify what gets accepted together and its starting
-point relative to dependencies. Repeat the task section as needed.
+Describe the outcome of this wave. State whether to accept each task separately or the
+wave as a whole, and which dependencies must be complete at the start of each unit.
+Repeat the task section as needed.
 
 ### T-001: Task title
 
 - **Status:** pending
 - **File:** `path/to/file`
 - **Depends on:** None
-- **Write scope:** Only for tasks with a file limit: list all permitted paths including
-  the primary file. Otherwise omit this field.
+- **Write scope:** If edits are restricted to specific files, list every allowed path,
+  including the primary file. Otherwise omit this field.
 
 #### Contract
 

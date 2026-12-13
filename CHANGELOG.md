@@ -2,11 +2,16 @@
 
 ## Unreleased
 
-- `vv-plan` and `vv-execute` distinguish expected paths from binding write limits.
-  An authorized edit can differ from a forecast without reopening the plan.
-- `vv-verification` distinguishes reproducing a specific race from establishing a
-  guarantee across schedules. A simple boundary check no longer calls for a formal
-  methods guide just because the rule involves money.
+- `vv-plan` lists the files the agent expects to change separately from the files
+  it may edit. If the plan missed a test file, `vv-execute` can update it and
+  report the change when it already has permission. If permission is unclear,
+  the agent stops and asks.
+- `vv-verification` uses the requirement to decide what a test should expect.
+  If a new fare starts at noon but the code still charges the old fare at 12:00,
+  the test should catch the bug, not preserve it.
+- When two updates can overwrite each other, `vv-verification` explains how to
+  reproduce the lost update and why passing that test doesn't prove that every
+  possible order of operations is safe.
 - Install the OpenCode V2 plugin from GitHub with `opencode plugin add github:osovv/vv-skills#main`.
   OpenCode tracks the branch and can update just this plugin on demand.
 - Install the full plugin directly from GitHub in Claude Code, Codex, GitHub Copilot CLI

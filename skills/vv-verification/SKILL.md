@@ -16,9 +16,9 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
 
 ## Design the check
 
-1. Separate the required behavior from what the implementation does today. When a
-   stated rule and an observed result differ, use the rule as the expectation and the
-   observation as a possible failure. If requirements conflict, ask before choosing.
+1. If the code behaves differently from the stated rule, use the rule to set the
+   expected result. Treat the observed difference as a possible defect. If requirements
+   conflict, ask before choosing.
    If a test contradicts the spec, surface the conflict and stop before changing either.
 2. Derive each expected result (oracle) from the contract, an independent fixture,
    property, invariant or external observation. Separate required outcomes from suggested
@@ -34,7 +34,7 @@ repository's actual runner, fixtures and CI. A missing map isn't permission to b
 4. Give a known failure and a valid control **under the same rule**. For a threshold,
    give expected results below, at and above it.
 
-## Choose depth by the claim
+## Decide what the check needs to establish
 
 For retries, exercise competing attempts at the real boundary. Write the acceptance
 predicate first. For each promised property, give one allowed observation and one that
@@ -46,21 +46,21 @@ pass, 2 fails. Reuse this predicate in the integration test. Only a separate req
 can rule out zero or constrain a field in the replies. Keep implementation suggestions
 outside the assertions.
 
-For concurrency, decide which question the user asked **before** proposing a test:
+Before proposing a concurrency test, identify which question the user needs answered:
 
-- **Safety across orderings or reachable states:** read [formal methods](references/formal.md)
-  first, even if the user gives a specific schedule. Identify the legal steps and what
-  each step actually does. Don't assume a particular implementation must fail.
-  Map the invariant to code and state the limits of the argument.
-- **Reproduce one failure:** force the reported order at the real boundary and inspect
-  the settled result. Starting two requests together doesn't guarantee overlap.
-  A passing schedule doesn't establish safety under other orderings.
+- **Can the rule ever be violated?** Read [formal methods](references/formal.md) first,
+  even if the user gives one example. Identify the possible steps, what each does and
+   which orders are allowed. Show how the rule maps to code and what the analysis
+  leaves unverified. Don't assume a particular implementation must fail.
+- **Can we reproduce this failure?** Force the reported order of operations in the
+  affected system and inspect the result after the operations finish. Starting two
+  requests together doesn't guarantee overlap. Passing this test covers only that order.
 
-Use the same formal guide for other state-space claims or material risks that examples
-can't resolve.
+Also read the guide for other claims about all reachable states or when examples
+alone leave a material risk unresolved.
 
-For a straightforward rule, stop when the check distinguishes the defect from valid
-behavior. Open the following only for unresolved decisions.
+If a simple check distinguishes the defect from valid behavior, no further guide
+is needed. Open the following only for unresolved decisions.
 
 - Setting up a project runner and `VERIFICATION.md` → [stack setup](references/create-your-verification-stack.md).
 - No obvious independent expectation → [oracle selection](references/oracles.md).
@@ -70,9 +70,8 @@ behavior. Open the following only for unresolved decisions.
 
 ## Execute and report
 
-Before reporting, apply the same predicate to every control. Remove extra assertions
-that reject valid outcomes. A simpler scenario can't replace a control under the
-original conditions.
+Apply the same pass condition to every control. Remove assertions that reject valid
+outcomes. A simpler scenario can't replace a control under the original conditions.
 
 For authorized work, run the checks and controls in a suitable environment. Reproduce
 a defect before a fix and rerun the same check afterwards without weakening it. Turn model

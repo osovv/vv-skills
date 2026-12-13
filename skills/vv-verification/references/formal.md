@@ -1,19 +1,18 @@
 # Formal Verification
 
-Start with the claim and the assumptions that make it true. Proving a property of a
-model doesn't establish that the implementation follows its transition rules.
+State the property you want to check and the assumptions it depends on. A proof about
+the model doesn't establish that the implementation follows the same rules.
 
-## Choose the scope of the argument
+## Decide which states to check
 
-For a small finite problem, enumerate the legal transitions directly. Preserve ordering
-constraints within each participant and justify which steps are atomic. Compare the
-result with the invariant at every point where it must hold, not just at termination.
+For a small, finite set of operations, enumerate the possible orders. Preserve the
+order each participant must follow and justify which steps you treat as atomic.
+Check the invariant at every point where it must hold, not just at the end.
 
-For repeated operations, distinguish a bounded search from a proof. State what was
-bounded and why. A counterexample within the bound can refute the claim; no violation
-within it says nothing about longer traces unless you justify completeness. Consider
-an inductive argument: the initial state satisfies the invariant and every legal
-transition preserves it.
+If operations can repeat, state where you stopped the search and why. One counterexample
+can disprove the claim. Finding none up to a limit doesn't rule out a failure later
+unless you show that the search covered every relevant case. For a proof by induction,
+show that the invariant holds initially and that every allowed transition preserves it.
 
 Keep a concrete test at the implementation boundary. Check that the modeled operations,
 failure modes and atomicity assumptions match what the real system can do.

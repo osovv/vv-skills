@@ -59,17 +59,18 @@ Verify that dependencies are complete before starting. Check project and package
 rules (`REVIEW.md` or equivalent) and the verification map if present. Follow cross-cutting
 invariants to affected consumers. Don't assign earlier work or unrelated dirty files to this unit.
 
-Honor agreed limits regardless of wording or plan age. A missing **Write scope** grants
-nothing. If only a forecast was off and the user's authorization, project rules and task
-boundaries clearly permit the edit, proceed in the agreed mode and report the deviation.
-Don't rewrite the plan. If authority is unclear or the edit would cross a limit or change
-an agreed decision, stop before editing, even in a listed file.
+Honor agreed limits even if an older plan has no **Write scope** field. Its absence
+doesn't grant permission. If permission is unclear, the edit exceeds a limit or it
+would change an agreed decision, stop before editing, even for a file the plan lists.
+
+If the plan missed a file but the work is otherwise unchanged, check the user's
+authorization, project rules and task boundaries. If all three clearly allow the edit,
+continue in the agreed mode and report what changed and why. Don't rewrite the plan.
 
 Before adding a helper, component, type, query or dependency, search by behavior and
-consumer. Reuse a compatible owner or explain the mismatch. When adding an example
-or call site, show the supported operation
-the next caller should copy. Don't expand the task to clean up old examples. Pass the
-chosen path and its limits to any worker.
+consumer. Reuse a compatible implementation or explain why it doesn't fit. In new
+examples and call sites, use the API the next contributor should copy for that task.
+Leave unrelated examples alone. Tell any worker which API to use and when it applies.
 
 Where the contract leaves implementation open, start with a direct procedure in the project's
 idiom. Keep private working data local. Add a boundary only for a concrete responsibility or

@@ -35,9 +35,9 @@ description: Use after approval of a VV spec to write a Markdown implementation 
 - For each affected component, reuse its ID and name from the spec, for example
   `### C-01: Cache store`. Describe its purpose, contract, and dependencies by component ID.
   Do not invent components the spec does not define.
-- Before defining tasks, list every file expected to change by exact project-relative path,
-  role and action: **Create**, **Modify**, or **Test**. This forecast neither grants nor
-  restricts permission. Record binding limits on the tasks they govern.
+- Before defining tasks, list the files you expect to change. Give each file's exact
+  project-relative path, role and action: **Create**, **Modify**, or **Test**. This list
+  describes the work, not permission to edit. Put any file restrictions in the task.
 
 ## Write the tasks
 
