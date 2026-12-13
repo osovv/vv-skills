@@ -35,8 +35,8 @@ owns policy. Start read-only. A named topic narrows the pass; no previous report
    gap and continue with Git and repository evidence. Link episodes to decisions: was an
    unread guide relevant? Did a reread follow an edit? Don't infer intent or success from counts.
    Look for repeated operations behind ad hoc scripts, requests for manual help and
-   failed runs. For those patterns read [Harness friction](references/harness-friction.md)
-   before recommending tools or instructions. Skip it for isolated wording fixes.
+   failed runs. For those patterns use the [Harness friction guide](#references)
+   before recommending tools or instructions.
    Recurring `.vv/findings/` can suggest missing guards, confusing APIs or stale examples.
    Don't copy the backlog, edit findings or promote a workaround to policy.
 4. Present the [decision ledger](#output). For an audit-only request, stop here.
@@ -80,6 +80,8 @@ Pick by the decision, not by the full list of files in the repo:
 
 - [Standing instructions](references/agents-md.md) — what belongs inline or behind a scoped pointer?
 - [Repository docs](references/repository-docs.md) — who needs this guide or decision record, and what should it cover?
+- [Harness friction](references/harness-friction.md) — does repeated work reveal a missing
+  capability or an existing tool that's hard to find? Skip for isolated wording fixes.
 - [Experiment](references/eval.md) — only when static evidence can't settle a model behavior question.
 
 ## Completion

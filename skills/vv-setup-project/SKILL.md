@@ -22,16 +22,17 @@ probe. Keep credentials and sensitive payloads out of artifacts.
 
 For application setup, ask how a fresh agent could perform one real operation, see its
 effects and explain a failure without the author's terminal. Skip harness work for
-unrelated setup. Read only the guide for the decision at hand:
+unrelated setup. Start with the most specific match. Open another guide only if a
+separate question remains:
 
-- [Agent harness](references/agent-harness.md) — assess gaps or choose between existing
-  tools, instructions, a driver and a product change.
+- [Environment isolation](references/environment-isolation.md) — run multiple checkouts
+  or tasks side by side without interference or resource exhaustion.
 - [Runtime feedback](references/runtime-feedback.md) — connect actions to live processes,
   browser events, logs and resulting state.
-- [Environment isolation](references/environment-isolation.md) — support concurrent
-  worktrees or runs without interference or resource exhaustion.
 - [Operational access](references/operational-access.md) — establish which deployment
   and telemetry evidence an agent or operator can obtain in each environment.
+- [Agent harness](references/agent-harness.md) — when the missing capability is unclear
+  or you need to choose between existing tools, instructions, a driver and a product change.
 
 Return a short inventory: **area → existing owner → what works → missing protection**. Distinguish
 observed habits, intended policy, transitional code and debt. A second implementation may be a
