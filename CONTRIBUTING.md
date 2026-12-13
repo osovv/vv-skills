@@ -74,20 +74,41 @@ updates a reference with the server running. It needs npm access but no model.
 
 ## Before recommending a merge
 
-Match the evidence to the change. For a documentation correction, cite the command or
-link you checked. For a behavior change, answer these questions in the PR:
+Run the [local checks](#local-checks). In the PR, explain what should change for
+the user, what must stay the same and which revision you checked. If you changed
+a command, link, package or fixture, try it and report the result.
 
-- What did the agent get wrong? What should change, and which permissions, approval
-  steps and other requirements must stay intact?
-- Which commit or content hash did you test? Give the client, model, prompt, expected
-  result and observed result. Distinguish installation, explicit skill use and discovery.
-- What did the first answer, tool trace and resulting artifact show? Report repairs
-  separately. Check for unintended side effects, new obligations and regressions.
-- How did the loaded instructions and tool calls change on comparable tasks? Explain
-  significant differences. Don't generalize from one run.
+### Do I need to run an agent?
 
-Name skipped checks and remaining risks. If an input changes, recheck the affected cases.
-Don't recommend merging while a required boundary is violated or required evidence is missing.
+For a low-risk clarification or design preference, you can often check the wording
+without running a model. Take the cases you chose before editing. For each one,
+show what the old and new instructions ask the agent to do. Say explicitly that
+you haven't tested how an agent responds.
+
+Run an agent if you introduce a workflow or materially change how the agent makes
+a decision. Always test changes to permissions, handling of protected data, required
+approvals or irreversible actions. Even a one-line edit can change when an agent
+must stop. Use a safe fixture and test the boundary. For example, if the user
+asks for advice only, check that the agent didn't try to edit a file. Inspect
+attempted tool calls, including any the client blocked.
+
+If you claim an improvement, compare both versions on the same tasks. This applies
+to skill selection, task results, performance on unfamiliar tasks and resource use.
+Report regressions and costs alongside gains. One comparison can reveal a problem
+but can't tell you how often it occurs.
+
+### What should I report?
+
+For each trial, give the client, model, prompt and expected result. Describe the
+first reply, the tools the agent used and what it produced. Report any subsequent
+repairs separately. Installing a skill doesn't show that an agent used it. Asking
+for it by name doesn't show that the agent would have chosen it. Keep private
+inputs out of the PR.
+
+List skipped checks and remaining risks. Recheck affected cases after changes.
+Don't recommend merging if a required check is missing, a required trial has no
+agreed budget or the change violates a required boundary. The [release checks](#cut-a-release)
+still apply separately.
 
 ## Versioning
 

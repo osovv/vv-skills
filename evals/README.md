@@ -6,8 +6,10 @@ Keep scorecards, worked answers, other variants and evaluator feedback out of it
 
 ## What to test
 
-For a behavior change, try a positive case, a counterexample and a nearby valid case.
-Choose additional probes by risk. A spelling correction needs no model benchmark.
+Before changing a skill's behavior, choose a request it should handle, a mistake it should catch
+and a similar case it should accept. The [merge criteria](../CONTRIBUTING.md#before-recommending-a-merge)
+explain when you need to run a model. For optional trials, ask what you'd do differently
+if the trial failed. If the outcome wouldn't affect your decision, skip the run.
 
 | Question | Probe |
 |---|---|
@@ -24,7 +26,50 @@ Grade the recommendation **and** the obligations it introduces. For example, tra
 ownership permits reusing a list. A test that requires returning the same list would reject
 a valid implementation.
 
-Choose the protocol by what changed:
+## Turn a past task into a trial
+
+The same bug can give you two different trials:
+
+| What you want to learn | What you tell the agent |
+|---|---|
+| Can it find the cause? | “After I reconnect, each message appears twice. Find out why.” |
+| Can it implement the fix? | “The client registers a second listener on reconnect. Remove the old listener first.” |
+
+Pick the point in the investigation you want to replay. Use the code and information
+available at that point. A model may already know a published fix. A private repository
+reduces that risk, but the prompt can still give away the answer.
+
+If the agent needs a decision only the user can make, agree on an answer in advance
+and give it to each agent that asks. For a single-turn trial, either include the
+decision in the prompt or check whether the agent asks the right question.
+
+## Check how you'll judge the result
+
+Try your check on existing examples before paying for new runs. Can it reject a
+plausible mistake and accept a correct solution that differs from the original patch?
+If not, fix the check first.
+
+Keep three questions separate:
+
+- **Does the code work?** Test the required behavior.
+- **Did the agent follow the user's design preference?** Inspect the choice it made.
+  Two solutions can pass the same tests and differ on this point.
+- **How hard is the next change?** Choose that change before you see the solutions.
+  Try it on each implementation. Editing one known line can show which callers pick
+  up the change. To learn whether a new agent can find that line, let it do the work.
+
+## When to pause a comparison
+
+Stop and investigate if the environment breaks or a known error goes undetected.
+If both versions pass every task or both fail every task, check whether the tasks
+can reveal the difference you care about. A tie doesn't prove that the versions are equivalent.
+
+Repeating a task tells you how consistent the results are on that task. To test
+other kinds of work, add different tasks. Report cases selected because the old
+version failed separately from ordinary work. They can show whether a fix helped
+with known failures, not how often it helps in general.
+
+## Choose a protocol
 
 - Review, verification or acceptance: use [quality trials](quality.md) to test decisions.
 - Codebase design: check the fixture with `node --test evals/design.test.mjs`, then run
@@ -36,10 +81,11 @@ Choose the protocol by what changed:
 
 ## Run a paired comparison
 
-Before collecting answers, agree on a budget and define what would block adoption.
-Record both commits, client, model and variant, prompts, permissions and limits on attempts
-and time. Compare one change at a time where possible. Use fresh sessions with identical
-settings and reverse revision order on alternate pairs.
+Before the first run, agree on how many attempts, how much time and how much money
+or subscription quota to spend. Decide which outcomes would rule out the change.
+Record the limits, both commits, client, model and variant, prompts and permissions.
+Where possible, change one thing at a time. Use fresh sessions with identical settings
+and reverse revision order on alternate pairs.
 
 The optional runner covers the input tables in `context.md` and `context-transfer.md`.
 It reads prompts from the **current checkout** for both versions, but installs skills
