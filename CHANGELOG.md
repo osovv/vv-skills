@@ -39,10 +39,10 @@
   verification example from [PR #8](https://github.com/osovv/vv-skills/pull/8).
 - `vv-accept` now describes the request to decide whether a change meets its requirements.
   The acceptance criteria and permissions are unchanged.
-- `vv-pr` prepares pull request titles and descriptions with consistent headings for
-  review notes, implementation, evidence and the consequences of merging. It asks
-  for examples of visible results in Demonstration and a diagram, table or focused
-  comparison when reviewers need to trace how the parts fit together.
+- `vv-pr` starts each pull request description with an illustrated summary.
+  For larger changes it shows each mechanism separately, using structural diffs,
+  timelines, calculations and worked examples. User-facing results can appear
+  alongside the explanation or in a dedicated walkthrough.
 - Short answers, visual explanations and delivery reports no longer call for a full
   editorial or UI audit. The UI style catalog is for explicit AI-slop audits.
 - Verification, project guidance and writing skills now route to guides by the decision

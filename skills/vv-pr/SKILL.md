@@ -1,13 +1,15 @@
 ---
 name: vv-pr
-description: Write or update a pull request title and description, including GitLab merge requests. Use whenever preparing a PR for review, also as part of a larger task. Not a code review or acceptance decision.
+description: Write or update a pull request title and illustrated description. Use whenever preparing a PR for review, also as part of a larger task. Not a code review or acceptance decision.
 ---
 
-# Describe a change for review
+# Explain a change for review
 
 Write for someone who understands the project but wasn't present during implementation.
-The diff shows what changed in each file. Explain what the reviewer would otherwise
-have to reconstruct across files, commits, tickets and test results.
+Show the change at the scale at which it was made. Start with the whole, then
+zoom into the mechanisms, decisions and examples a reviewer would otherwise
+have to reconstruct across files. Keep prose brief. Spend space on illustrations
+and explanations.
 
 For a draft in chat, return text only. Don't create files, even temporarily.
 Publishing, committing and pushing follow the permissions of the enclosing task.
@@ -16,8 +18,13 @@ Publishing, committing and pushing follow the permissions of the enclosing task.
 
 Use the supplied material for a self-contained request. For repository work, read the
 task, the full diff against the actual target branch and enough surrounding code to
-understand the affected behavior. For a stacked change, distinguish what this PR
-introduces from what it inherits.
+understand both designs. Read relevant design decisions and verification results.
+For a stacked change, distinguish what this PR introduces from what it inherits.
+
+Before drafting, identify the main change and each independent responsibility,
+contract or execution path that moved, appeared or disappeared. Separate them
+from their consequences. One correctly wrapped line can demonstrate a fix
+without explaining a rewrite of the entire layout system.
 
 Describe the net result at the revision under review. When updating a PR, replace
 obsolete explanations and results rather than appending a history of attempts.
@@ -27,26 +34,33 @@ When preparing a PR alongside implementation, keep representative results from
 authorized checks before the old behavior or temporary setup disappears. Capture
 and publish only what permissions allow. Redact private data and mark omissions.
 
-## Structure the description
+## Description template
 
 Name the main effect in the title. Follow the project's naming conventions and
 terminology. Put relevant ticket, design and dependency links above the first section.
 
-Use the following `##` headings in order. Skip Demonstration if users see no change
-and Review notes if empty. Translate headings consistently into the project's language.
-An existing project template takes precedence.
+Use the following `##` headings in order. Translate them consistently into the
+project's language. An existing project template takes precedence.
 
-### Why
+### Summary
 
-Explain the problem and how the change addresses it in one or two sentences.
-Give enough context to understand the decision without opening the ticket.
-Save the inventory of affected cases for the sections below.
+Explain the problem and the resulting change in one or two sentences. Follow
+immediately with a visual that captures the central idea:
+
+- Replacement or refactor: compare the previous and resulting structures.
+- New capability: show it in use.
+- Fix: show where the same scenario takes a different turn.
+- Broad change: map the major parts and how they fit together.
+
+Choose the view that explains the title, even when a different result is easier
+to capture. A reviewer who stops here should understand the scope of the PR.
 
 ### Demonstration
 
-Show what users get before explaining the internals. Lead with the most revealing
-scenario. For distinct capabilities, give each a short example named for the task
-it solves. Group variants with the same effect instead of replaying the test suite.
+Show each distinct user-facing capability in action. Use this section when
+the results need their own walkthrough. Otherwise show them in Summary or
+alongside the relevant mechanism and omit this heading. Skip it for internal
+changes. Name examples for the tasks they solve and group equivalent variants.
 
 - CLI: pair each invocation with the relevant lines of actual output in a fenced block.
 - UI: a screenshot or short clip of the interaction and resulting state.
@@ -61,32 +75,24 @@ Never invent observations. Label illustrations and keep them separate from evide
 
 ### Review notes
 
-Call out what deserves particular attention: a decision that might look accidental,
-a compatibility constraint, a deliberate omission or an assumption shared across
-components. Explain why it matters.
+Use short bullets for decisions that might look accidental, compatibility
+constraints, deliberate omissions or assumptions shared across components.
+Explain why each matters. Omit this section if empty.
 
 ### How it works
 
-Identify the relationship a reviewer would otherwise have to reconstruct.
-For changes spanning several components, steps or cases, include a compact visual
-explanation, even for an internal change. A component list or a table of command
-summaries still leaves the connections implicit.
+Give each substantial mechanism its own explanation, including internal changes.
+Use descriptive `###` headings. Introduce each view with the point it illustrates,
+show the relationship directly, then explain any consequence the reader might miss.
 
-- Branches: align conditions and outcomes in a decision table.
-- Timing: trace calls, state transitions or competing operations on a timeline.
-- Ownership: draw dependencies or show a focused structural diff.
-- Interfaces: show the relevant contract next to the consumer that relies on it.
+For example, after a map of a new layout system, trace a paragraph from text
+to pixels, compare the line-breaking rules on a narrow page and show which
+measurements survive a resize. A list of components or a single screenshot
+leaves those questions unanswered.
 
-Introduce the view with the point it illustrates. For example, to explain why
-a failed upload no longer leaves a broken link, show when the link becomes visible:
-
-```diff
-- publish link → upload fails → link points to missing file
-+ upload fails → stop         → no link published
-```
-
-If Demonstration already shows the relationship, refer to it and explain only
-what's missing. For a single obvious change, a sentence may suffice.
+Order the views by how the system works. Use as many as the change needs.
+If an earlier illustration already answers a question, build on it rather
+than repeating it. For a small fix fully shown in Summary, a sentence may suffice.
 
 ### Evidence
 
@@ -107,8 +113,9 @@ and secondary experiments behind accessible links or collapsible sections.
 
 ### Merge danger
 
-Always address reversibility and blast radius. Who or what could be affected if
-the change goes wrong? Would reverting the code restore the previous behavior?
+**Door:** Would reverting the code restore the previous behavior?
+
+**Blast radius:** Who or what could be affected if the change goes wrong?
 
 Identify when a two-way door becomes one-way. A deployment might be reversible
 until the first write in a format older versions can't read. Name any required
@@ -116,13 +123,110 @@ rollout order or recovery steps.
 
 For a routine change, a single sentence explaining why it's easy to undo is enough.
 
+## Visual language
+
+These are illustrative sketches, not facts for the PR. Use names and relationships
+from the actual change. Keep the structure that explains the decision and omit
+incidental plumbing. Mark simplified sketches as such.
+
+Use focused `diff` blocks when an existing shape changes. Retain the unchanged
+context that makes the change visible. Show the complete resulting shape when
+most of it is new or the reader needs something copyable.
+
+### Ownership: what moved, and what stayed local?
+
+```diff
+- Screen → measure → wrap → draw pixels
+- Print  → measure → wrap → draw on paper
++ Layout → measure → wrap → lines
++ Screen → Layout → draw pixels
++ Print  → Layout → draw on paper
+```
+
+For module boundaries, annotate a shallow file tree with responsibilities.
+For UI state, show the relevant component tree:
+
+```diff
+ <Gallery>
++  selectedColor
+   <Palette>
+-    selectedColor
+   <Preview>
+-    selectedColor
++  <ColorLabel>
+```
+
+### Algorithm: where does the outcome change?
+
+A word that fits exactly stays on the current line.
+
+```diff
+ place(word)
+-  if widthAfterAdding(word) >= limit
++  if widthAfterAdding(word) > limit
+     startNewLine()
+   append(word)
+```
+
+### Execution: which operation happens first?
+
+For one actor, trace the calls and side effects. For competing actors, align
+their timelines and mark the point where behavior diverges.
+
+```text
+Search for "a"                Search for "ab"
+start request 1
+                              start request 2
+                              display results for "ab"
+request 1 finishes last
+  ├─ before → replace "ab" results with "a" results
+  └─ after  → ignore request 1; keep "ab" results
+```
+
+### Recovery: which transitions are possible?
+
+```text
+Playing ── pause ─────────→ Paused ── play → Playing
+        └─ buffer empty ──→ Buffering
+                              ├─ refilled → Playing
+                              └─ pause ───→ Paused
+```
+
+### Contract: what must the consumer do differently?
+
+Show the changed type or schema next to the code that relies on it.
+
+```diff
+- find(text, pattern) → index or −1
++ find(text, pattern) → { start, length } or none
+
+- if match != −1: highlight(match, 1)
++ if match != none: highlight(match.start, match.length)
+```
+
+### Quantities and decisions: what changes the answer?
+
+Align the arithmetic, then compare cases on both sides of the boundary.
+
+```text
+Page width                 640 px
+Left and right margins    − 64 px  (2 × 32)
+Usable line width          576 px
+```
+
+| Width after adding a word | Before: wrap at ≥ 576 px | After: wrap at > 576 px |
+|---|---|---|
+| 575 px | Keep | Keep |
+| 576 px | Wrap | Keep |
+| 577 px | Wrap | Wrap |
+
 ## Deliver
 
-Read the description without the conversation. Can a reviewer see what users get
-without checking out the branch or running anything? Can they trace the key
-relationship without piecing it together from paragraphs? Can they tell what changed,
-where to concentrate attention, what supports the change and what remains uncertain?
-Remove material that serves none of those purposes.
+Read the description without the conversation or diff. Does the opening show
+the main change? Can a reviewer trace each substantial mechanism and see what
+users get without running the branch? Replace buried comparisons, sequences
+and calculations with illustrations. Check that the reader knows where to
+focus, what supports the claims and what remains uncertain.
 
 Return the requested title and body. When asked to publish, confirm the published
 text and return its URL. If you can't confirm publication, say so.
