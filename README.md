@@ -1,22 +1,33 @@
 # VV Skills
 
-VV Skills is a collection of [Agent Skills](https://agentskills.io/) for Codex, Claude Code
-and other coding agents.
+[![Check skills](https://github.com/osovv/vv-skills/actions/workflows/check.yml/badge.svg)](https://github.com/osovv/vv-skills/actions/workflows/check.yml)
+[![skills.sh](https://img.shields.io/badge/skills.sh-vv--skills-161b22)](https://skills.sh/osovv/vv-skills)
+[![License: MIT](https://img.shields.io/badge/license-MIT-18745c)](LICENSE)
 
-Keep your project's engineering rules in the repository instead of repeating them in every
-prompt. The skills help your agent follow those rules, plan changes and show whether the
-finished work meets your requirements.
+**Define what good work looks like. Make your agent show the evidence.**
 
-## Set up your project
+VV Skills helps Codex, Claude Code, OpenCode and other [Agent Skills](https://agentskills.io/)
+clients follow your project's engineering rules, review changes and verify that the
+result meets your requirements.
 
-Run this in your repository and select [vv-setup-project](skills/vv-setup-project/SKILL.md)
-along with any other skills you want:
+Run this in your repository and select just the skills you need:
 
 ```sh
 npx skills add osovv/vv-skills
 ```
 
-Then ask your agent:
+## Where to start
+
+| I want to… | Start with |
+|---|---|
+| Record project rules instead of repeating them in every prompt | [vv-setup-project](skills/vv-setup-project/SKILL.md) |
+| Find regressions before merging a PR | [`vv-review`](#check-a-change) |
+| Check whether a feature actually works | [`vv-verify`](#check-a-change) |
+| Look for recurring defects across a subsystem | [`vv-audit`](#deep-review-and-audits) |
+| Plan and implement a larger change | [`vv-spec` → `vv-plan` → `vv-execute`](#design-and-build-a-change) |
+
+**Setup is optional.** You can review, verify, accept or audit work without a VV spec or plan.
+To set up project rules, ask your agent:
 
 ```text
 Use $vv-setup-project to document our code review rules and set up checks for this repo.
@@ -24,8 +35,6 @@ Use $vv-setup-project to document our code review rules and set up checks for th
 
 The agent inspects your code, tests and CI before proposing changes. Once you approve,
 it records the rules in your project docs and shows which failures the new checks catch.
-
-**Setup is optional.** You can review, verify, accept or audit work without a VV spec or plan.
 
 ## Design and build a change
 
@@ -48,6 +57,22 @@ For larger changes, you can work in three steps:
 
 A clean review means the reviewer found no blockers. If a required check is still missing,
 the task can pass review while `vv-accept` returns **inconclusive**.
+
+### Example: verifying a real fix
+
+In [PR #8](https://github.com/osovv/vv-skills/pull/8), this repository's trial
+reporter needed to reject comparisons between unrelated runs. A prompt for that change:
+
+```text
+Use $vv-verify to check that the reporter rejects a baseline for one task paired
+with a candidate for another. Does it print misleading totals before it fails?
+```
+
+The [regression test](evals/test_run.py) pairs `Caption-1-base` with `Caption-2-candidate`.
+Before the fix, the reporter printed totals and exited successfully. With the fix,
+it exits with code `1`, reports `Caption-1: incomplete trial pair; expected base and candidate`
+and writes nothing to standard output. Checking only the exit code would miss a report
+that printed totals before failing.
 
 ## Explain an idea or show what shipped
 

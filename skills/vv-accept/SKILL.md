@@ -1,6 +1,6 @@
 ---
 name: vv-accept
-description: As the controller, decide whether a specific delivery satisfies the original task, using review findings, mandatory gates and verification evidence. Use for acceptance, not a fresh audit or permission to fix or merge.
+description: Use when asked whether a specific change or deliverable meets the original requirements and can be accepted. Decide from review findings, required checks and verification evidence. Not a fresh review or audit, or permission to fix or merge.
 ---
 
 # Accept a delivery

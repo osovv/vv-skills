@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Choose skills by task in the README and on skills.sh. The README includes a worked
+  verification example from [PR #8](https://github.com/osovv/vv-skills/pull/8).
+- `vv-accept` now describes the request to decide whether a change meets its requirements.
+  The acceptance criteria and permissions are unchanged.
 - `vv-pr` prepares pull request titles and descriptions with consistent headings for
   review notes, implementation, evidence and the consequences of merging.
 - Short answers, visual explanations and delivery reports no longer call for a full
