@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## v0.2.0 — 2026-12-14
+
+The collection grows from 17 to 21 skills. The four additions are `vv-show-me`,
+`vv-dossier`, `vv-pr` and `vv-simplify`.
+
+### Upgrading from v0.1.0
+
+The Skills CLI updates only installed skills by default. To add **all** missing
+skills, including any you previously skipped, run
+`npx skills@1.10.1 update --project --source osovv/vv-skills --discover`.
+
+### What's changed
+
 - `vv-verification` combines static checks, automated tests and live acceptance
   with properties, models and runtime evidence. It favors integration tests over
   isolated tests of implementation details. `vv-execute` carries that preference
