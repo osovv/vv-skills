@@ -72,6 +72,7 @@ with known failures, not how often it helps in general.
 ## Choose a protocol
 
 - Engineering preferences and pushback: use the [design pilot and collection walkthroughs](engineering-taste.md).
+  To check what agents attribute to the author, use the [preference interviews](preference-interviews.md).
 
 - Review, verification or acceptance: use [quality trials](quality.md) to test decisions.
 - Codebase design: check the fixture with `node --test evals/design.test.mjs`, then run
