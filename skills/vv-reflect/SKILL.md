@@ -21,8 +21,8 @@ approval.
    label it as a hypothesis rather than turning it into standing guidance.
 3. Drop unsupported claims and duplicates. If nothing qualifies, say so and stop. Present
    one item per proposal in severity order using [Output](#output).
-4. Wait for explicit per-entry approve, edit, or reject instructions. Treat silence or general
-   agreement without clear approval as not yet approved for writing.
+4. Wait for a decision on each entry. Silence or general encouragement leaves it
+   **pending**, neither approved nor rejected. Don't write it or close it.
 5. Apply only approved entries, preserving local format, keeping writes idempotent, and never
    silently overwriting an existing entry or user-owned file.
 6. Report what was applied, deferred or skipped and why.
@@ -109,8 +109,8 @@ For approved fallback writes use a Markdown title and these sections:
 
 ## Completion
 
-Every reflected proposal is presented, and each one is approved and applied, rejected, or deferred
-with a stated reason.
+Report pending proposals as awaiting a decision. A proposal is settled only when
+approved and applied, rejected, or deferred with a stated reason.
 
 Stop when the proposal list has been handled; do not expand into unrelated improvements or a general
 repository audit. When blocked, report the missing evidence or decision, what was gathered, and the
