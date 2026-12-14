@@ -105,6 +105,26 @@ makes you look inside an apparently simple read or write.
 You need that understanding long before anyone calls your system
 “high scale.” It only takes two requests to have a race.
 
+Some of the most important things I've learned about software
+engineering came from outside computer science.
+
+Nassim Nicholas Taleb's *Incerto* has had an enormous influence on how
+I think about uncertainty, what I can learn from experience and how I
+make decisions. That influence extends well beyond software.
+
+One of the more uncomfortable lessons I took from *Fooled by Randomness*
+is how difficult it can be to tell a good decision from a fortunate
+outcome.
+
+I can start a project on Monday and have a working product in the hands
+of customers two weeks later. I can also spend the next six months
+regretting almost every engineering decision I made in those two weeks.
+At the end of the second week I have a very convincing demonstration
+of how well everything went.
+
+**I care at least as much about the cost of being wrong as I do about
+the benefits of being right.**
+
 ### The languages I admire and the one I choose
 
 I love how much Haskell can tell me about a computation before I read
@@ -157,7 +177,7 @@ ClickHouse, my first question is how much of that stack we could replace
 with Postgres. My second question is what we'd actually lose by doing so.
 
 Postgres is an extraordinarily capable piece of software. I'd much
-rather discover its limitations by running into them than spend years
+rather discover its limitations by running into them than spend months
 operating five different systems in anticipation of limitations we
 might never encounter.
 
@@ -389,6 +409,14 @@ that's already too late. The store committed to $80 when I started
 checkout. *That's* when we need to capture the price. When I click Buy,
 we record which offer I accepted.
 
+Notice the asymmetry. I'm free to walk away from the purchase. The
+store isn't free to walk away from the price it offered me.
+
+For ten minutes the store has effectively given me an option. One
+party has a choice and the other has an obligation. I'd like that
+distinction to survive the trip from the business agreement to the
+data model.
+
 I have no objection to building that offer by filling a mutable map in
 a loop. If nobody else can see the map yet, who am I protecting by
 copying it on every insert? What I object to is editing the cart and
@@ -528,6 +556,23 @@ the right map on day one.
 I can care intensely about the difference between an estimate and an
 offer on day one and still keep them in the same file. A distinction
 in the model doesn't require a package boundary.
+
+I have very little confidence in my ability to predict the architecture
+a product will need six months from now. These days I'm often surprised
+by what we need six weeks from now.
+
+What I can do is pay attention to the cost of being wrong.
+
+If I put two functions in the same file and later discover they belong
+in different modules, I move them. If I split the same functionality
+across independently deployed services and later discover that every
+meaningful operation requires coordinating both of them, I have a
+considerably more expensive problem.
+
+**Both decisions might be wrong. They are not equally expensive mistakes.**
+
+I'm told that coding agents make refactoring remarkably cheap. I agree.
+I'd still prefer to spend their time building something I need.
 
 ### Rails is a good product. I still dislike Active Record.
 
@@ -730,10 +775,33 @@ At some point we're doing more work to preserve the abstraction than
 we ever did writing the code it replaced.
 
 How was I supposed to know, looking at the first two hundred operations,
-what the next one would need? I wasn't. That's precisely why I'd rather
-repeat `authorize(...)` and `db.transaction(...)` than make every
-operation fit the same shape. Give me a good way to express permissions
-and a good transaction API. Let me decide how to put them together.
+what the next one would need? I wasn't.
+
+This reminds me of Taleb's Thanksgiving turkey.
+
+Every morning, a man comes to feed the turkey. Every day provides
+another observation supporting the turkey's belief that the man has
+its best interests at heart. By the Wednesday before Thanksgiving,
+the turkey has accumulated an extraordinary amount of evidence in
+favor of that hypothesis.
+
+Unfortunately for the turkey, tomorrow is Thanksgiving.
+
+Two hundred operations are excellent evidence that a particular pattern
+has been useful two hundred times. They aren't proof that the pattern
+describes a fundamental property of the business.
+
+There's an important distinction here. I have no objection to
+generalizing from experience. That's a significant part of what
+experience is good for. **What bothers me is making it unnecessarily
+expensive to discover that a generalization was wrong.**
+
+I'd much rather design software that accommodates requirements I failed
+to anticipate than become better at pretending I can anticipate them.
+
+That's why I'd happily repeat `authorize(...)` and `db.transaction(...)`.
+Give me a good way to express permissions and a good transaction API.
+Let me decide how to put them together.
 
 Notice how much general-purpose code I'm asking for here. I want the
 same transaction machinery to work for all two hundred and one
@@ -797,6 +865,24 @@ I have no plans to replace PostgreSQL with MySQL. I still want to run
 the offer acceptance procedure against a store I control. If all the
 repository buys me is a new name for every method on the query builder,
 I'd rather use the query builder.
+
+Optionality is one of the ideas from Taleb that I find myself using
+almost every day, in software and elsewhere.
+
+The distinction I care about is whether an abstraction creates options
+or takes them away. A payment provider interface gives me another way
+to run the application. An operation framework that dictates the shape
+of every business procedure can take hundreds of possibilities away
+from me.
+
+Both are abstractions. I have very different opinions about them.
+
+I'm quite willing to pay for an option I may never exercise. I don't
+need to know which particular combination of primitives I'll want next
+month to appreciate the freedom to combine them.
+
+**One of the things I'm buying when I invest in good primitives is the
+freedom to be surprised.**
 
 I love how ordinary a business operation can look in Ruby with
 [dry-rb](https://dry-rb.org/) and [Hanami](https://hanakai.org/learn/hanami/v2.2/app/container-and-components).
@@ -1133,6 +1219,34 @@ implementation reviewing the code they wrote, I've traded one
 full-time job for a much harder one. Even on a single project, the
 agents can produce more changes in a day than I can reasonably review.
 
+There's another consequence of that productivity that took me a while
+to appreciate. Time passes at a very different rate inside my projects
+these days.
+
+In a week, a project can go through an amount of change that would once
+have taken us six months. Sometimes a year. I still get seven nights to
+sleep on the decisions we make along the way.
+
+I used to have time to live with an interface before a dozen other parts
+of the application came to depend on it. I could change my mind over
+lunch, discuss it with a colleague the next morning and try something
+different on Thursday. Sometimes the requirements changed before we
+got around to building the thing at all.
+
+Today I can go to bed having approved a perfectly reasonable experiment
+and wake up to find that it's become an architectural decision.
+
+I haven't noticed the people asking us to build software responding to
+all this extra productivity by giving us more time to think. We're
+attempting considerably more ambitious things in considerably less time.
+
+**The project can live through six months of engineering decisions in
+a week. I can't.**
+
+That's one reason I'm so interested in designing an environment in
+which good engineering decisions don't depend on my being awake when
+they're made.
+
 There are already plenty of engineering problems I'd trust a good
 model to solve better than I could. If it can show me a better way
 to build the system, I'll happily throw out advice I've given in
@@ -1147,6 +1261,16 @@ I'm afraid of missing a deadline. I'm afraid of getting a production
 release wrong. The agents I work with today are afraid of neither.
 They can give me an excellent account of what could go wrong. I'm
 the one who has to answer for it if it does.
+
+This is where another of Taleb's ideas matters to me. Intelligence
+and skin in the game are two very different things. I can buy an
+extraordinary amount of the former for a few dollars. I haven't found
+a subscription plan for the latter.
+
+And I should be careful about how much credit I give myself here.
+If we charge somebody twice, it's their money that's missing from
+their account on Saturday morning. Depending on the circumstances,
+I may have considerably less skin in the game than they do.
 
 That's precisely why I want the agents involved in the decision.
 I want them to tell me whether they'd accept the change and whether
@@ -1227,8 +1351,9 @@ the whole argument.
 
 I can spend an hour explaining my engineering preferences to an agent.
 The next agent may never see a word of that conversation. But if the
-first one writes a hundred lines of code, those lines can keep teaching
-my preferences to other agents for years. Or teaching the exact opposite.
+first one writes a hundred lines of code, those lines can teach my
+preferences to dozens of other agents before the week is out. Or
+teach them the exact opposite.
 
 **The codebase itself is context.** Whoever accepts a change helps
 decide what that context will say. I want the agent accepting a pull
@@ -1244,10 +1369,10 @@ On a project I'd worked on for years, I'd probably have remembered
 the formatter. Even if I didn't, at the pace we worked I'd likely
 have come across it before writing my own. And if I missed it,
 somebody in review would probably ask, “Didn't we solve this for
-invoices last year?”
+invoices last Tuesday?”
 
 Now I can have one agent write the change and another review it
-without either of them having been around last year. I used to take
+without either of them having been around last Tuesday. I used to take
 for granted that **somebody in the room would remember**.
 
 I bring my engineering preferences to every project. **The agents and
@@ -1256,7 +1381,7 @@ an agent to look for an existing rounding rule. Only the project can
 tell it that receipts and invoices have to agree down to the cent,
 and why the accounting export must preserve the exact amount instead.
 
-I'd rather the agent find last year's solution in the first example
+I'd rather the agent find last Tuesday's solution in the first example
 it reads than have to rely on a reviewer to remember it.
 
 What I like about deep modules in *A Philosophy of Software Design*
@@ -1355,7 +1480,7 @@ I expect exactly the same response. And if the only objection to a
 perfectly good change is that I'd have written it differently, quoting
 this essay is a lousy reason to block it.
 
-### A self-sustaining improvement loop
+### An antifragile engineering process
 
 I can imagine a week in which we ship a hundred changes, every one
 of them correct, and by Friday the project is harder to work on than
@@ -1366,10 +1491,47 @@ week than spend it writing more elaborate specs for the next one.
 Where did we keep getting stuck? Which decisions did I have to make
 twice? What did we ship that we still have trouble verifying?
 
-This is where I especially want my own judgment involved. Sometimes
-we need a better interface. Sometimes we need a check that makes a
-mistake impossible to miss. Sometimes the code is fine and I've
-neglected to tell anyone what matters to the people using it.
+Antifragility is one of the most important ideas I've taken from Taleb.
+It has a great deal to do with how I organize my life, and increasingly
+with how I organize the work I do with agents.
+
+I don't particularly want my payment system to be antifragile. I want
+it to be boringly reliable. I'd like the engineering process that
+produces it to be antifragile.
+
+Suppose an agent introduces a bug because two functions with nearly
+identical names implement subtly different business rules.
+
+We can fix the bug. We can also add a regression test that catches the
+same mistake next time.
+
+But suppose we discover that the two functions should never have
+accepted interchangeable arguments in the first place. We change
+their signatures and now the compiler rejects the mistake. It rejects
+it in code we haven't written yet, too.
+
+**I'd much rather eliminate the possibility of a failure than become
+exceptionally good at detecting it.**
+
+I want every bug we find to leave the repository a little better than
+it was before we found it. Ideally, a whole family of mistakes becomes
+impossible, or at least considerably harder to make. Sometimes the most
+useful thing to come out of an investigation is a tool that makes the
+next investigation take five minutes instead of an afternoon.
+
+There's an obvious qualification. A production outage that bankrupts
+the company is a rather expensive way to improve your type system.
+The ability to benefit from mistakes depends on being able to survive
+them.
+
+That's one reason I care so much about isolated environments, inexpensive
+experiments, fast feedback and reversible changes. I'd like my agents to
+make a great many interesting mistakes under conditions where we can
+afford them. I'd much rather pay for those discoveries myself than have
+my customers finance my education.
+
+Some of the most valuable improvements have very little to do with the
+type system.
 
 The test for the slow checkout can protect us against that particular
 bug. The product decision behind it goes further: customers shouldn't
@@ -1378,6 +1540,9 @@ working on automatic retries can recognize that the same decision
 applies when the first attempt fails and the retry arrives too late.
 Nobody had to anticipate that particular failure to get the next
 purchase right.
+
+**If the tenth occurrence of a problem requires exactly the same human
+intervention as the first, the project hasn't learned anything.**
 
 That's the system I want to build with my agents. Day to day, we
 change the product. Week by week, we change how we work on it. Each
@@ -1419,10 +1584,10 @@ decisions from different agents working under the same constraints.
 I expect these choices to help agents make fewer mistakes, finish
 sooner and spend fewer tokens. That's my engineering judgment, not
 a result I've established. I don't claim my preferences are the best
-ones for everybody. Two solutions
-can pass every test and leave me with very different projects to work
-on for the next five years. I care which one I get even if the agent
-could have produced either one without my help.
+ones for everybody. Two solutions can pass every test on Friday and
+leave me with very different projects to work on by the end of the
+following month. I care which one I get even if the agent could have
+produced either one without my help.
 
 The four skills I care about most form a loop. `vv-codebase-design`
 influences the code the next agent will find. `vv-setup-project` makes
