@@ -7,8 +7,9 @@ description: Maintain project guidance after setup or drift. Check agent instruc
 
 Start read-only. The maintainer owns policy. A named topic narrows the pass; no previous
 report is required. Follow the next contributor's path from the words in a task to the
-first plausible example. If the example misleads, prefer fixing it to adding a warning
-elsewhere. Don't rewrite a requirement to match a bug.
+first plausible example. Check what it actually teaches before blaming it. Correct a
+misleading example at its source. Preserve the requirement, not the accident of how
+today's interface expresses it.
 
 ## Workflow
 
@@ -43,8 +44,12 @@ elsewhere. Don't rewrite a requirement to match a bug.
    Look for repeated operations behind ad hoc scripts, requests for manual help and
    failed runs. For those patterns use the [Harness friction guide](#references)
    before recommending tools or instructions.
-   Recurring `.vv/findings/` can suggest missing guards, confusing APIs or stale examples.
-   Don't copy the backlog, edit findings or promote a workaround to policy.
+   If people know the rule and still get it wrong, what does each caller have to
+   remember? Look for a way to make the mistake impossible at the owner. Propose
+   engineering work separately. Would it prevent a different instance of the same
+   mistake without excluding a legitimate use?
+   Treat `.vv/findings/` as leads, not proof of cause. Don't copy the backlog, edit
+   findings or promote a workaround to policy.
 4. Present the [decision ledger](#output). For an audit-only request, stop here.
 5. Ask only for decisions the evidence cannot settle. Apply the authorized batch under project
    rules, preserving unrelated work, without asking at each mechanical step.

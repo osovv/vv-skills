@@ -21,10 +21,12 @@ of generated files. Don't inspect private session stores or global config.
 Discovery grants no live access. Confirm the target and permitted operations before any
 probe. Keep credentials and sensitive payloads out of artifacts.
 
-For application setup, ask how a fresh agent could perform one real operation, see its
-effects and explain a failure without the author's terminal. Skip harness work for
-unrelated setup. Start with the most specific match. Open another guide only if a
-separate question remains:
+For application setup, imagine the maintainer's terminal is gone. Can a fresh agent
+perform one real operation, inspect the effects and explain a failure? When the result
+raises a new question, can the agent vary an input or inspect the interesting state
+before it disappears? A scripted demo alone answers only the questions its author asked.
+Skip harness work for unrelated setup. Start with the most specific match. Open another
+guide only if a separate question remains:
 
 - [Environment isolation](references/environment-isolation.md) — run multiple checkouts
   or tasks side by side without interference or resource exhaustion.

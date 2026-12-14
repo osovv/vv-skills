@@ -55,8 +55,13 @@ That question from *No Silver Bullet* and *Out of the Tar Pit* guides three choi
    opportunity**. Extend its owner for a shared invariant. Keep independently changing concepts
    separate even if their current implementations look identical.
 4. Compare the direct path (including doing nothing) with the closest viable alternative.
-   Simulate a real rule change. Which callers must now understand or coordinate more? Which
-   mistakes become impossible? If an abstraction hides no decision, compare the caller without it.
+   Suppose your assumption is wrong. Can one caller change its mind, or must every caller
+   migrate together? Count the commitments others will build on, not just the cost of a rewrite.
+
+An abstraction can earn its keep by hiding an obligation or opening up useful choices.
+Prefer primitives callers can combine over a framework that dictates how every operation
+must work. Try one operation that breaks the pattern. Can you still express it directly?
+Enforce a common shape when the variation itself would violate a contract.
 
 ## Go deeper only at the relevant decision
 

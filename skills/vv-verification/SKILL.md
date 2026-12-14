@@ -77,8 +77,14 @@ ways the composition can fail. Don't replay a covered matrix unless the parent c
 fail differently across those cases. Could you replace the internals without editing
 the scenario? Assert only what the consumer can rely on.
 
-Challenge a shortcut that could pass without doing the work. Use an independent
-observation or fresh case; writing the test first doesn't make it independent.
+When a bug escapes, ask what else can go wrong for the same reason. Could one change
+at the owner rule out the whole family? Prefer that to a growing list of examples.
+Try a different instance of the mistake and a nearby legal case. Propose changes outside
+the assignment separately.
+
+Challenge a shortcut that could pass without doing the work. A test double can record
+an interaction; it can't tell you what the interaction **should** have been. Use an
+independent expectation. Writing the test first doesn't make it independent.
 
 ## Retries and concurrency
 
