@@ -92,3 +92,6 @@ and display wording with a documented job status on the second. Both revised
 examples still resembled the local/public contrast in the skill. Asking directly
 made the idea easier to elicit; the extra example has weak evidence of transfer.
 Neither comparison separates prompt effects from run-to-run variation.
+
+For decisions about delegation, review and approval, see the
+[engineering judgment interviews](judgment-interviews.md).

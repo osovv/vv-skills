@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Specification interviews leave reversible local choices to the agent. A user can
+  explicitly let the executor choose whether to delegate implementation. Permission
+  to review alone doesn't extend to implementation. Unanswered reflection proposals
+  stay pending.
 - VV now states the [engineering preferences](ENGINEERING_PHILOSOPHY.md) behind
   the collection. Design advice favors direct procedures and visible data access.
   Agents should challenge costly proposals without treating preferences as project rules.
