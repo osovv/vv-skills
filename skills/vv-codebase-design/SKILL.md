@@ -58,6 +58,10 @@ That question from *No Silver Bullet* and *Out of the Tar Pit* guides three choi
    Suppose your assumption is wrong. Can one caller change its mind, or must every caller
    migrate together? Count the commitments others will build on, not just the cost of a rewrite.
 
+For example, guessing the wrong sort order for a local view costs a small edit.
+Promise that order to API clients and changing it may mean supporting two versions.
+If clients need the guarantee, make it explicit. Otherwise keep the choice local.
+
 An abstraction can earn its keep by hiding an obligation or opening up useful choices.
 Prefer primitives callers can combine over a framework that dictates how every operation
 must work. Try one operation that breaks the pattern. Can you still express it directly?
