@@ -1351,7 +1351,7 @@ the whole argument.
 
 I can spend an hour explaining my engineering preferences to an agent.
 The next agent may never see a word of that conversation. But if the
-first one writes a hundred lines of code, those lines can teach my
+first one writes a thousand lines of code, those lines can teach my
 preferences to dozens of other agents before the week is out. Or
 teach them the exact opposite.
 
