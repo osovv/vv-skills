@@ -32,8 +32,10 @@ approval.
 - Keep private inputs and transcripts out of proposals and files. Do not add automation or modify
   runtime behavior.
 - Before proposing another reminder, ask what would make it unnecessary. A clearer API,
-  working example or automated check may belong in separate engineering work. For a
-  guidance fix, replace stale advice rather than layering exceptions over it.
+  working example or automated check may belong in separate engineering work. If the
+  project already prevents the mistake, skip the reminder. Keep a reason, exception or
+  recovery step only if it still changes what the next contributor would do. Replace
+  stale advice rather than layering exceptions over it.
 
 ### Classification
 

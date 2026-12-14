@@ -44,11 +44,12 @@ the cost of reconstructing context and checking handoffs. Recommend delegation f
 a separable outcome, not a head count. Keep tightly coupled decisions together.
 
 Before edits, dispatch or implementation commands, honor the user's choice and any
-agreed `**Execution:** inline`. Stop on conflict. If the user explicitly entrusted you
-with choosing between direct and delegated implementation, choose and state the mode
-without handing that decision back. Otherwise, if still undecided, recommend one and
-ask once. Delegating implementation requires explicit user authorization and host
-support. Permission to investigate or review doesn't grant it. Never silently switch modes.
+agreed `**Execution:** inline`. Stop on conflict. Delegating implementation requires
+host support and explicit user authorization. Trust or permission to investigate or
+review isn't enough. An explicit grant to choose between direct and delegated
+implementation authorizes either: choose and state the mode, don't ask again.
+If the choice is still open and isn't yours, recommend a mode and ask once.
+Never silently switch modes.
 
 ## Delivery contract (both modes)
 

@@ -47,7 +47,8 @@ the entire implementation. Use these questions to find a better solution, not a 
 
 - **Eliminate.** What fails if you remove an option, layer or intermediate value?
   Mentally inline forwarding steps. Is the operation easier to follow, or must every
-  caller now remember a subtle rule?
+  caller now remember a subtle rule? Check which useful choices disappear too. A
+  shorter path that forces every caller to use the same policy may cost more to undo.
 - **Reuse.** Search by responsibility and inspect real callers. Can an existing operation
   do the job with the same errors, lifetime and domain rules?
 - **Change the level.** Could one change at the owner replace several workarounds?
