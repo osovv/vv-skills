@@ -5,22 +5,26 @@ description: Design code or discuss how to simplify an existing module. Use for 
 
 # Design for the next change
 
-Make the intended operation easy to follow, hard to misuse and easy to find next time.
+Write the example you want the next contributor to copy. Make the intended operation
+easy to find, easy to follow and hard to misuse.
 Return a proposal unless implementation is explicitly authorized. Keep the caller's scope:
 design advice is not permission to refactor, introduce dependencies or change public contracts.
 
 ## Design philosophy
 
-- **Obligations:** preserve the agreed behavior, safety invariants and applicable project rules.
-  Check domain decisions, real consumers and supported examples. A repeated workaround isn't
-  policy. If two interpretations change behavior, check the contract and callers first. Ask
-  the owner about unresolved business decisions before choosing a design.
-- **Defaults:** when the choice is open, prefer a direct procedure for a sequence, values and
-  functions for decisions, and derivation for relationships. Use the language's own idioms;
-  don't introduce a runtime or DSL just to emulate another language. A project's established
-  model or a concrete trade-off can justify a different choice.
-- **Heuristics:** a long procedure, a short wrapper or similar code is a reason to investigate,
-  never a verdict. Don't turn a preference into a project rule or review blocker.
+Preserve agreed behavior, safety invariants and adopted project decisions. A common pattern
+is evidence of use, not a rule. Check contracts and callers; ask the owner about unresolved
+business decisions. Challenge a proposal, even from the user or lead agent, when you can
+show the cost to a caller and a better local choice. Respect the owner's decision within
+those constraints. Taste isn't a review blocker.
+
+- Start with a direct procedure. Keep the sequence and early exits together. Extract a
+  decision or protocol the caller can then forget, not a class per step.
+- Model decisions as functions of values. Derive live relationships instead of synchronizing
+  copies with effects. Use the language's idioms rather than importing a runtime to imitate another.
+- Prefer explicit queries and writes over Active Record for domain logic. A property read
+  can fetch new facts; saving can trigger unrelated work. Keep both visible. Use the existing
+  ORM where it fits. A different persistence layer needs a better reason than taste.
 
 What complexity belongs to the problem, and what did the implementation add?
 That question from *No Silver Bullet* and *Out of the Tar Pit* guides three choices:
@@ -43,7 +47,7 @@ That question from *No Silver Bullet* and *Out of the Tar Pit* guides three choi
    exercise it, observe the outcome and reproduce a failure without the author's session.
    Skip infrastructure questions for local code with a direct check.
 2. Read the simplest version in execution order. Keep a coherent procedure intact. Local
-   mutation of privately owned working data is often clearest. Look for aliases, shared
+   mutation beats repeated copying when nobody observes intermediate state. Check aliases, shared
    writers and hidden I/O before calling it local. Separate a decision from its effects when
    doing so removes a real burden, not to manufacture layers.
 3. Before creating a second path, search for the responsibility under other names. If a

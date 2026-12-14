@@ -74,5 +74,6 @@ data out of Git. Use the project's private reporting route for sensitive issues.
 
 List known, new, changed, deferred, resolved, dismissed and unverified IDs as applicable. Group
 remaining work into independently verifiable cleanup batches. For recurring patterns suggest
-prevention at the source. Distinguish proposed edits, working-tree changes and changes actually
+prevention at the source and a check for the next occurrence. Label a suspected cause
+as such. Distinguish proposed edits, working-tree changes and changes actually
 committed. Do not fix product code, commit or publish without separate authorization.

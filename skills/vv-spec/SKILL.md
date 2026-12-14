@@ -21,8 +21,9 @@ user specifies otherwise. Keep filenames, IDs and the `**Status:**` line in Engl
    stops, approval boundaries and recorded limits on authority.
 3. Ask **one question about one decision per message**. If two parts can be answered
    independently, ask only the first and wait. Mark the current section, explain why
-   the choice matters and give relevant repository evidence. Recommend an answer with
-   reasons. At a fork, follow it with the other viable options and trade-offs. Let the user choose.
+   the choice matters and give relevant repository evidence. Recommend an answer and say why.
+   If the proposed solution works against the goal, show where and offer a simpler
+   option. Give the other viable options and trade-offs. Let the user choose.
 4. After the first substantive exchange estimate the remaining decisions. At roughly
    12–15 or more, offer richer inputs (requirements, reference project, voice notes) or
    decomposition. Don't shorten the interview. Only on explicit request, propose mechanical

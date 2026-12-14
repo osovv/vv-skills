@@ -5,9 +5,10 @@ description: Set up or extend a repository's engineering environment, including 
 
 # Set up a project
 
-Leave a working path from a real development task to the checks that protect it. A folder of
-templates is not setup. Support partial setup, existing repositories and repeat runs. Don't require
-a particular host, runner, installed sibling skill or VV plan.
+Start where an agent needs a human to take over. Is the operation missing, broken or
+just hard to find? Restore a working path from a real task to its checks. A folder of
+templates is not setup. Support partial setup and repeat runs without requiring a
+particular host, runner, sibling skill or VV plan.
 
 ## 1. Discover before asking
 
@@ -66,7 +67,8 @@ explicitly in scope.
 Apply only approved items. Edit maintained sources, not generated outputs. Preserve unrelated
 edits and existing equivalents. Keep one authority per decision.
 For an approved harness, implement the missing step in the project's toolchain.
-Prefer extending a supported command over adding a parallel entry point.
+If a command works but nobody finds it, repair the entry point or nearest example.
+If it lacks a capability, prefer extending it over adding a parallel command.
 
 1. Route agents from the existing entry point to applicable decisions **before** implementation.
    Record review-specific risks and exceptions, not a copy of the universal review procedure.

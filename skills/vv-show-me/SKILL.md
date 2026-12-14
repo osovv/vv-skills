@@ -18,7 +18,8 @@ What should the reader be able to trace, predict or decide?
 
 - **Why this result?** Trace one input through the deciding branch. For real code, follow
   the implementation. A call tree shows nesting, not the order of independent callbacks.
-- **Which alternative?** Apply the same case to both. Put the difference side by side.
+- **Which alternative?** Apply the same case to both. Show side by side who must
+  act, what they must know and which mistakes each choice allows.
 - **What did we learn?** Connect findings to sources. Separate decisions from proposals
   and show what would settle an open question.
 - **What if something changes?** Let the reader vary one assumption and see its effect.

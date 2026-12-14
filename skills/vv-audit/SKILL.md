@@ -38,8 +38,8 @@ read-only limits and evidence requirements. No recursive delegation.
   each be correct in isolation while the combined path serves stale values. Trace actual ordering.
 - **Find competing decisions.** Which modules implement the same policy? If it changed tomorrow,
   which independent sites would have to agree? Check diverging defaults, bypasses, ownership
-  cycles and obsolete examples a future contributor could copy. Distinguish compatible reuse
-  from superficially similar contracts.
+  cycles and obsolete examples a future contributor could copy. Try the opposite
+  change too: can two independent rules still evolve separately?
 - **Simulate a change.** Trace one real operation and a close variation. Identify knowledge
   scattered across callers, writable copies that can drift and effects whose ordering is
   implicit. Compare keeping, removing or adding a boundary. Use `vv-codebase-design` if

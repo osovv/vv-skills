@@ -31,9 +31,9 @@ approval.
 
 - Keep private inputs and transcripts out of proposals and files. Do not add automation or modify
   runtime behavior.
-- Prefer the smallest change that removes the friction. Removal and consolidation are valid
-  improvements: a stale, duplicated, or no-op instruction is deleted, not layered over with an
-  exception.
+- Before proposing another reminder, ask what would make it unnecessary. A clearer API,
+  working example or automated check may belong in separate engineering work. For a
+  guidance fix, replace stale advice rather than layering exceptions over it.
 
 ### Classification
 

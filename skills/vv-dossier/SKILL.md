@@ -33,7 +33,8 @@ authorized, using `vv-verify` or equivalent.
 
 ## Present it
 
-Lead with the outcome or blocker. Put the key contrast next to its proof. Compress routine
+Lead with the outcome or blocker. For a new capability, show what someone can now
+do without the author's help. Put the key contrast next to its proof. Compress routine
 successes; separate failures from untested claims and say why. Show current risks, pending
 approvals and the action needed. Link the deliverable; leave logs and chronology in details.
 

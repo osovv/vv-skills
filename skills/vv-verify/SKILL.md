@@ -38,6 +38,8 @@ bootstrap tooling or declare acceptance. This works with a task, a PR, a spec or
    For a fix, reproduce the failure on the base when feasible, then use the same test on the
    candidate. For a regression, distinguish an existing failure from a new or worsened one.
    If a check would pass on the broken version, it cannot establish that claim.
+   Keep a failing observation visible until explained or disproved. Replacing the
+   check doesn't resolve the contradiction.
 4. **Run and inspect.** Use approved environments and isolated test data. Inspect commands,
    outputs, exit codes and artifacts yourself. For independent verification use a fresh context
    and fresh observations, not the author's account. Label self-verification as such. Never

@@ -1,7 +1,7 @@
 {
   "name": "vv-skills",
-  "version": "0.2.0",
-  "description": "Plan changes, review code and verify results against your project's rules.",
+  "version": "0.3.0-dev.1",
+  "description": "Opinionated engineering skills for code the next agent can find, change and verify.",
   "author": { "name": "osovv" },
   "repository": "https://github.com/osovv/vv-skills",
   "license": "MIT",

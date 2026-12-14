@@ -63,18 +63,19 @@ favor deterministic integration tests at the nearest stable consumer boundary wi
 real internal collaborators, and reserve end-to-end runs for risks requiring the
 assembled system.
 
-**Do not add unit tests by default.** Honor explicit requirements, not precedent.
-Otherwise justify any exception: name the independently specified public algorithm,
-its consequential cases and why static and integration checks would miss them.
-Still check how the application uses it. Don't expose internals or add production
-interfaces for mocking. Propose redesign separately.
+**Test the operation, not its private methods.** Five private steps need zero direct
+tests. Don't mock them to verify call order or add production interfaces for mocking.
+Honor explicit requirements, not precedent.
+Test important algorithms with their own public contract directly when that buys
+coverage, precision or faster diagnosis. Still check how the application uses them.
+Propose redesign separately.
 
-Apply **fractal testing** at every scale. Look for existing protection first. Test
-what this boundary adds; carry a representative case through the parent to check
-composition, not the whole input matrix. Repeat a variation only if it can fail
-differently here. Could the implementation be replaced without editing the scenario?
-Assert on the contract, not private methods, call order or representation unless
-the contract itself requires that observation.
+**Fractal testing:** treat a capability as a small working application. Drive its entry
+point with its real internal dependencies. Control the world outside it. Check what
+its own contract adds. One level up, use that real capability again, but test the new
+ways the composition can fail. Don't replay a covered matrix unless the parent can
+fail differently across those cases. Could you replace the internals without editing
+the scenario? Assert only what the consumer can rely on.
 
 Challenge a shortcut that could pass without doing the work. Use an independent
 observation or fresh case; writing the test first doesn't make it independent.

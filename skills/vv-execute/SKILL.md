@@ -39,9 +39,9 @@ Confirm that the user's authorization and repository policy allow the planned co
 If not, stop and resolve the boundary before execution. Never stage unrelated changes or push
 without authorization.
 
-Assess risk, coupling and verifiability, not just task count. Recommend direct work for
-clear, local, low-risk tasks. Consider delegation for ambiguity, cross-module coordination,
-public interfaces, setup, security, persistence or isolated implementation.
+Prefer direct work for clear, local, low-risk tasks. Weigh risk and coupling against
+the cost of reconstructing context and checking handoffs. Recommend delegation for
+a separable outcome, not a head count. Keep tightly coupled decisions together.
 
 Before edits, dispatch or implementation commands, reuse the user's choice or a compatible
 agreed `**Execution:** inline`. Otherwise recommend a mode and ask once. Delegation requires
@@ -77,17 +77,17 @@ idiom. Keep private working data local. Add a boundary only for a concrete respo
 guarantee, not to meet a size target or make mocking convenient. For a consequential choice,
 consult `vv-codebase-design` if available. A design preference cannot amend an approved plan.
 
-When adding tests, use `vv-verification` if available. Otherwise default to integration
-tests at the consumer boundary with independent expectations. Don't add unit tests
-unless explicitly required or justified by an independently specified public algorithm
-whose important cases static and integration checks would miss. Include this default
-and its exceptions in assignments to workers writing tests.
+When adding tests, use `vv-verification` if available. Honor explicit requirements.
+Otherwise drive real internal collaborators through the consumer's interface with
+independent expectations. Test the behavior each boundary adds, not each private step.
+Check important public algorithms directly for coverage, precision or faster diagnosis;
+keep a representative integration. Pass these defaults to workers writing tests.
 
 ### Direct execution
 
 Implement in this session only while the work is clear, bounded and low-risk. Read targets,
 contracts, relevant consumers and tests before editing. Make the smallest correct change
-following local instructions, semantic markup and patterns.
+following local instructions and semantic markup. A nearby example isn't a mandate.
 
 Stop and ask whether to switch to delegation if scope expands, a new module, architecture,
 public API, export, CLI, setup, config, persistence, migration, security or user-data risk

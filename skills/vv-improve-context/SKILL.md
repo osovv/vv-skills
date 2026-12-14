@@ -5,8 +5,10 @@ description: Maintain project guidance after setup or drift. Check agent instruc
 
 # Review project guidance
 
-Review decisions future contributors need to make, not documents for their own sake. The maintainer
-owns policy. Start read-only. A named topic narrows the pass; no previous report is required.
+Start read-only. The maintainer owns policy. A named topic narrows the pass; no previous
+report is required. Follow the next contributor's path from the words in a task to the
+first plausible example. If the example misleads, prefer fixing it to adding a warning
+elsewhere. Don't rewrite a requirement to match a bug.
 
 ## Workflow
 
@@ -46,7 +48,8 @@ owns policy. Start read-only. A named topic narrows the pass; no previous report
 4. Present the [decision ledger](#output). For an audit-only request, stop here.
 5. Ask only for decisions the evidence cannot settle. Apply the authorized batch under project
    rules, preserving unrelated work, without asking at each mechanical step.
-   - Verify the changed command, route or behavior. Before replacing prose with enforcement, show a
+   - Repeat the original lookup or permitted operation without relying on this conversation.
+     Verify the changed command, route or behavior. Before replacing prose with enforcement, show a
      failing invalid case and a passing valid neighbor.
    - Run a feasible model comparison only after agreeing on the task and budget. Return the diff,
      checks and dispositions.

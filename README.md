@@ -4,22 +4,27 @@
 [![skills.sh](https://img.shields.io/badge/skills.sh-vv--skills-161b22)](https://skills.sh/osovv/vv-skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-18745c)](LICENSE)
 
-**Define what good work looks like. Make your agent show the evidence.**
+**Today's code is tomorrow's example.**
 
-VV Skills helps Codex, Claude Code, OpenCode and other [Agent Skills](https://agentskills.io/)
-clients follow your project's engineering rules, review changes and verify that the
-result meets your requirements.
+VV Skills is my [engineering philosophy](ENGINEERING_PHILOSOPHY.md) in a set of
+portable [Agent Skills](https://agentskills.io/). I want the next agent to find
+the right operation, change it without copying a workaround, and check the result
+without borrowing my terminal.
+
+I prefer a readable procedure to a class per step, tests of real collaborators
+to mocks of private methods, and a working command to another reminder in `AGENTS.md`.
+Those preferences guide open choices. They don't override your project's rules.
 
 ## Installation
 
-For **individual skills**, run this in your repository and select the ones you need:
+Run this in your repository and select the skills you need:
 
 ```sh
 npx skills add osovv/vv-skills
 ```
 
-For **the whole collection**, choose your client below. Use one installation
-method per client to avoid duplicate skills.
+No setup or workflow migration required. For the whole collection, expand your
+client below. Use one installation method per client to avoid duplicates.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -103,6 +108,24 @@ to a shared directory, not a `dsh` plugin. Use the Skills CLI update commands be
 
 ## Where to start
 
+**Try it where you keep stepping in.** If your agent can start a server but
+you still have to tell it which build is running or where the logs went, ask:
+
+```text
+Use $vv-setup-project to assess how two checkouts can run side by side.
+Can each agent identify its own server, test data and logs? Propose changes first.
+```
+
+Or start with a decision in your current work:
+
+| What keeps happening? | Ask your agent |
+|---|---|
+| Every change adds another layer. | Use `$vv-codebase-design` to walk this operation in execution order. Which decisions do these layers actually hide? |
+| The suite passed but the feature broke. | Use `$vv-verification` to explain why our checks missed this regression and where you'd catch it. |
+| Agents keep following an obsolete example. | Use `$vv-improve-context` to trace the instructions and examples a newcomer finds. What leads them astray? |
+
+### Other ways to use VV
+
 | I want to… | Start with |
 |---|---|
 | Record project rules or help an agent run and diagnose the application | [vv-setup-project](skills/vv-setup-project/SKILL.md) |
@@ -112,8 +135,8 @@ to a shared directory, not a `dsh` plugin. Use the Skills CLI update commands be
 | Plan and implement a larger change | [`vv-spec` → `vv-plan` → `vv-execute`](#design-and-build-a-change) |
 | Simplify what we just built | [`vv-simplify`](#design-and-build-a-change) |
 
-**Setup is optional.** You can review, verify, accept or audit work without a VV spec or plan.
-To set up project rules, ask your agent:
+You can review, verify, accept or audit work without a VV spec or plan.
+To set up project rules, ask:
 
 ```text
 Use $vv-setup-project to document our code review rules and set up checks for this repo.
@@ -122,14 +145,9 @@ Use $vv-setup-project to document our code review rules and set up checks for th
 The agent inspects your code, tests and CI before proposing changes. Once you approve,
 it records the rules in your project docs and shows which failures the new checks catch.
 
-You can also ask for an **agent harness**: a repeatable way to run the application,
-perform a real operation and inspect the result without relying on someone else's
-terminal. Start with a task where the agent currently needs help:
-
-```text
-Use $vv-setup-project to assess how two checkouts can run side by side.
-Can each agent identify its own server, test data and logs? Propose changes first.
-```
+An **Agent Harness** gives an agent a repeatable way to run the application,
+perform a real operation and diagnose the result. Sometimes the missing piece
+is a command. Sometimes the command works and the example everyone finds is wrong.
 
 ## Design and build a change
 
@@ -190,6 +208,10 @@ Use [vv-audit](skills/vv-audit/SKILL.md) for a deep review of a subsystem or the
 codebase, including existing problems. Both review and audit are read-only.
 
 ## Maintain your project
+
+When the same problem returns, look beyond the last diff. Trace what led
+people or agents to repeat it, fix the cause, then try the original task again.
+If the project now prevents the mistake, retire the redundant reminder.
 
 | I want to… | Use |
 | --- | --- |

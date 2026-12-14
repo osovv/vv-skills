@@ -71,6 +71,8 @@ with known failures, not how often it helps in general.
 
 ## Choose a protocol
 
+- Engineering preferences and pushback: use the [design pilot and collection walkthroughs](engineering-taste.md).
+
 - Review, verification or acceptance: use [quality trials](quality.md) to test decisions.
 - Codebase design: check the fixture with `node --test evals/design.test.mjs`, then run
   the [design pairs](design.md). For wording comparisons, see the [prompt experiment](design-priming.md).

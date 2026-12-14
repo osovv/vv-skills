@@ -27,8 +27,9 @@ description: Use after approval of a VV spec to write a Markdown implementation 
 - Summarize the change, creation date, waves, affected modules, complexity, and why.
 - Search by behavior and consumer. Reuse an existing compatible owner or explain the missing
   capability, incompatible contract or boundary. A repeated workaround isn't policy.
-- Split by independently verifiable outcomes or dependencies, not helpers. Compare optional
-  abstractions with the direct path. Consult `vv-codebase-design` if available for unresolved choices.
+- Split by independently verifiable outcomes or dependencies, not helpers. Start with
+  the direct path. For each optional layer, name the decision it hides or the guarantee
+  it provides. Consult `vv-codebase-design` if available for unresolved choices.
 - Check applicable project and package rules (`REVIEW.md` or equivalent) and verification
   guidance. Trace cross-cutting invariants beyond the files to edit. If a mandatory rule conflicts
   with the approved spec, surface both sources and stop for resolution. Don't plan a bypass.

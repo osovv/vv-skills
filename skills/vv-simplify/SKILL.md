@@ -45,8 +45,9 @@ Sketch the most direct solution from the caller's point of view before polishing
 What would you never have built had you known then what you know now? Consider replacing
 the entire implementation. Use these questions to find a better solution, not a quota of edits:
 
-- **Eliminate.** What fails if you remove a layer, option, dependency or intermediate
-  representation? Which parts exist only because of an earlier attempt?
+- **Eliminate.** What fails if you remove an option, layer or intermediate value?
+  Mentally inline forwarding steps. Is the operation easier to follow, or must every
+  caller now remember a subtle rule?
 - **Reuse.** Search by responsibility and inspect real callers. Can an existing operation
   do the job with the same errors, lifetime and domain rules?
 - **Change the level.** Could one change at the owner replace several workarounds?

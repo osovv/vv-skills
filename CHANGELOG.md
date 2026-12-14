@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- VV now states the [engineering preferences](ENGINEERING_PHILOSOPHY.md) behind
+  the collection. Design advice favors direct procedures and visible data access.
+  Agents should challenge costly proposals without treating preferences as project rules.
+- Project setup and maintenance distinguish missing capabilities from working tools
+  hidden by stale guidance. Delivery and review distinguish precedent from policy.
+- Verification and execution favor real component interactions over private-method
+  tests. Check independent algorithms directly for coverage, precision or diagnosis.
+  The testing guide shows how to distribute cases across nested components.
+
 ## v0.2.0 — 2026-12-14
 
 The collection grows from 17 to 21 skills. The four additions are `vv-show-me`,

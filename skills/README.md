@@ -1,9 +1,11 @@
 # VV Skills
 
-Use these skills to plan changes, review code and check whether a fix meets its
-requirements. No project setup is required. Start by asking your agent to use
-`vv-review` on the current diff, then `vv-verify` to test a specific claim.
-For recurring project rules, use `vv-setup-project`.
+**Today's code is tomorrow's example.**
+
+Ask `vv-codebase-design` which decisions belong together, `vv-setup-project`
+how a fresh agent could run and diagnose your app, or `vv-verification` why
+a regression escaped the suite. Use `vv-improve-context` when examples or
+instructions stop matching the project. Each works on its own.
 
 ```sh
 claude plugin install vv-skills --marketplace osovv/vv-skills

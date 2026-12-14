@@ -37,7 +37,8 @@ brief or `DESIGN.md` and seek confirmation; default to the floor, not the weaker
   44px targets, visible labels, keyboard access, non-color cues and meaningful alternatives.
 - Test at 375px and 200% zoom. Check overflow, errors, empty and loading states, and content
   without scripts. Respect reduced motion; use at most one purposeful reveal plus feedback.
-  Keep feedback on user actions; don't remove it just to pass an audit.
+  Keep feedback on user actions. Distinguish an operation in progress from a
+  confirmed result; don't show a successful save just because the user clicked.
 - Remove what competes with the task. One familiar choice can be intentional. More than
   two signals in a section call for simplification; more than five across the page call for
   redesigning affected areas. Don't add decoration to compensate.
