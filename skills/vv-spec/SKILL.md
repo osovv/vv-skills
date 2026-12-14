@@ -16,9 +16,11 @@ user specifies otherwise. Keep filenames, IDs and the `**Status:**` line in Engl
    handling, testing and non-goals. Explain that answers change the tree. Give the
    traversal order, highest impact first: purpose and scope before data model, data
    model before API, then dependent decisions.
-2. Check the code, conventions and documentation before asking. Present what the
-   repository settles. Ask the user only for decisions it cannot settle. Honor explicit
-   stops, approval boundaries and recorded limits on authority.
+2. Check contracts, code and adopted decisions before asking. Silence in the repository
+   doesn't make every implementation detail a question for the user. Settle local,
+   reversible engineering choices within your remit. Ask when the answer changes the
+   promise to a consumer, scope, material risk or authority and the decision isn't yours.
+   Honor explicit stops and reserved decisions even when the answer seems obvious.
 3. Ask **one question about one decision per message**. If two parts can be answered
    independently, ask only the first and wait. Mark the current section, explain why
    the choice matters and give relevant repository evidence. Recommend an answer and say why.
@@ -26,9 +28,9 @@ user specifies otherwise. Keep filenames, IDs and the `**Status:**` line in Engl
    option. Give the other viable options and trade-offs. Let the user choose.
 4. After the first substantive exchange estimate the remaining decisions. At roughly
    12–15 or more, offer richer inputs (requirements, reference project, voice notes) or
-   decomposition. Don't shorten the interview. Only on explicit request, propose mechanical
-   answers for point-by-point confirmation. They remain open until confirmed; silence
-   isn't agreement. Never skip a real fork, even for “just do it”.
+   decomposition. Don't turn the roadmap into a quota of questions. If asked to prefill
+   decisions that belong to the user, present proposals for point-by-point confirmation.
+   Silence isn't agreement. Never skip a real fork, even for “just do it”.
 5. Present one design section at a time. Ask “Does this look right?” Resolve concerns
    before moving on. Close a section only when every applicable branch is settled.
    Recap it in one line and show what remains. Use the roadmap to check coverage.

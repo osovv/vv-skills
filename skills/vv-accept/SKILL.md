@@ -7,7 +7,10 @@ description: Use when asked whether a specific change or deliverable meets the o
 
 As controller, decide from the original agreement and the current result. A worker's DONE,
 a reviewer vote or an empty findings list is not acceptance. No VV package is required.
-Acceptance alone authorizes no edits, recording, commit, merge or publication.
+Decide the question entrusted to you. Don't send a settled acceptance decision back
+to the user just because someone else owns the release. A rollout condition gates
+acceptance only if the agreement makes it one. Acceptance alone authorizes no edits,
+recording, commit, merge or publication.
 
 ## Reconstruct the agreement
 

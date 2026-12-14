@@ -43,10 +43,12 @@ Prefer direct work for clear, local, low-risk tasks. Weigh risk and coupling aga
 the cost of reconstructing context and checking handoffs. Recommend delegation for
 a separable outcome, not a head count. Keep tightly coupled decisions together.
 
-Before edits, dispatch or implementation commands, reuse the user's choice or a compatible
-agreed `**Execution:** inline`. Otherwise recommend a mode and ask once. Delegation requires
-an explicit request and host support; independent review doesn't authorize it. Stop on
-conflict with the plan. Never silently switch modes.
+Before edits, dispatch or implementation commands, honor the user's choice and any
+agreed `**Execution:** inline`. Stop on conflict. If the user explicitly entrusted you
+with choosing between direct and delegated implementation, choose and state the mode
+without handing that decision back. Otherwise, if still undecided, recommend one and
+ask once. Delegating implementation requires explicit user authorization and host
+support. Permission to investigate or review doesn't grant it. Never silently switch modes.
 
 ## Delivery contract (both modes)
 
@@ -98,7 +100,8 @@ stop converging.
 
 Only for this mode, read [worker handoff](references/delegation.md) before dispatch.
 Workers implement. Keep architecture, code inspection, evidence checks, acceptance and
-final synthesis here. `DONE` isn't acceptance.
+final synthesis here. If a worker challenges your design, test the counterexample against
+the contract before insisting on your approach. `DONE` isn't acceptance.
 
 ## Review, verify and accept (both modes)
 

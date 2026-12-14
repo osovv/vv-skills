@@ -27,9 +27,11 @@ description: Use after approval of a VV spec to write a Markdown implementation 
 - Summarize the change, creation date, waves, affected modules, complexity, and why.
 - Search by behavior and consumer. Reuse an existing compatible owner or explain the missing
   capability, incompatible contract or boundary. A repeated workaround isn't policy.
-- Split by independently verifiable outcomes or dependencies, not helpers. Start with
-  the direct path. For each optional layer, name the decision it hides or the guarantee
-  it provides. Consult `vv-codebase-design` if available for unresolved choices.
+- Split by independently verifiable outcomes or dependencies, not helpers. Pin decisions
+  other tasks rely on. Leave local choices to the implementer: if a different solution
+  meets every obligation, could it still pass this plan? Don't turn a sketch into a
+  requirement. Compare each optional layer with the direct path. What can callers now
+  forget? Consult `vv-codebase-design` if available for unresolved choices.
 - Check applicable project and package rules (`REVIEW.md` or equivalent) and verification
   guidance. Trace cross-cutting invariants beyond the files to edit. If a mandatory rule conflicts
   with the approved spec, surface both sources and stop for resolution. Don't plan a bypass.
@@ -94,8 +96,9 @@ Fix issues inline. No second pass is required unless the user requests changes.
 3. Change the status to `approved` only after explicit user review and approval, or under a
    recorded grant that explicitly covers plan approval. Always honor a reserved approval stop.
    Identify who approved it. Only `vv-execute` may set `applied` after successful execution.
-4. Tell the user the plan is ready for `vv-execute`. Direct work is the default; delegation
-   requires an explicit request and host support. Stop before implementing anything.
+4. Tell the user the plan is ready for `vv-execute`. Direct work is the default. Delegating
+   implementation requires explicit user authorization and host support. The user can
+   entrust that choice to the executor. Stop before implementing anything.
 
 Only record `**Execution:** inline` when agreed. Otherwise omit the field. Never encode
 delegation or tracked review checkpoints as plan modes.

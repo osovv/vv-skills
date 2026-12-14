@@ -56,8 +56,10 @@ narrower request. Do not invent a spec when none was supplied.
 - **Reuse:** for each new responsibility, search by behavior, domain vocabulary and call sites,
   not just the new symbol. Compare the existing owner's contract, dependency direction, errors
   and lifecycle. An unnecessary **first** duplicate of an accessible, compatible implementation
-  blocks even if tests pass. Cite both implementations and the safe reuse path. Similar syntax
-  across distinct domains or a justified migration seam is not enough.
+  blocks even if tests pass. Cite both implementations and the safe reuse path. What
+  rule change must reach both callers? If each can legitimately change without the
+  other, sharing the rule can introduce the coupling you're trying to prevent.
+  Similar syntax or a justified migration seam is not enough.
 - **Complexity:** what must a caller now know or keep synchronized? Trace any new hidden I/O,
   shared writes, competing state or forwarding layers to a concrete consequence. A clear long
   procedure or a privately mutated accumulator isn't a defect. Neither the author's
