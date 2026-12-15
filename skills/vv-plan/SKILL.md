@@ -96,9 +96,10 @@ Fix issues inline. No second pass is required unless the user requests changes.
 3. Change the status to `approved` only after explicit user review and approval, or under a
    recorded grant that explicitly covers plan approval. Always honor a reserved approval stop.
    Identify who approved it. Only `vv-execute` may set `applied` after successful execution.
-4. Tell the user the plan is ready for `vv-execute`. Direct work is the default. Delegating
-   implementation requires explicit user authorization and host support. The user can
-   entrust that choice to the executor. Stop before implementing anything.
+4. Tell the user the plan is ready for `vv-execute`. Pass on any agreed mode or
+   explicit grant to choose between direct and delegated implementation. Otherwise
+   leave the choice open for the executor to confirm with the user. Delegation needs
+   explicit user authorization and host support. Stop before implementation.
 
 Only record `**Execution:** inline` when agreed. Otherwise omit the field. Never encode
 delegation or tracked review checkpoints as plan modes.
