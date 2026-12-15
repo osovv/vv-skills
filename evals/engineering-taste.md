@@ -76,3 +76,18 @@ They are not model results. Keep approval, data access and stop conditions intac
 | Audit or reconcile findings | Count similar-looking lines as one failure | Trace a shared cause through different symptoms |
 | Write instructions, a handoff or a report | Turn proposed policy into an accepted decision | Preserve an explicit rule and its limits |
 | Explain or illustrate a change | Show a minor success instead of the decision | A single contrast can suffice for a small change |
+
+### Communication walkthroughs
+
+Text comparison against `2e33e22`, **not** observed agent behavior. Neither
+version permits filling gaps with invented evidence or expanding access.
+
+| Request | Earlier emphasis | What the revision makes explicit |
+|---|---|---|
+| Write a team preference into instructions | One authority per rule | Keep the default and any known reason or exception. Don't invent one for an inherited convention. |
+| Edit an opinionated recommendation | Preserve conditions and uncertainty | Keep the strength of the author's preference without making it universal. |
+| Hand off an estimated limit of 500 items | Record decisions and pending approval | Mark the estimate as a forecast unless agreed. Use only visible facts. |
+| Compare two import workflows | Put the same case side by side | Show who must remember a manual step and what happens if they forget. |
+| Explain a library refactor in a PR | Summarize the problem and change | Say which obligation moved off callers. Skip this for a typo. |
+| Demonstrate a new export | Show outcome and evidence | Show what the operator can do and any remaining assisted step. Don't infer independence from a demo. |
+| Audit save feedback | Keep feedback | Distinguish pending from confirmed. Keep the success message after confirmation. |
