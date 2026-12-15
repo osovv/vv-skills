@@ -47,7 +47,8 @@ Before edits, dispatch or implementation commands, honor the user's choice and a
 agreed `**Execution:** inline`. Stop on conflict. Delegating implementation requires
 host support and explicit user authorization. Trust or permission to investigate or
 review isn't enough. An explicit grant to choose between direct and delegated
-implementation authorizes either: choose and state the mode, don't ask again.
+implementation authorizes either: choose and state the initial mode without
+asking again. The [direct execution stops](#direct-execution) still apply.
 If the choice is still open and isn't yours, recommend a mode and ask once.
 Never silently switch modes.
 
