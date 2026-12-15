@@ -41,9 +41,11 @@ today's interface expresses it.
 3. Use only supplied, sanitized session summaries for this project. If unavailable, note the
    gap and continue with Git and repository evidence. Link episodes to decisions: was an
    unread guide relevant? Did a reread follow an edit? Don't infer intent or success from counts.
-   Look for repeated operations behind ad hoc scripts, requests for manual help and
-   failed runs. For those patterns use the [Harness friction guide](#references)
-   before recommending tools or instructions.
+   Even if every change passed, which decisions did a maintainer have to make again?
+   Compare independent tasks. If the same decision applies, check whether the next
+   contributor can find **why** it applies. Preserve exceptions and reserved decisions.
+   For repeated scripts, manual help or failed runs, use the
+   [Harness friction guide](#references) before recommending tools or instructions.
    If people know the rule and still get it wrong, what does each caller have to
    remember? Look for a way to make the mistake impossible at the owner. Propose
    engineering work separately. Would it prevent a different instance of the same

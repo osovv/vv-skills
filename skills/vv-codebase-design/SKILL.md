@@ -62,10 +62,12 @@ For example, guessing the wrong sort order for a local view costs a small edit.
 Promise that order to API clients and changing it may mean supporting two versions.
 If clients need the guarantee, make it explicit. Otherwise keep the choice local.
 
-An abstraction can earn its keep by hiding an obligation or opening up useful choices.
-Prefer primitives callers can combine over a framework that dictates how every operation
-must work. Try one operation that breaks the pattern. Can you still express it directly?
-Enforce a common shape when the variation itself would violate a contract.
+Compare what application authors have to write, not just how simple the library is.
+It's worth building complex machinery once if it frees callers from a difficult
+protocol or lets them combine operations in useful ways. A transaction can handle
+rollback; the application still says which writes belong together. Try one operation
+that breaks the pattern. Can you express it directly? Enforce a common shape when
+variation itself would violate a contract.
 
 ## Go deeper only at the relevant decision
 
