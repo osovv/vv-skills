@@ -72,7 +72,8 @@ with known failures, not how often it helps in general.
 ## Choose a protocol
 
 - Engineering preferences and pushback: use the [design pilot and collection walkthroughs](engineering-taste.md).
-  To check what agents attribute to the author, use the [preference interviews](preference-interviews.md).
+  To check what agents attribute to the author, use the [preference interviews](preference-interviews.md)
+  or the [judgment interviews](judgment-interviews.md) on delegated decisions.
   For recommendations under contrasting conditions, see the [decision pairs](decision-pairs.md).
 
 - Review, verification or acceptance: use [quality trials](quality.md) to test decisions.
