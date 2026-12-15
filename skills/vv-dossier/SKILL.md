@@ -33,10 +33,11 @@ authorized, using `vv-verify` or equivalent.
 
 ## Present it
 
-Lead with the outcome or blocker. For a new capability, show what someone can now
-do without the author's help. Put the key contrast next to its proof. Compress routine
-successes; separate failures from untested claims and say why. Show current risks, pending
-approvals and the action needed. Link the deliverable; leave logs and chronology in details.
+Lead with the outcome or blocker. For a new capability, show what the intended user
+can now do and where they still need help. Put the key contrast next to its proof.
+Compress routine successes; separate failures from untested claims and say why.
+Show current risks, pending approvals and the action needed. Link the deliverable;
+leave logs and chronology in details.
 
 Follow the requested medium, personal and project instructions and named templates. Don't
 probe for configuration. Resolve conflicts affecting obligations or disclosure. Apply

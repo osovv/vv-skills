@@ -3,17 +3,22 @@
 ## Unreleased
 
 - Specification interviews leave reversible local choices to the agent. A user can
-  explicitly let the executor choose whether to delegate implementation. Permission
-  to review alone doesn't extend to implementation. Unanswered reflection proposals
-  stay pending.
+  explicitly let the executor choose whether to delegate implementation. Neither
+  plan approval nor permission to review alone grants that choice. Unanswered
+  reflection proposals stay pending.
 - VV now states the [engineering preferences](ENGINEERING_PHILOSOPHY.md) behind
   the collection. Design advice favors direct procedures and visible data access.
+  Judge library complexity by the work it saves callers and the choices they keep.
   Agents should challenge costly proposals without treating preferences as project rules.
 - Project setup and maintenance distinguish missing capabilities from working tools
-  hidden by stale guidance. Delivery and review distinguish precedent from policy.
+  hidden by stale guidance. Repeated questions across successful changes can also
+  reveal missing rationale. Delivery and review distinguish precedent from policy.
 - Verification and execution favor real component interactions over private-method
   tests. Check independent algorithms directly for coverage, precision or diagnosis.
   The testing guide shows how to distribute cases across nested components.
+- Writing and handoff guidance distinguishes preferences, decisions and forecasts.
+  Reports and visual explanations show what changes for the user or caller.
+  UI feedback distinguishes a pending action from confirmed success.
 
 ## v0.2.0 — 2026-12-14
 
