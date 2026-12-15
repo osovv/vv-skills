@@ -5,7 +5,9 @@
 - Specification interviews leave reversible local choices to the agent. A user can
   explicitly let the executor choose whether to delegate implementation. Neither
   plan approval nor permission to review alone grants that choice. Unanswered
-  reflection proposals stay pending.
+  reflection proposals stay pending. Reflection can propose an engineering fix
+  without implementing it. Simplification weighs a fresh perspective against
+  the cost of handing off a small change.
 - VV now states the [engineering preferences](ENGINEERING_PHILOSOPHY.md) behind
   the collection. Design advice favors direct procedures and visible data access.
   Judge library complexity by the work it saves callers and the choices they keep.

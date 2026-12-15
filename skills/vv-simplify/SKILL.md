@@ -30,8 +30,10 @@ For discussion or recommendations only, stay read-only. For an implementation pa
 
 ## Give one agent the whole problem
 
-When delegation is available and authorized for implementation, prefer one fresh agent
-with write access. Give it the original task and decisions, scope and exclusions, starting
+Honor the agreed mode. If you have a choice, handle a small local cleanup directly.
+When you're invested in a design worth challenging, a fresh look can justify the
+cost of a handoff. Delegate only when available and authorized for implementation.
+Give one writer the original task and decisions, scope and exclusions, starting
 and checkpoint revisions, protected work, known constraints, baseline and checks. Pass
 evidence for constraints, not a defense of the design. Include the instructions below
 and require the worker to preserve the checkpoint and unrelated edits and staging.

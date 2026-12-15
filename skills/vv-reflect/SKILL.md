@@ -31,9 +31,10 @@ approval.
 
 - Keep private inputs and transcripts out of proposals and files. Do not add automation or modify
   runtime behavior.
-- Before proposing another reminder, ask what would make it unnecessary. A clearer API,
-  working example or automated check may belong in separate engineering work. If the
-  project already prevents the mistake, skip the reminder. Keep a reason, exception or
+- Before proposing another reminder, ask what would make it unnecessary. If a
+  clearer API or check could prevent the same mistake elsewhere, propose that
+  engineering change separately, with a way to test it. If the project already
+  prevents the mistake, skip the reminder. Keep a reason, exception or
   recovery step only if it still changes what the next contributor would do. Replace
   stale advice rather than layering exceptions over it.
 
@@ -60,8 +61,8 @@ approval.
     otherwise choose the narrowest reasonable destination, state it, and continue.
 - Existing repository docs keep their local format, even when that format is Markdown.
 - Propose changes against repository sources, never installed copies.
-- Do not modify user-owned configuration or runtime source behavior. Route a change that needs
-  runtime code or an architectural decision to `vv-spec` or `vv-plan` instead.
+- Do not modify user-owned configuration or runtime behavior. Leave engineering
+  proposals for the project's own change process.
 
 ### Fallback memory
 
