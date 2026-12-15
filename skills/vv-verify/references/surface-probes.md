@@ -15,6 +15,9 @@ If you cannot reach the relevant boundary, say which narrower claim you can test
 | Background processing | Match the submitted operation to the worker and final state. Acknowledgment isn't completion. Bound the wait and distinguish a pending result from a failed one. |
 | Stored state | Repeat with existing or stale state. Read back through the normal consumer after reopening. Check whether a retry duplicates an effect. |
 
+Locate UI actions by role and name or a stable test ID across translations, not
+by layout. Check wording or accessibility independently when promised.
+
 Use the contract to decide what should happen. Don't invent requirements for unspecified
 inputs. A surprising adjacent observation is a lead, not automatically a regression.
 

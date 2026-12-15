@@ -5,8 +5,11 @@ description: Maintain project guidance after setup or drift. Check agent instruc
 
 # Review project guidance
 
-Review decisions future contributors need to make, not documents for their own sake. The maintainer
-owns policy. Start read-only. A named topic narrows the pass; no previous report is required.
+Start read-only. The maintainer owns policy. A named topic narrows the pass; no previous
+report is required. Follow the next contributor's path from the words in a task to the
+first plausible example. Check what it actually teaches before blaming it. Correct a
+misleading example at its source. Preserve the requirement, not the accident of how
+today's interface expresses it.
 
 ## Workflow
 
@@ -38,15 +41,22 @@ owns policy. Start read-only. A named topic narrows the pass; no previous report
 3. Use only supplied, sanitized session summaries for this project. If unavailable, note the
    gap and continue with Git and repository evidence. Link episodes to decisions: was an
    unread guide relevant? Did a reread follow an edit? Don't infer intent or success from counts.
-   Look for repeated operations behind ad hoc scripts, requests for manual help and
-   failed runs. For those patterns use the [Harness friction guide](#references)
-   before recommending tools or instructions.
-   Recurring `.vv/findings/` can suggest missing guards, confusing APIs or stale examples.
-   Don't copy the backlog, edit findings or promote a workaround to policy.
+   Even if every change passed, which decisions did a maintainer have to make again?
+   Compare independent tasks. If the same decision applies, check whether the next
+   contributor can find **why** it applies. Preserve exceptions and reserved decisions.
+   For repeated scripts, manual help or failed runs, use the
+   [Harness friction guide](#references) before recommending tools or instructions.
+   If people know the rule and still get it wrong, what does each caller have to
+   remember? Look for a way to make the mistake impossible at the owner. Propose
+   engineering work separately. Would it prevent a different instance of the same
+   mistake without excluding a legitimate use?
+   Treat `.vv/findings/` as leads, not proof of cause. Don't copy the backlog, edit
+   findings or promote a workaround to policy.
 4. Present the [decision ledger](#output). For an audit-only request, stop here.
 5. Ask only for decisions the evidence cannot settle. Apply the authorized batch under project
    rules, preserving unrelated work, without asking at each mechanical step.
-   - Verify the changed command, route or behavior. Before replacing prose with enforcement, show a
+   - Repeat the original lookup or permitted operation without relying on this conversation.
+     Verify the changed command, route or behavior. Before replacing prose with enforcement, show a
      failing invalid case and a passing valid neighbor.
    - Run a feasible model comparison only after agreeing on the task and budget. Return the diff,
      checks and dispositions.

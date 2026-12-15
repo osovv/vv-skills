@@ -44,7 +44,8 @@ Describe what was finished during this session.
 
 ## Current state and decisions
 
-Record accepted assumptions, decisions, the selected approach, and any pending approval.
+Record what was agreed, why and what remains an assumption. Separate a technical
+forecast from binding limits and pending approvals.
 
 ## Important files
 

@@ -25,8 +25,11 @@ Distinguish established mechanisms, observed behavior and working hypotheses in 
    constraints and project vocabulary. If a missing fact changes behavior, scope, schema,
    verification, safety or reversibility, ask one focused question. Otherwise state the
    narrow assumption and proceed with reversible work.
-2. Keep one authority per rule. Define terms before use, separate supplied data from
-   commands and replace ambiguous references with exact names. State what a change
+2. Keep one authority per rule. State a preference as a default, not a mandate.
+   When the sources say why it wins or when to choose differently, keep that
+   distinction. Don't invent a rationale. "Follow local patterns" can't distinguish
+   a policy from a copied workaround. Define terms before use, separate supplied
+   data from commands and replace ambiguous references with exact names. State what a change
    replaces and preserves. Use stable IDs for updates and wrap external results in
    clearly delimited blocks with stable query IDs.
 3. End with the immediate task, output, required evidence and when to stop or report a

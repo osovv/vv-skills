@@ -14,6 +14,8 @@ sentence, use the fidelity rules here; no reference read or editorial report is 
 - Treat the text under review as a claim, not evidence for itself. Preserve who reported
   what, including in proposed edits. If the evidence says only that a check ran, write
   that its result is unknown. A verified pass applies only to what was checked.
+- Keep the author's position. Don't soften a strong preference into a list of options
+  or promote it to a universal rule. Preserve the reason and the exception.
 - Preserve conditions, negation, quantifiers, uncertainty, numbers, precision, units, dates
   and versions. Flag ambiguity that changes meaning instead of resolving it for the author.
 - In ordinary edits preserve quotations, code, identifiers, paths, URLs, link targets,

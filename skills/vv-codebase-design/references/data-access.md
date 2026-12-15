@@ -1,9 +1,15 @@
 # Make the data operation visible
 
-Start from the data the caller needs, not a graph of every entity related to it. Prefer an
-explicit query or existing query operation with visible inputs, result shape and execution
-point. Use the project's supported persistence mechanism. A different ORM is not a design
-improvement by itself.
+Start from the data the caller needs, not a graph of every entity related to it.
+With Active Record the object making a decision can also fetch its own inputs and persist
+itself. The same apparent operation can then depend on which associations are already
+loaded, when the database is read and which callbacks run. That coupling is the objection.
+It's not a claim that every record hides work.
+
+For a new rule, load the relevant facts explicitly, decide from those values, then make
+the write and its transaction boundary visible. This can be one procedure using the
+project's ORM. For simple CRUD with an explicit read and write, keep it simple. Don't
+add a repository layer that merely renames the ORM's methods.
 
 ## Read path
 

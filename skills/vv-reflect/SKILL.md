@@ -21,8 +21,8 @@ approval.
    label it as a hypothesis rather than turning it into standing guidance.
 3. Drop unsupported claims and duplicates. If nothing qualifies, say so and stop. Present
    one item per proposal in severity order using [Output](#output).
-4. Wait for explicit per-entry approve, edit, or reject instructions. Treat silence or general
-   agreement without clear approval as not yet approved for writing.
+4. Wait for a decision on each entry. Silence or general encouragement leaves it
+   **pending**, neither approved nor rejected. Don't write it or close it.
 5. Apply only approved entries, preserving local format, keeping writes idempotent, and never
    silently overwriting an existing entry or user-owned file.
 6. Report what was applied, deferred or skipped and why.
@@ -31,9 +31,12 @@ approval.
 
 - Keep private inputs and transcripts out of proposals and files. Do not add automation or modify
   runtime behavior.
-- Prefer the smallest change that removes the friction. Removal and consolidation are valid
-  improvements: a stale, duplicated, or no-op instruction is deleted, not layered over with an
-  exception.
+- Before proposing another reminder, ask what would make it unnecessary. If a
+  clearer API or check could prevent the same mistake elsewhere, propose that
+  engineering change separately, with a way to test it. If the project already
+  prevents the mistake, skip the reminder. Keep a reason, exception or
+  recovery step only if it still changes what the next contributor would do. Replace
+  stale advice rather than layering exceptions over it.
 
 ### Classification
 
@@ -58,8 +61,8 @@ approval.
     otherwise choose the narrowest reasonable destination, state it, and continue.
 - Existing repository docs keep their local format, even when that format is Markdown.
 - Propose changes against repository sources, never installed copies.
-- Do not modify user-owned configuration or runtime source behavior. Route a change that needs
-  runtime code or an architectural decision to `vv-spec` or `vv-plan` instead.
+- Do not modify user-owned configuration or runtime behavior. Leave engineering
+  proposals for the project's own change process.
 
 ### Fallback memory
 
@@ -107,8 +110,8 @@ For approved fallback writes use a Markdown title and these sections:
 
 ## Completion
 
-Every reflected proposal is presented, and each one is approved and applied, rejected, or deferred
-with a stated reason.
+Report pending proposals as awaiting a decision. A proposal is settled only when
+approved and applied, rejected, or deferred with a stated reason.
 
 Stop when the proposal list has been handled; do not expand into unrelated improvements or a general
 repository audit. When blocked, report the missing evidence or decision, what was gathered, and the

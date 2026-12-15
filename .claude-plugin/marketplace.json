@@ -6,7 +6,7 @@
     {
       "name": "vv-skills",
       "source": "./skills",
-      "description": "Plan changes, review code and verify results against your project's rules."
+      "description": "Opinionated engineering skills for code the next agent can find, change and verify."
     }
   ]
 }

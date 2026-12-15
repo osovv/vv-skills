@@ -4,17 +4,17 @@
   "groupings": [
     {
       "title": "Project Setup",
-      "description": "Capture project rules and keep agent instructions in sync with the code.",
+      "description": "Help a fresh agent run and diagnose your app. Keep instructions and examples current.",
       "skills": ["vv-setup-project", "vv-improve-context"]
     },
     {
       "title": "Design & Delivery",
-      "description": "Choose a design or take a change from specification through implementation.",
+      "description": "Design for the next change, simplify a solution or implement an agreed specification.",
       "skills": ["vv-codebase-design", "vv-ui-design-principles", "vv-spec", "vv-plan", "vv-execute", "vv-simplify"]
     },
     {
       "title": "Review & Verification",
-      "description": "Find regressions, test claims and decide whether the result meets the requirements.",
+      "description": "Design checks around real behavior, find regressions and decide whether the work meets the requirements.",
       "skills": ["vv-review", "vv-verify", "vv-accept", "vv-verification"]
     },
     {

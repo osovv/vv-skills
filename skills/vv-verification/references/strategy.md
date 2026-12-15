@@ -16,10 +16,10 @@ The trophy describes a preference, not a ratio of files, cases or runtime.
   the real code on both sides of the interaction at risk, including storage when
   persistence matters. Control external systems at their edges. If the risk is
   compatibility with a real provider, a simulator alone can't settle it.
-- **Unit tests are a rare exception.** Speed, ease of mocking, a coverage target
-  or a directory full of similar tests isn't justification. Each new example can
-  encourage the next agent to copy the same pattern. Thousands of passing checks
-  on individual parts can miss that the product connects them incorrectly.
+- **Don't mirror private structure.** Test an algorithm directly when it has a
+  contract of its own and direct cases give better coverage, feedback or diagnosis.
+  Don't isolate every helper for a coverage target. The next agent may copy that
+  pattern while the connections between the parts go untested.
 - **End to end selectively.** Keep critical journeys whose failures require real
   rendering, wiring or deployment. Don't use a browser to enumerate calculation
   cases. Conversely, an API response can't show that a user can finish a task.
@@ -40,12 +40,25 @@ Consider two calculations with the same arithmetic:
 The distinction is the obligation and the cost of reaching the cases, not whether
 the function is pure. Don't turn this preference into a purge of existing tests.
 
-## Fractal testing: what each boundary adds
+## Fractal testing: a working system at each scale
+
+The [Testing Trophy](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications)
+guides investment. [Fractal testing](https://habr.com/ru/articles/510824/)
+(Dmitry Karlovsky, 2020, Russian) guides composition. Both links are optional.
+We keep full-system tests for risks a smaller setup cannot expose.
+
+Start at a capability, not a file. Its component includes the entry point **and
+the real code behind it**. Give it a controlled environment, not a mock of each
+step. A job that calls a parser should run the parser. A job that writes a
+transaction may need a real database. Control the clock, inputs and external
+services where needed. A simulated provider doesn't prove compatibility.
 
 At each scale ask: what does this component promise that its children don't?
 If there is no distinct promise, skip the extra suite. If the child is private,
 exercise its behavior through the enclosing interface. Don't manufacture public
-boundaries to fit a diagram.
+boundaries to fit a diagram. Check that the lower tests really cover a case
+before relying on them. If a parent exposes a missed rule, reproduce it at
+the smallest stable boundary that owns it. Keep the composition check too.
 
 Example: an editor imports a document through a public decoder.
 
@@ -60,8 +73,20 @@ That variation tests a new failure, even though the library already accepts both
 encodings. If the decoder is just an implementation detail, move the relevant
 matrix to the import command instead of testing both.
 
-Name scenarios by the outcome a reader can rely on. A contributor should be able
-to find the protected rules without reconstructing the production call graph.
+The same import scenario can run against memory or a real file system when the
+contract stays the same. Vary the environment, not the expected behavior. State
+what each run can establish: an in-memory run says nothing about file permissions.
+Share setup where useful; don't build a universal driver to force reuse.
+
+For UI actions prefer roles and labels or stable semantic test IDs across locales.
+Avoid DOM positions, styling classes and structural XPath. If wording or accessible
+naming is itself required, assert it: finding a test ID doesn't establish either.
+
+If each component needs the entire application to boot, measure startup and
+reset time. Look for eager initialization or hidden global state. Propose a
+smaller start path before mocking the product apart. When feasible run affected
+dependencies before their consumers to help localize failures. The first failure
+is a lead, not proof of cause. Keep required gates.
 
 ## When examples leave a gap
 

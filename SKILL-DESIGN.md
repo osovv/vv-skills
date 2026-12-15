@@ -1,5 +1,11 @@
 # Designing a VV skill
 
+Use the [engineering philosophy](ENGINEERING_PHILOSOPHY.md) to settle design
+preferences. Keep the relevant choice and reason in the installed skill; never
+make an agent using the skill fetch contributor material. The essay doesn't
+ship with the skills. For more sources, see the
+[design reading notes](skills/vv-codebase-design/references/sources.md).
+
 Start with a request and the result the user wants. Then change one detail that
 should lead the agent to choose differently. If an existing skill already covers
 that choice, improve it before adding another.
@@ -10,8 +16,14 @@ so that a quote and an invoice always agree. If the two documents follow indepen
 rules, sharing the calculation just because the formulas match today could make it
 harder to change one without affecting the other.
 
-When revising a skill, read it in full. Identify what the edit replaces, what must
-stay the same and how to tell the two versions apart on the same task.
+Before adding a rule, ask whether the better fix is a project change, a shorter
+instruction or no change at all. When revising a skill, read it in full. Identify
+what the edit replaces, what must stay the same and how to tell the two versions
+apart on the same task.
+
+Check three things separately: does the result work, does it reflect the intended
+preference, and what happens on the next change? A passing test doesn't establish
+the last two.
 
 ## What belongs in the skill
 

@@ -44,7 +44,8 @@ project's language. An existing project template takes precedence.
 
 ### Summary
 
-Explain the problem and the resulting change in one or two sentences. Follow
+Explain the problem and the resulting change in one or two sentences. For a design
+change, say how callers' responsibilities change. Follow
 immediately with a visual that captures the central idea:
 
 - Replacement or refactor: compare the previous and resulting structures.
