@@ -1,9 +1,5 @@
 # Diagnose recurring workarounds
 
-Use the checkout-scoped history and project evidence from the review. Don't export
-transcripts or reconstruct private scripts. Without evidence of past episodes, you
-can demonstrate a broken project path, not how often agents worked around it.
-
 ## Group by operation, not command
 
 For each relevant episode identify the goal, the step that needed improvisation,
