@@ -10,20 +10,31 @@ in a loop. I think Rails is an excellent product and Active Record is a
 poor way to model a business. I want fewer unit tests and considerably
 more verification.
 
-Most of these opinions predate coding agents.
+Most of my engineering preferences took shape long before I started
+working with coding agents.
 
 What changed is how often I have to live with engineering decisions
 I didn't make myself.
 
-When I wrote the code, I could rely on my own judgment at the point of
-implementation. Today I increasingly rely on agents to make hundreds of
-small decisions on my behalf. Most of them will never appear in a
-specification. Many of them will never receive individual human review.
-And each of them changes the environment in which the next decision
-will be made.
+When I wrote the code myself, I made hundreds of small decisions as
+I went along. These days, agents almost always make those decisions
+for me.
 
-This essay is my attempt to explain the judgment I want those agents
-to exercise, where it comes from, and why I think it matters.
+Even when I write the spec myself, I make very few of those decisions.
+Most never make it into the spec. Many will never receive individual
+human review. And each of them changes the environment in which the
+next decision will be made.
+
+Chapters I through V describe how I designed, wrote and tested software
+before I worked with agents, and why I did it that way.
+
+Chapter VI describes what changed when agents started writing the code
+for me. I explain the judgment I want them to exercise and why I still
+care how the code is written even when I don't read it myself.
+
+In the epilogue, I explain why I built VV Skills and what I want
+agents to learn from them so I don't have to start from scratch
+every time I open a new session.
 
 ## I. What programming is
 
@@ -99,11 +110,12 @@ That's what I enjoy about [code_report's exploration of combinators](https://cod
 Once you can see all three solutions, you can go back to writing a
 perfectly good loop.
 
-I expect the same curiosity about what happens when two programs run
-at once. I value *Designing Data-Intensive Applications* because it
-makes you look inside an apparently simple read or write.
-You need that understanding long before anyone calls your system
-“high scale.” It only takes two requests to have a race.
+I'd like programmers to be just as curious about what happens when
+two programs access the same database at once. One of the things
+I love about *Designing Data-Intensive Applications* is how much it
+shows you about what happens behind a simple-looking database query.
+You don't need a high-load system to put that knowledge to use.
+It only takes two requests to have a race.
 
 Some of the most important things I've learned about software
 engineering came from outside computer science.
@@ -112,12 +124,13 @@ Nassim Nicholas Taleb's *Incerto* has had an enormous influence on how
 I think about uncertainty, what I can learn from experience and how I
 make decisions. That influence extends well beyond software.
 
-One of the more uncomfortable lessons I took from *Fooled by Randomness*
+One of the most important lessons I took from *Fooled by Randomness*
 is how difficult it can be to tell a good decision from a fortunate
 outcome.
 
-I can start a project on Monday and have a working product in the hands
-of customers two weeks later. I can also spend the next six months
+I can start a project on Monday. Two weeks later I might already be
+using the software I built to solve a fairly complex problem of my
+own. I can also spend the next six months
 regretting almost every engineering decision I made in those two weeks.
 At the end of the second week I have a very convincing demonstration
 of how well everything went.
@@ -157,7 +170,7 @@ Ruby today.
 For my own projects I almost always choose TypeScript. I like the type
 inference in OCaml better. In everyday work, though, TypeScript gives
 me a combination I find hard to beat: structural typing, excellent
-editor support, fast feedback and an enormous ecosystem. Depending on
+tooling, fast feedback and an enormous ecosystem. Depending on
 the job, I'd also consider Go or Rust, Python with the right team, or
 C# where that's the organization's standard.
 
@@ -184,12 +197,20 @@ might never encounter.
 Lately, with new projects, I've been enjoying seeing how far I can get
 with just SQLite.
 
-The funny thing is, I love Redis. I love Kafka, too. Redis is a
-wonderful example of how much you can express with a handful of
-well-chosen data structures. A sorted set can be an almost literal
-translation of a ranking problem. There's something genuinely beautiful
-about Kafka's abstraction of a durable, replayable log and the amount
-of autonomy it gives consumers.
+The funny thing is, I love Redis. One of the pleasures of knowing
+your data structures and algorithms is that you start recognizing
+them in the way people describe their problems. Halfway through an
+explanation you realize you're looking at a graph traversal. Sometimes
+the requirements for a ranking system read almost word for word like
+the API for a Redis sorted set.
+
+What I love about Redis is how many problems I can solve with almost
+no application code because somebody has already done a very good job
+of implementing and optimizing a handful of data structures.
+
+I love Kafka, too. There's something genuinely beautiful about a
+durable log that each consumer can read at its own pace and replay
+from wherever it needs to.
 
 I just don't want to operate either of them unless I have to.
 
@@ -278,8 +299,8 @@ know what to ask for.
 
 ### Data and behavior
 
-I prefer to separate data from behavior. I know what Martin Fowler means by an
-[anemic domain model](https://martinfowler.com/bliki/AnemicDomainModel.html).
+I prefer to separate data from behavior. I understand why Martin Fowler
+dislikes the [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html).
 If you've paid for an elaborate object model and all it does is ferry
 fields between services, what did you buy? My answer is usually to get
 rid of the elaborate object model. The pricing rules belong in the domain.
@@ -421,9 +442,9 @@ I have no objection to building that offer by filling a mutable map in
 a loop. If nobody else can see the map yet, who am I protecting by
 copying it on every insert? What I object to is editing the cart and
 silently changing the offer because the two still share that map.
-Clojure's [transients](https://clojure.org/reference/transients) let
-me make that distinction explicit. In another language a local variable
-may be all I need.
+In Clojure I can build the map with [transients](https://clojure.org/reference/transients)
+and put the immutable result of `persistent!` in the offer. In another
+language a local variable may be all I need.
 
 ## III. How I want application code to read
 
@@ -434,7 +455,8 @@ files to do that.
 
 ### The damage done by Clean Code
 
-I can't stand Robert C. Martin's *Clean Code* or *Clean Architecture*.
+I can't stand Robert C. Martin's *Clean Code* or *Clean Architecture*
+and say so at every opportunity.
 I think their influence on ordinary application development has been
 actively harmful. I've seen people learn to be embarrassed by an ordinary
 procedure and quite unembarrassed by the hundreds of files they put in
@@ -499,9 +521,11 @@ or the dependency the caller shouldn't have to supply.
 
 I wrote procedural code long before I worked with agents. I also spent
 a lot of time writing ReasonML, and I love the way Rich Hickey talks
-about values. In an operation like this one, I want both: a function
-that decides whether the offer is still valid, and a procedure that
-does something about the answer.
+about values.
+
+Back at the store, I've just clicked Buy. Is the $80 offer still
+valid, or are my ten minutes up? I want a pure function to answer
+that question and a procedure that tells me what happens next.
 
 I part company with a purely declarative approach when the order of
 events matters to the business. First we commit the acceptance.
