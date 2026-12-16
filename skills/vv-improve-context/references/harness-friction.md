@@ -1,8 +1,8 @@
 # Diagnose recurring workarounds
 
-Use only the supplied sanitized summaries and evidence in the review checkout. Don't
-retrieve transcripts or reconstruct private scripts. If no summaries are available,
-you can demonstrate a broken project path, not how often agents worked around it.
+Use the checkout-scoped history and project evidence from the review. Don't export
+transcripts or reconstruct private scripts. Without evidence of past episodes, you
+can demonstrate a broken project path, not how often agents worked around it.
 
 ## Group by operation, not command
 
