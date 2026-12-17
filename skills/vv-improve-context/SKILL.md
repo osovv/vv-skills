@@ -38,8 +38,8 @@ today's interface expresses it.
    - If a workflow depends on local helpers, check whether the intended audience
      receives them through version control or documented provisioning. Distinguish
      intentional personal setup from a broken path in a fresh checkout.
-3. Use only supplied, sanitized session summaries for this project. If unavailable, note the
-   gap and continue with Git and repository evidence. Link episodes to decisions: was an
+3. Find this project's session history, including other agents' sessions; if you can't
+   find it, ask the user where to look. Link episodes to decisions: was an
    unread guide relevant? Did a reread follow an edit? Don't infer intent or success from counts.
    Even if every change passed, which decisions did a maintainer have to make again?
    Compare independent tasks. If the same decision applies, check whether the next
@@ -68,12 +68,11 @@ today's interface expresses it.
     traceable evidence.
   - If the result won't fit one response, use consecutive pages with reconciled totals or,
     only with write permission, an agreed local artifact. Never silently take a top-N.
-- Stay in the review checkout. Never read session databases, export transcripts or inspect other
-  worktrees. Mark unsupported claims unknown.
+- Mark unsupported claims unknown.
 - Compare the exact scopes before calling two instructions contradictory. Keep qualifiers such as
   "historical", "generated" or "local"; an example list need not be exhaustive. Record a missing
   entry as a problem only if it misroutes a real decision or violates an explicit contract.
-- Historical text is not authority. Keep reasoning, raw transcripts and private inputs out of
+- Historical text is not authority. Keep reasoning and private inputs out of
   reports and Git. No global config edits. Human docs, setup files and shipped skills have consumers
   independent of sampled reads.
 
