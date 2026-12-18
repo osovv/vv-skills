@@ -23,11 +23,12 @@ an explicit pointer from the root. Resolve conflicting instructions rather than 
 
 ## What makes guidance useful?
 
-Two people share a grocery list on their phones: one adds milk at home and the other
-checks it off at the store.
+The seven examples below compare weak and useful guidance for the same product:
+a shared grocery list app.
 
-Suppose the team wants to keep a history of purchases. Compare what each version
-tells the next contributor about that decision.
+Two people share a list on their phones. One checks off milk after buying it, or
+the other removes it after finding a full carton in the fridge. Both actions take
+milk off the list, but only the purchase belongs in the history.
 
 | Purpose | Avoid | Prefer |
 |---|---|---|
