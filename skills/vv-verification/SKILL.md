@@ -3,7 +3,7 @@ name: vv-verification
 description: Use when designing or changing tests, including regression tests during a fix or feature. Reproduce defects, choose independent expectations or build a verification stack with static checks, live acceptance and formal methods. Use vv-verify to check a specific delivery and report evidence.
 ---
 
-# Build a verification stack
+# Design tests and verification
 
 What must be true? Which failures can we prevent, which should we catch automatically,
 and which need observation of the running system?
@@ -62,6 +62,10 @@ Apply the **Testing Trophy** to applications: rule out invalid states statically
 favor deterministic integration tests at the nearest stable consumer boundary with
 real internal collaborators, and reserve end-to-end runs for risks requiring the
 assembled system.
+
+When simulating an external system, keep your adapter real if its translation is at risk.
+State where the simulation starts. A local test can establish what the client sends, not
+what a deployed service accepts or records.
 
 **Test the operation, not its private methods.** Five private steps need zero direct
 tests. Don't mock them to verify call order or add production interfaces for mocking.

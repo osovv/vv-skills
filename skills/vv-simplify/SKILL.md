@@ -53,7 +53,8 @@ the entire implementation. Use these questions to find a better solution, not a 
   shorter path that forces every caller to use the same policy may cost more to undo.
 - **Reuse.** Search by responsibility and inspect real callers. Can an existing operation
   do the job with the same errors, lifetime and domain rules?
-- **Change the level.** Could one change at the owner replace several workarounds?
+- **Change the level.** Could a different input type, a platform facility or one change
+  at the owner eliminate several checks instead of just moving them?
   Conversely, could one local operation replace a general mechanism built for one case?
 - **Remove coordination.** Which facts have to agree? Can one be derived, or an ordering
   obligation disappear? Keep historical snapshots distinct from live values.
