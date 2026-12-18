@@ -26,19 +26,22 @@ an explicit pointer from the root. Resolve conflicting instructions rather than 
 The seven examples below compare weak and useful guidance for the same product:
 a shared grocery list app.
 
-Two people share a list on their phones. One checks off milk after buying it, or
-the other removes it after finding a full carton in the fridge. Both actions take
-milk off the list, but only the purchase belongs in the history.
+People in the same household can mark an item as bought or remove it because they
+no longer need it. Both actions take the item off the shared list, but only a
+purchase belongs in the history.
 
 | Purpose | Avoid | Prefer |
 |---|---|---|
-| Positioning | “The app has shared lists and checkboxes.” | “People who shop for the same household need to know what’s still missing so they don’t both buy milk.” |
+| Positioning | “The app has shared lists and checkboxes.” | “A shared shopping list helps people in the same household see what’s still needed so they don’t buy the same item twice.” |
 | Product principle | “Move checked items to a History tab.” | “Keep the shopping list short without losing the record of what people bought.” |
 | Glossary | “A completed item is done.” | “*Bought* means someone purchased it. *Removed* means the household no longer needs it. Only bought items belong in purchase history.” |
 | Engineering preference | “Put all list actions in `ListController`.” | “Use the same purchase rule for a single tap and for ‘Mark all as bought’ so both update history the same way.” |
-| Agent entry point | “Read the sync guide before every edit.” | “Before changing what happens when someone checks off an item, read the two-phone examples in the sync guide.” |
-| Review | “Check that the list syncs correctly.” | “If one person removes milk because there’s still some in the fridge, could the other phone show it as a purchase?” |
-| Verification | “Assert that tapping the checkbox calls `save`.” | “Check off milk on one phone. On the other, verify it’s gone from the shopping list and appears once in purchase history.” |
+| Agent entry point | “Before every change, check off an item on one phone and inspect the other.” | “Use `GLOSSARY.md` for domain terms and `VERIFICATION.md` to choose checks for a change.” |
+| Review | “Check that the list syncs correctly.” | “Can removing an item cause another shopper to see it as bought?” |
+| Verification | “Assert that tapping the checkbox calls `save`.” | “Mark an item as bought on one phone. On the other, verify it’s gone from the list and appears once in purchase history.” |
+
+**Match the scope to the reader.** Keep project-wide decisions and pointers in the
+agent entry point. The two-phone scenario belongs with the checks for shared lists.
 
 **Keep the decision, not just the example.** A redesign might replace the History tab
 with a search box. Shoppers should still be able to find yesterday’s purchases.
@@ -55,7 +58,7 @@ the authoritative glossary rather than defining them again.
 
 Start with what could go wrong for this product even after a rewrite. Check the risk
 against actual contracts, callers and protections. Try the same item with two actions:
-remove milk, then add it again and mark it bought. Both actions clear it from the list.
+remove it, then add it again and mark it bought. Both actions clear it from the list.
 Only the second should add a purchase. Checking the list alone would miss the mistake.
 
 If a check already prevents the failure, keep only the judgment the reviewer still needs.
