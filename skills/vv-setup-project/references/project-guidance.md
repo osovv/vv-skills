@@ -49,33 +49,25 @@ with a search box. Shoppers should still be able to find yesterday’s purchases
 **Don't turn a temporary limit into policy.** “Only two shoppers in the pilot” doesn't
 mean “Never let a third person join a list.” Keep the limit with the pilot.
 
-**Don't fill in the missing decision.** A shared list alone doesn't imply purchase history.
-If all you know is that checked items disappear, ask whether shoppers need to look up
-past purchases. Use the agreed terms in examples, tests and review questions. Link to
-the authoritative glossary rather than defining them again.
+## What belongs in REVIEW.md?
 
-## Review policy
+Write a short list of risks a reviewer might miss without knowing the product.
+What could still go wrong after a complete rewrite? Give each risk one bullet.
+Leave out general review advice, severity labels and lists of current bugs.
 
-Start with what could go wrong for this product even after a rewrite. Check the risk
-against actual contracts, callers and protections. Try the same item with two actions:
-remove it, then add it again and mark it bought. Both actions clear it from the list.
-Only the second should add a purchase. Checking the list alone would miss the mistake.
+For example, in a multi-tenant document editor, people can belong to several
+organizations and have different permissions in each. A review guide might say:
 
-If a check already prevents the failure, keep only the judgment the reviewer still needs.
-Don't turn current bugs into a permanent checklist.
+- Check that a user can't read or change another organization's documents without
+  permission, including through search results and shared links.
+- When a user switches organizations, look for cached documents or suggestions
+  from the previous organization.
+- Check that a background export includes only documents the requester can access
+  in the selected organization.
 
-For each project-specific rule identify **authority**, **scope or behavioral trigger**, **what
-failure looks like**, **obligation** (mandatory or advisory), **exceptions** and **evidence**.
-Say whether a mandatory rule protects the resulting state or forbids introducing a new violation.
-Do not silently grandfather a safety invariant. An apparent exception needs an authorized source.
-
-Use those distinctions to reason, not as required headings for every bullet. A question
-directs attention; it doesn't make every answer a blocker. Show the actual violation or regression.
-Link to the authority and checks where needed. If either is missing, record the gap.
-
-Walk a root rule through a package change and a cross-cutting change outside the package. Local
-guidance can add detail, not silently relax an applicable mandatory rule. Treat old examples as
-evidence of practice, not authorization. Don't start a second policy just for VV.
+These prompts protect tenant isolation without banning legitimate access to multiple
+organizations. Check the wording against the project's access rules. Don't infer
+exceptions from existing code.
 
 ## Verification guidance
 
