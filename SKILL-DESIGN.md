@@ -52,13 +52,9 @@ required template. Keep each rule in one place.
 - Where several solutions are valid, give a default and explain when to choose differently.
   Don't make a preferred implementation or visual style a requirement.
 
-Skip general tutorials. Use examples to illustrate a decision, not to supply facts for the
-next task. Before a comparison table, say what the reader should compare and give enough
-context to understand the choices. Prefer one familiar situation across rows when showing
-several sides of the same decision. A lookup table needs no invented story.
+Skip general tutorials. Use examples to illustrate a decision, not to supply facts for the next task. Before a comparison table, say what the reader should compare and give enough context to understand the choices. Prefer one familiar situation across rows when showing several sides of the same decision. A lookup table needs no invented story.
 
-Keep scored prompts out of examples. For conflicting instructions or unclear
-task boundaries, see [writing for agents](skills/vv-write-for-agents/SKILL.md).
+Keep scored prompts out of examples. For conflicting instructions or unclear task boundaries, see [writing for agents](skills/vv-write-for-agents/SKILL.md).
 
 ## Decide what to load
 

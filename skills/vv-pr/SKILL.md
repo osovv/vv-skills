@@ -209,8 +209,7 @@ Show the changed type or schema next to the code that relies on it.
 
 Align the arithmetic, then compare cases on both sides of the boundary.
 
-For example, a text editor used to move a word to the next line even when it fit
-exactly. Show how much room the line has, then compare where the word lands.
+For example, a text editor used to move a word to the next line even when it fit exactly. Show how much room the line has, then compare where the word lands.
 
 ```text
 Page width                 640 px

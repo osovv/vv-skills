@@ -2,9 +2,7 @@
 
 ## Unreleased
 
-- A general project setup request now covers nine areas, from product priorities to
-  live acceptance. The agent proposes fixes for gaps without requiring a file for
-  each area. Verification guidance separates test design from what today's checks prove.
+- A general project setup request now covers nine areas, from product priorities to live acceptance. The agent proposes fixes for gaps without requiring a file for each area. Verification guidance separates test design from what today's checks prove.
 - Skill descriptions now identify decisions that arise during a larger task, such as
   choosing an API, writing regression tests and checking the finished change. Each
   description stands alone. The VV planning workflow remains opt-in.

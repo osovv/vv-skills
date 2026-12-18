@@ -7,10 +7,7 @@ If the intended behavior is disputed, resolve it before turning today's output i
 
 ## Try both directions
 
-The table pairs each refactoring with a reason to do the opposite. In a text editor,
-if the Save button and Ctrl+S each repeat the steps for saving a file, extract one
-`save()` operation. If each already calls a helper that does nothing but forward to
-`save()`, remove the helpers and call `save()` directly.
+The table pairs each refactoring with a reason to do the opposite. In a text editor, if the Save button and Ctrl+S each repeat the steps for saving a file, extract one `save()` operation. If each already calls a helper that does nothing but forward to `save()`, remove the helpers and call `save()` directly.
 
 | Symptom | Candidate move | When to do the reverse |
 |---|---|---|

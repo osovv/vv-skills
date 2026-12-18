@@ -5,24 +5,15 @@ description: Prepares a repository for agents to make and verify changes. Use to
 
 # Set up a project
 
-Treat “set up this project” as a request to assess the whole path from a contributor's
-first decision to evidence that a change works. Don't ask the user to choose files or
-name the gaps first. For a narrower request, cover only the relevant items. Setting up
-review guidance doesn't require a product interview or a new test harness.
+Treat “set up this project” as a request to assess the whole path from a contributor's first decision to evidence that a change works. Don't ask the user to choose files or name the gaps first. For a narrower request, cover only the relevant items. Setting up review guidance doesn't require a product interview or a new test harness.
 
 ## 1. Discover before asking
 
-Start read-only. Inspect the repository and current edits. Trace a representative change
-through its consumers. Check contracts, examples, tests and CI. Look at relevant project
-history when the reason for a choice is unclear. Find the maintained sources of generated
-files. Don't inspect private session stores or global config.
-Discovery grants no live access. Confirm the target and permitted operations before any
-probe. Keep credentials and sensitive payloads out of artifacts.
+Start read-only. Inspect the repository and current edits. Trace a representative change through its consumers. Check contracts, examples, tests and CI. Look at relevant project history when the reason for a choice is unclear. Find the maintained sources of generated files. Don't inspect private session stores or global config. Discovery grants no live access. Confirm the target and permitted operations before any probe. Keep credentials and sensitive payloads out of artifacts.
 
 ### Setup checklist
 
-For a full setup, account for every row, including on repeat runs. These are questions
-for the agent to investigate, not an interview script or a list of files to create.
+For a full setup, account for every row, including on repeat runs. These are questions for the agent to investigate, not an interview script or a list of files to create.
 
 | Area | What can the next contributor do without the maintainer? |
 |---|---|
@@ -36,10 +27,7 @@ for the agent to investigate, not an interview script or a list of files to crea
 | Operation | Start an isolated instance, exercise a real workflow, inspect effects, diagnose failure and clean up. |
 | Live acceptance | Identify which claims need a deployed system, what access is approved and what evidence is still missing. |
 
-Use [project guidance](references/project-guidance.md) to locate existing answers. For a
-judgment call, look for a choice the owner has already explained in the conversation or
-project materials. What did they prefer, over what alternative, and why? Check the next
-plausible case. Today's implementation shows what happens, not necessarily what should happen.
+Use [project guidance](references/project-guidance.md) to locate existing answers. For a judgment call, look for a choice the owner has already explained in the conversation or project materials. What did they prefer, over what alternative, and why? Check the next plausible case. Today's implementation shows what happens, not necessarily what should happen.
 
 ### Investigate missing capabilities
 
@@ -59,19 +47,11 @@ guide only if a separate question remains:
 - [Agent harness](references/agent-harness.md) — when the missing capability is unclear
   or you need to choose between existing tools, instructions, a driver and a product change.
 
-Lead with the most consequential gap. For each gap show the evidence, the decision or
-operation it affects and the smallest proposed fix at its source. Group the rest briefly
-as covered, unverified or not applicable, with reasons. Missing files alone aren't gaps.
-For an empty repo, start from agreed goals and flag what cannot be exercised yet.
-For an assessment-only request, stop here.
+Lead with the most consequential gap. For each gap show the evidence, the decision or operation it affects and the smallest proposed fix at its source. Group the rest briefly as covered, unverified or not applicable, with reasons. Missing files alone aren't gaps. For an empty repo, start from agreed goals and flag what cannot be exercised yet. For an assessment-only request, stop here.
 
 ## 2. Establish policy and permission
 
-Bring a proposal the owner can review. Draft the key wording in the conversation and
-show which decision it changes. Mark inferred priorities as proposals, not policy.
-Don't turn a preference into a blocking check. For competing implementations, consult
-`vv-codebase-design` if available. Ask only about unresolved choices in scope, one at
-a time, with a concrete example and recommendation:
+Bring a proposal the owner can review. Draft the key wording in the conversation and show which decision it changes. Mark inferred priorities as proposals, not policy. Don't turn a preference into a blocking check. For competing implementations, consult `vv-codebase-design` if available. Ask only about unresolved choices in scope, one at a time, with a concrete example and recommendation:
 
 - Which failures must never happen? Which contracts or ownership boundaries are mandatory?
 - If two implementations compete, which one should future changes follow? Are there sanctioned
@@ -96,9 +76,7 @@ For an approved harness, implement the missing step in the project's toolchain.
 If a command works but nobody finds it, repair the entry point or nearest example.
 If it lacks a capability, prefer extending it over adding a parallel command.
 
-1. Route agents from the existing entry point to applicable decisions **before** implementation.
-   Give reviewers project-specific failures to look for, not a copy of the review procedure.
-   Point authors and reviewers of tests to the same verification guidance.
+1. Route agents from the existing entry point to applicable decisions **before** implementation. Give reviewers project-specific failures to look for, not a copy of the review procedure. Point authors and reviewers of tests to the same verification guidance.
 2. Implement the agreed protections in the project's toolchain, starting with the most
    consequential gap. If a narrower API or type would require an unapproved product change,
    propose it separately rather than widening setup.
@@ -118,10 +96,7 @@ If it lacks a capability, prefer extending it over adding a parallel command.
 - For a harness, actually perform the operation on the intended build, observe its result,
   exercise a safe failure where relevant and clean up only resources owned by the run.
   Check what the next agent receives, not just what exists on this machine.
-- Walk a representative change and an unrelated one from the contributor's entry point.
-  Without relying on the setup conversation, show which guidance changes a decision,
-  what mistake it helps catch and when it can be skipped. This checks the path, not
-  whether every model will follow it.
+- Walk a representative change and an unrelated one from the contributor's entry point. Without relying on the setup conversation, show which guidance changes a decision, what mistake it helps catch and when it can be skipped. This checks the path, not whether every model will follow it.
 - Reassess the same inputs: a second pass should not append duplicate headings, rules, commands
   or skills. Preserve local decisions on reruns. If checks cannot run, report the exact gap;
   no claim of working setup for that part.

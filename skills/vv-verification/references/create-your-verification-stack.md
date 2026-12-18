@@ -18,8 +18,7 @@
 Map claims to evidence and make the checks runnable with the repository's existing tools.
 A working stack consists of:
 
-- A maintained map (`VERIFICATION.md` or equivalent) from claims to expectations,
-  commands or procedures, evidence, gaps and owners.
+- A maintained map (`VERIFICATION.md` or equivalent) from claims to expectations, commands or procedures, evidence, gaps and owners.
 - Runnable checks and a way to operate and inspect the product at the relevant boundaries.
   Existing commands and drivers can be sufficient.
 - A maintenance trigger and an owner for changes to each check and its documented contract.
@@ -66,8 +65,7 @@ environment you cannot inspect.
 
 ## Combine protections for one outcome
 
-Compare which failures each check can catch for the same user action. For example,
-a reader switches a news app to dark mode and expects it to stay dark after reopening.
+Compare which failures each check can catch for the same user action. For example, a reader switches a news app to dark mode and expects it to stay dark after reopening.
 
 | Protection | Failure it can reveal | What it leaves open |
 |---|---|---|
@@ -108,46 +106,28 @@ by rote. Automation doesn't retire required live acceptance or human approval.
 
 ## Write VERIFICATION.md
 
-Use the project's existing verification location, otherwise `VERIFICATION.md` at the root.
-For a small project a paragraph next to an existing README command can answer both
-questions below. Use actual project decisions and commands, not the example as a template.
+Use the project's existing verification location, otherwise `VERIFICATION.md` at the root. For a small project a paragraph next to an existing README command can answer both questions below. Use actual project decisions and commands, not the example as a template.
 
 ### How to design checks
 
-State the project's testing preferences as choices a contributor can apply to a new case.
-Keep the reason and the exception. For example:
+State the project's testing preferences as choices a contributor can apply to a new case. Keep the reason and the exception. For example:
 
-> For persistence, exercise the public operation with real local storage. Read back through
-> a fresh instance so an in-memory copy can't hide a missed write. Test a standalone
-> conversion rule directly when storage doesn't affect the answer.
+> For persistence, exercise the public operation with real local storage. Read back through a fresh instance so an in-memory copy can't hide a missed write. Test a standalone conversion rule directly when storage doesn't affect the answer.
 
-If using the Testing Trophy or fractal testing, explain the decision, not just the name.
-Which components work together in the test? What new failure can the next level expose?
-When simulating a remote service, say where the simulation begins and keep the real adapter
-in the test when its translation matters. Don't promote today's test limitations to policy.
+If using the Testing Trophy or fractal testing, explain the decision, not just the name. Which components work together in the test? What new failure can the next level expose? When simulating a remote service, say where the simulation begins and keep the real adapter in the test when its translation matters. Don't promote today's test limitations to policy.
 
 ### How to use today's checks
 
-Start from the question, not a list of commands. For each material claim, identify its
-independent expectation, check, observable evidence, remaining gap, owner and required
-timing. Share common setup and ownership across entries. Link to maintained prerequisites,
-fixtures and evidence locations. Record variable names, never credentials.
+Start from the question, not a list of commands. For each material claim, identify its independent expectation, check, observable evidence, remaining gap, owner and required timing. Share common setup and ownership across entries. Link to maintained prerequisites, fixtures and evidence locations. Record variable names, never credentials.
 
-This example separates two promises in a notes app: saving an edit on a phone and
-syncing it to other devices. A user can keep typing offline while an earlier edit
-is still being sent. The notes team runs the local suite on every PR and requires
-the sandbox check before releasing sync changes.
+This example separates two promises in a notes app: saving an edit on a phone and syncing it to other devices. A user can keep typing offline while an earlier edit is still being sent. The notes team runs the local suite on every PR and requires the sandbox check before releasing sync changes.
 
 | Question | Check and expected observation | What remains open |
 |---|---|---|
 | Does a saved edit survive restart? | Run `make test-storage` with a disposable profile. A fresh reader must return the submitted text. | The UI may not send the edit. |
 | Can an old reply hide an unsynced edit? | In the authorized sandbox, delay the reply for edit A, save B offline, then deliver A's reply. B must still appear as unsynced. Remove the disposable note afterwards. | This doesn't show that another device received B. |
 
-Automated and live checks can overlap. Name the actual build, environment and effects
-observed; a simulated success doesn't establish what the deployed service recorded.
-Link to a repeatable [live procedure](#design-a-live-acceptance-procedure) where needed.
-For a required check with no usable path, mark it **missing**. Say which observation is
-blocked, who owns the gap and what would close it. Don't invent a command or imply a pass.
+Automated and live checks can overlap. Name the actual build, environment and effects observed; a simulated success doesn't establish what the deployed service recorded. Link to a repeatable [live procedure](#design-a-live-acceptance-procedure) where needed. For a required check with no usable path, mark it **missing**. Say which observation is blocked, who owns the gap and what would close it. Don't invent a command or imply a pass.
 
 ## Create the verification CLI
 

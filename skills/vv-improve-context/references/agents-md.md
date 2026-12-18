@@ -33,8 +33,7 @@ preserves a permission boundary; shortening the file is not grounds to hide it.
 
 ## Review an existing file
 
-Compare edits to a project's standing instructions. A contributor fixing a typo and
-one preparing a release both see the same file, but only one needs the sign-off steps.
+Compare edits to a project's standing instructions. A contributor fixing a typo and one preparing a release both see the same file, but only one needs the sign-off steps.
 
 | If a passage… | Smallest useful edit |
 |---|---|

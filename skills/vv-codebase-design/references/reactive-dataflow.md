@@ -1,10 +1,8 @@
 # Derive relationships; write sequences as procedures
 
-Identify what the value means before choosing a reactive primitive. Follow the language and
-framework already used by the project.
+Identify what the value means before choosing a reactive primitive. Follow the language and framework already used by the project.
 
-Compare the values and actions on a checkout page. Editing a quantity should update the
-subtotal immediately, but only pressing the order button should submit the order.
+Compare the values and actions on a checkout page. Editing a quantity should update the subtotal immediately, but only pressing the order button should submit the order.
 
 | Meaning | Starting point | Counterexample to check |
 |---|---|---|

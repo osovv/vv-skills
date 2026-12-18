@@ -1,7 +1,6 @@
 # Choose what the reader should compare
 
-To explain which price to display, compare two screens in a bike rental app.
-A customer booked a bike for $40. The shop now charges $45 for the same rental.
+To explain which price to display, compare two screens in a bike rental app. A customer booked a bike for $40. The shop now charges $45 for the same rental.
 
 | Screen | At booking | After a rate change | Which fact matters? |
 |---|---|---|---|

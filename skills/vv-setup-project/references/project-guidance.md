@@ -23,12 +23,9 @@ an explicit pointer from the root. Resolve conflicting instructions rather than 
 
 ## What makes guidance useful?
 
-The seven examples below compare weak and useful guidance for the same product:
-a shared grocery list app.
+The seven examples below compare weak and useful guidance for the same product: a shared grocery list app.
 
-People in the same household can mark an item as bought or remove it because they
-no longer need it. Both actions take the item off the shared list, but only a
-purchase belongs in the history.
+People in the same household can mark an item as bought or remove it because they no longer need it. Both actions take the item off the shared list, but only a purchase belongs in the history.
 
 | Purpose | Avoid | Prefer |
 |---|---|---|
@@ -40,14 +37,11 @@ purchase belongs in the history.
 | Review | “Check that the list syncs correctly.” | “Can removing an item cause another shopper to see it as bought?” |
 | Verification | “Assert that tapping the checkbox calls `save`.” | “Mark an item as bought on one phone. On the other, verify it’s gone from the list and appears once in purchase history.” |
 
-**Match the scope to the reader.** Keep project-wide decisions and pointers in the
-agent entry point. The two-phone scenario belongs with the checks for shared lists.
+**Match the scope to the reader.** Keep project-wide decisions and pointers in the agent entry point. The two-phone scenario belongs with the checks for shared lists.
 
-**Keep the decision, not just the example.** A redesign might replace the History tab
-with a search box. Shoppers should still be able to find yesterday’s purchases.
+**Keep the decision, not just the example.** A redesign might replace the History tab with a search box. Shoppers should still be able to find yesterday’s purchases.
 
-**Don't turn a temporary limit into policy.** “Only two shoppers in the pilot” doesn't
-mean “Never let a third person join a list.” Keep the limit with the pilot.
+**Don't turn a temporary limit into policy.** “Only two shoppers in the pilot” doesn't mean “Never let a third person join a list.” Keep the limit with the pilot.
 
 ## What belongs in REVIEW.md?
 
@@ -65,10 +59,7 @@ The left column shows three traps: vague advice, prescribing a fix and banning a
 
 ## Verification guidance
 
-Give test authors the team's approach to choosing boundaries and independent expectations,
-including exceptions. Give reviewers a pointer to that same guidance. Separately, show how
-to run the checks that exist today and what each result leaves open. A new method or changed
-guarantee can require a map update; another example in an existing suite usually doesn't.
+Give test authors the team's approach to choosing boundaries and independent expectations, including exceptions. Give reviewers a pointer to that same guidance. Separately, show how to run the checks that exist today and what each result leaves open. A new method or changed guarantee can require a map update; another example in an existing suite usually doesn't.
 
 ## Architecture and design
 
