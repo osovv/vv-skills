@@ -1,6 +1,6 @@
 ---
 name: vv-review
-description: Review one delivery (a PR, commit, task, or working diff) for regressions, avoidable duplication, project rules, or spec compliance. Also use for deep review of a change and scoped re-review. Report only.
+description: Reviews a PR, commit, task or working diff for regressions, avoidable duplication and unmet requirements. Use for code or spec review during delivery and scoped re-review after fixes. Reports findings without edits or an acceptance verdict.
 ---
 
 # Review a change

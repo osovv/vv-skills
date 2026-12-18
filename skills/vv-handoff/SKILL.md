@@ -1,6 +1,6 @@
 ---
 name: vv-handoff
-description: Use at the end of a session to write a project-local Markdown handoff note from already-visible context only.
+description: Writes a project-local Markdown handoff from visible context only. Use when asked to leave decisions, open questions and a next step for another session or contributor. Does not retrieve history.
 ---
 
 # Write a session handoff

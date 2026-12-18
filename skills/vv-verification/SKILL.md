@@ -1,6 +1,6 @@
 ---
 name: vv-verification
-description: Design, build or maintain a verification stack across static checks, automated tests, live acceptance and formal methods. Choose oracles, write behavioral tests or reproduce defects. Use vv-verify to exercise one delivery and report evidence.
+description: Designs and builds tests and verification strategies. Use when writing regression tests during a fix, choosing how to test a feature, reproducing a defect or planning static checks, live acceptance or formal verification.
 ---
 
 # Build a verification stack

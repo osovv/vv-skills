@@ -1,6 +1,6 @@
 ---
 name: vv-findings
-description: Record, reconcile, group or close confirmed review and audit findings in a shared Git repository. Use for debt triage or a cleanup plan, not to review a PR or fix product code.
+description: Tracks confirmed review and audit findings in Git. Use to triage debt, plan cleanup or reconcile existing records. Records or closes findings only with authorization. Does not fix product code.
 ---
 
 # Maintain unresolved findings

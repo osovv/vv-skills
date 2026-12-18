@@ -1,6 +1,6 @@
 ---
 name: vv-write-for-humans
-description: Draft, copyedit, restructure or audit engineering prose for people, including docs, PRs, reports, error messages and substantive replies. Preserve meaning and evidence. Not agent instructions.
+description: Drafts, edits or audits engineering prose for people while preserving meaning and evidence. Use for documentation, PR descriptions, reports, substantive replies and error messages written as part of a change.
 ---
 
 # Write for humans

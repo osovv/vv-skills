@@ -1,6 +1,6 @@
 ---
 name: vv-simplify
-description: Simplify the change we just implemented. Rethink the original task, apply a simpler solution and verify that the required behavior survives. Use for a cleanup pass on recent work, not design advice, a review report or a general refactor of an existing module.
+description: Simplifies a recent implementation and verifies that required behavior survives. Use for a dedicated cleanup pass on finished work, not for initial design or a general refactor of an existing module.
 ---
 
 # Simplify a finished change

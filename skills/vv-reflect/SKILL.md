@@ -1,6 +1,6 @@
 ---
 name: vv-reflect
-description: Reflect on a development session and propose durable lessons, runbooks or improvements to project instructions. Apply only individually approved proposals.
+description: Turns session evidence into proposed lessons, runbooks or project guidance. Use to reflect on how work went, what caused repeated corrections and what to do differently next time. Applies only individually approved proposals.
 ---
 
 # Reflect on a session

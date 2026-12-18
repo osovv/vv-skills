@@ -1,6 +1,6 @@
 ---
 name: vv-verify
-description: Verify one delivery against observable claims. Run project checks and use live acceptance where the claim needs the running system. Report evidence and limits. Use vv-verification to design or maintain the stack instead.
+description: Checks whether a specific change works as intended. Use before reporting completion or after a correction to run relevant checks, observe live behavior when needed and report evidence and gaps. Does not modify the product.
 ---
 
 # Verify the result

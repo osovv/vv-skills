@@ -1,6 +1,6 @@
 ---
 name: vv-execute
-description: Use when the user explicitly asks to execute a VV plan. Check the approved Markdown spec and plan, implement tasks in order, verify, collect required reviews, and commit.
+description: Implements an approved VV plan with verification, required reviews and authorized commits. Use only when the user explicitly requests VV plan execution, not for ordinary implementation tasks.
 ---
 
 # Execute an approved plan
