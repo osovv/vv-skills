@@ -34,7 +34,7 @@ People in the same household can mark an item as bought or remove it because the
 | Glossary | “A completed item is done.” | “*Bought* means someone purchased it. *Removed* means the household no longer needs it. Only bought items belong in purchase history.” |
 | Engineering preference | “Put all list actions in `ListController`.” | “Use the same purchase rule for a single tap and for ‘Mark all as bought’ so both update history the same way.” |
 | Agent entry point | “Before every change, check off an item on one phone and inspect the other.” | “Use `GLOSSARY.md` for domain terms and `VERIFICATION.md` to choose checks for a change.” |
-| Review | “Check that the list syncs correctly.” | “Can removing an item cause another shopper to see it as bought?” |
+| Review | “Check that the list syncs correctly.” | “Look for ways a change to the shopping list could create a false purchase or erase a real one.” |
 | Verification | “Assert that tapping the checkbox calls `save`.” | “Mark an item as bought on one phone. On the other, verify it’s gone from the list and appears once in purchase history.” |
 
 **Match the scope to the reader.** Keep project-wide decisions and pointers in the agent entry point. The two-phone scenario belongs with the checks for shared lists.
@@ -45,17 +45,23 @@ People in the same household can mark an item as bought or remove it because the
 
 ## What belongs in REVIEW.md?
 
-Write a short list of risks a reviewer might miss without knowing the product. What could still go wrong after a complete rewrite? Give each risk one bullet. Leave out general review advice, severity labels and lists of current bugs.
+Start with the product and the consequences of failure. What would a skilled reviewer new to this project be likely to overlook? Check your answers against the project's contracts and agreed decisions. Don't infer policy from the current implementation.
 
-Compare these review prompts for a multi-tenant document editor. A person can edit documents in one organization but only read them in another. Search and exports are limited to the organization currently selected.
+**Be specific about the risk, not the scenario.** Name the class of mistakes to look for. Let the reviewer choose how to investigate it in the change at hand.
+
+Compare these examples for a collaborative document editor. People can belong to several organizations with different permissions in each. They can keep editing offline and sync their changes when they reconnect.
 
 | Avoid | Prefer |
 |---|---|
-| “Check permissions.” | “Can a user carry edit rights from one organization into another where they only have read access?” |
-| “Clear the cache whenever someone switches organizations.” | “After switching organizations, can a user still see document titles from the previous organization in search suggestions?” |
-| “Never query more than one organization.” | “If a user belongs to two organizations, can an export from one include documents from the other?” |
+| “Never query more than one organization.” | “Check that permissions to read or edit documents in one organization don't grant the same rights in another.” |
+| “Clear the search cache when switching organizations.” | “Look for ways document content or metadata could leak across organizations.” |
+| “Retry pending edits when the WebSocket reconnects.” | “Look for ways concurrent edits or interruptions could silently lose or duplicate work.” |
+| “Make sure the editor is consistent.” | “Check that collaborators see the same document once their edits have synced.” |
+| “Check that queries are efficient.” | “Watch for work that grows disproportionately with document size or the number of collaborators.” |
 
-The left column shows three traps: vague advice, prescribing a fix and banning a legitimate operation such as listing the organizations a user can switch to. Put only the relevant risks in `REVIEW.md`, not the comparison table. Check them against the project's access rules rather than inferring permissions from existing code.
+Before keeping a point, try it against a different implementation. Would it still matter after a rewrite? Could it reveal more than one defect? Would it discourage a legitimate change, such as an authorized view across organizations?
+
+Write a short list, one bullet per distinct risk. Combine overlapping points. Leave out the comparison table, severity labels, general review advice and lists of current bugs. Put repeatable test scenarios in the verification guide.
 
 ## Verification guidance
 
