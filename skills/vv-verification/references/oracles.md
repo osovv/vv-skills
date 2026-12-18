@@ -104,11 +104,18 @@ Treat an LLM judge as one oracle, not as ground truth.
 
 ### Differential oracle
 
-Compare the new implementation against a reference implementation, a previous version, or a second
-independent implementation on the same inputs. General testing theory, not a specific source.
+Compare versions or independent implementations from equivalent starting states with the same inputs. Decide whether the contract requires compatibility or whether you're using differences to find questions. Check that both runs completed and that you observed the relevant effects.
 
-Strong when the reference is trusted and the input space is representative; weak when both
-implementations share the same misunderstanding.
+Suppose two search engines must return every matching title, in any order. The catalog contains exactly two matches, A and B.
+
+| Observation | Avoid | Prefer |
+|---|---|---|
+| The comparison command exited successfully. | “Both engines agree.” | Check whether success means it collected both results or actually enforced equality. |
+| Both return only A. | “Both are correct.” | Check against the catalog. Both missed B. |
+| One returns A, B and the other B, A. | “The new engine regressed.” | Accept both orders. The contract allows either. |
+| One returns A, B and the other only A. | “Trust the older engine.” | Use the catalog to identify which result is incomplete. |
+
+Without an independent expectation, report a difference, not a verdict about which version is wrong. If exact compatibility is itself required, a difference in a promised value violates that requirement even if the older behavior looks surprising.
 
 ### Metamorphic oracle
 
