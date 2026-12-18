@@ -25,17 +25,22 @@ Check three things separately: does the result work, does it reflect the intende
 preference, and what happens on the next change? A passing test doesn't establish
 the last two.
 
+## Write a description that stands alone
+
+Write for an agent choosing among installed skills. Lead with what the skill does and
+the result it returns. Prefer third person (“Reviews a change…”). Name the request or
+decision that calls for it, including work inside a larger task. An agent implementing
+a feature may need to design a test before anyone mentions testing.
+
+Distinguish neighboring skills by outcome: review returns findings, verification returns
+evidence and acceptance returns a decision. Add an exclusion only where a plausible
+request could go either way. Keep explicit opt-ins visible. Leave procedures and referrals
+to other skills in the body: the user may have installed this skill alone.
+
+Read the description on its own, then beside its closest alternative. Try a task that
+changes from one activity to another and a similar task where switching is unnecessary.
+
 ## What belongs in the skill
-
-Write the `description` for the agent choosing among installed skills. Name the request or
-decision that calls for the skill and the result it returns. If the decision comes up inside
-a larger task, say when to use the skill. An agent implementing a feature may need to design
-a test before anyone mentions testing. Keep explicit opt-ins explicit.
-
-Distinguish the closest alternative: review returns findings, verification returns evidence
-and acceptance returns a decision. Try a request that changes from one activity to another
-and a similar request where switching would be unnecessary. Don't turn the catalog into a
-mandatory sequence.
 
 Use the body of `SKILL.md` for decisions the agent is likely to miss. There is no
 required template. Keep each rule in one place.
