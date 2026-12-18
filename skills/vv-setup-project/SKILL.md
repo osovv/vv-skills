@@ -31,6 +31,8 @@ Use [project guidance](references/project-guidance.md) to locate existing answer
 
 ### Investigate missing capabilities
 
+When assessing or designing the project's verification strategy, use `vv-verification` if available. Otherwise, start from the project's existing checks and identify which claims they can and cannot establish.
+
 Look for checks contributors repeat by hand in reviews, release instructions and past fixes. Use [engineering guardrails](references/engineering-guardrails.md) to explore what the project could prevent, reject or flag automatically. If no built-in rule fits, consider a small custom lint rule, analyzer or repository script. Don't wait for the user to suggest a tool.
 
 For application setup, start from the documented prerequisites without relying on the maintainer's terminal or this conversation. Can you perform one real operation, inspect the effects and explain a failure? Can you vary an input or inspect the relevant state before it disappears? A scripted demo alone answers only the questions its author asked.
@@ -74,10 +76,7 @@ If it lacks a capability, prefer extending it over adding a parallel command.
 2. Implement the agreed protections in the project's toolchain, starting with the most
    consequential gap. If a narrower API or type would require an unapproved product change,
    propose it separately rather than widening setup.
-3. Map each claim to its independent expectation, command or procedure, observable result,
-   required timing, evidence location, known gap and owner. Wire commands into the existing
-   runner and agreed CI boundary. Use `vv-verification` for advanced stack design if available.
-   Never invent a command to fill the map.
+3. Connect approved checks to the existing runner and agreed CI gates. Link to the project's verification guide from the contributor entry point. Report missing checks rather than inventing commands.
 4. Offer a project-local skill only for a genuinely local multi-step operation (e.g. provisioning,
    exercising and safely tearing down a sandbox) or explicit standalone distribution. Don't
    generate copies of global review, verification or maintenance instructions.

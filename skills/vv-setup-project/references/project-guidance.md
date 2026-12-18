@@ -63,9 +63,9 @@ Before keeping a point, try it against a different implementation. Would it stil
 
 Write a short list, one bullet per distinct risk. Combine overlapping points. Leave out the comparison table, severity labels, general review advice and lists of current bugs. Put repeatable test scenarios in the verification guide.
 
-## Verification guidance
+## What belongs in VERIFICATION.md?
 
-Give test authors the team's approach to choosing boundaries and independent expectations, including exceptions. Give reviewers a pointer to that same guidance. Separately, show how to run the checks that exist today and what each result leaves open. A new method or changed guarantee can require a map update; another example in an existing suite usually doesn't.
+Use `vv-verification` if available to design the project's verification strategy and write `VERIFICATION.md` or its existing equivalent. Otherwise, document how to design tests, run existing checks and interpret their results.
 
 ## Architecture and design
 
