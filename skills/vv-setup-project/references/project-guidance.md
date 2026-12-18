@@ -51,23 +51,17 @@ mean “Never let a third person join a list.” Keep the limit with the pilot.
 
 ## What belongs in REVIEW.md?
 
-Write a short list of risks a reviewer might miss without knowing the product.
-What could still go wrong after a complete rewrite? Give each risk one bullet.
-Leave out general review advice, severity labels and lists of current bugs.
+Write a short list of risks a reviewer might miss without knowing the product. What could still go wrong after a complete rewrite? Give each risk one bullet. Leave out general review advice, severity labels and lists of current bugs.
 
-For example, in a multi-tenant document editor, people can belong to several
-organizations and have different permissions in each. A review guide might say:
+Compare these review prompts for a multi-tenant document editor. A person can edit documents in one organization but only read them in another. Search and exports are limited to the organization currently selected.
 
-- Check that a user can't read or change another organization's documents without
-  permission, including through search results and shared links.
-- When a user switches organizations, look for cached documents or suggestions
-  from the previous organization.
-- Check that a background export includes only documents the requester can access
-  in the selected organization.
+| Avoid | Prefer |
+|---|---|
+| “Check permissions.” | “Can a user carry edit rights from one organization into another where they only have read access?” |
+| “Clear the cache whenever someone switches organizations.” | “After switching organizations, can a user still see document titles from the previous organization in search suggestions?” |
+| “Never query more than one organization.” | “If a user belongs to two organizations, can an export from one include documents from the other?” |
 
-These prompts protect tenant isolation without banning legitimate access to multiple
-organizations. Check the wording against the project's access rules. Don't infer
-exceptions from existing code.
+The left column shows three traps: vague advice, prescribing a fix and banning a legitimate operation such as listing the organizations a user can switch to. Put only the relevant risks in `REVIEW.md`, not the comparison table. Check them against the project's access rules rather than inferring permissions from existing code.
 
 ## Verification guidance
 
