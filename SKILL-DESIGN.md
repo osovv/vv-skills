@@ -27,9 +27,15 @@ the last two.
 
 ## What belongs in the skill
 
-Write the `description` for the agent choosing among installed skills. Name the request
-that should trigger the skill and the result it returns. Distinguish the closest alternative:
-review returns findings, verification returns evidence and acceptance returns a decision.
+Write the `description` for the agent choosing among installed skills. Name the request or
+decision that calls for the skill and the result it returns. If the decision comes up inside
+a larger task, say when to use the skill. An agent implementing a feature may need to design
+a test before anyone mentions testing. Keep explicit opt-ins explicit.
+
+Distinguish the closest alternative: review returns findings, verification returns evidence
+and acceptance returns a decision. Try a request that changes from one activity to another
+and a similar request where switching would be unnecessary. Don't turn the catalog into a
+mandatory sequence.
 
 Use the body of `SKILL.md` for decisions the agent is likely to miss. There is no
 required template. Keep each rule in one place.

@@ -34,7 +34,11 @@ Distinguish established mechanisms, observed behavior and working hypotheses in 
    clearly delimited blocks with stable query IDs.
 3. End with the immediate task, output, required evidence and when to stop or report a
    blocker. Can the agent claim success by weakening the check? Remove that escape.
-4. Re-read against the active context. Resolve stale or conflicting instructions. Remove
+4. For standing guidance, try a different legitimate task. Would the wording forbid it
+   just because it was out of scope today? Preserve the decision and its reason, not just
+   the example. For a skill description, name when the decision arises and what the skill
+   delivers, including any required opt-in.
+5. Re-read against the active context. Resolve stale or conflicting instructions. Remove
    fields that don't disambiguate, constrain, correct a known error or make success testable.
 
 Use the project's schema. In `.vv/` Markdown, keep component and task IDs in headings and

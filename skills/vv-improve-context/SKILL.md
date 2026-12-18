@@ -41,6 +41,9 @@ today's interface expresses it.
 3. Find this project's session history, including other agents' sessions; if you can't
    find it, ask the user where to look. Link episodes to decisions: was an
    unread guide relevant? Did a reread follow an edit? Don't infer intent or success from counts.
+   For a missed skill, check what the agent could see when the decision arose, including
+   mid-task. An earlier load doesn't prove the guidance survived a context change. Separate
+   a missing trigger from a rule that was available but didn't help.
    Even if every change passed, which decisions did a maintainer have to make again?
    Compare independent tasks. If the same decision applies, check whether the next
    contributor can find **why** it applies. Preserve exceptions and reserved decisions.
