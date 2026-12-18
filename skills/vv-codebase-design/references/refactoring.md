@@ -7,9 +7,10 @@ If the intended behavior is disputed, resolve it before turning today's output i
 
 ## Try both directions
 
-Compare when to share code and when to separate it. For example, a shop's cart and
-receipt may need the same discount rule even though they display prices differently.
-Sharing the calculation need not tie the two layouts together.
+The table pairs each refactoring with a reason to do the opposite. In a text editor,
+if the Save button and Ctrl+S each repeat the steps for saving a file, extract one
+`save()` operation. If each already calls a helper that does nothing but forward to
+`save()`, remove the helpers and call `save()` directly.
 
 | Symptom | Candidate move | When to do the reverse |
 |---|---|---|
