@@ -22,7 +22,7 @@ For a full setup, account for every row, including on repeat runs. These are que
 | Entry point | Find the instructions, package rules and local skills the host actually delivers before acting. |
 | Engineering | Choose between plausible designs using agreed principles, exceptions and a sound example, including UI conventions where relevant. |
 | Review | Recognize costly failures specific to this product and distinguish a blocker from a preference. |
-| Prevention | Rely on a type, API, test or CI check instead of remembering a recurring mechanical rule. |
+| Engineering guardrails | Let tools catch recurring mistakes instead of relying on someone to spot them in every review. |
 | Verification | Design a meaningful test, run the right checks and explain what a passing result leaves open. |
 | Operation | Start an isolated instance, exercise a real workflow, inspect effects, diagnose failure and clean up. |
 | Live acceptance | Identify which claims need a deployed system, what access is approved and what evidence is still missing. |
@@ -30,6 +30,8 @@ For a full setup, account for every row, including on repeat runs. These are que
 Use [project guidance](references/project-guidance.md) to locate existing answers. For a judgment call, look for a choice the owner has already explained in the conversation or project materials. What did they prefer, over what alternative, and why? Check the next plausible case. Today's implementation shows what happens, not necessarily what should happen.
 
 ### Investigate missing capabilities
+
+Look for checks contributors repeat by hand in reviews, release instructions and past fixes. Use [engineering guardrails](references/engineering-guardrails.md) to explore what the project could prevent, reject or flag automatically. If no built-in rule fits, consider a small custom lint rule, analyzer or repository script. Don't wait for the user to suggest a tool.
 
 For application setup, start from the documented prerequisites without relying on the maintainer's terminal or this conversation. Can you perform one real operation, inspect the effects and explain a failure? Can you vary an input or inspect the relevant state before it disappears? A scripted demo alone answers only the questions its author asked.
 
@@ -56,13 +58,9 @@ Bring a proposal the owner can review. Draft the key wording in the conversation
 - Who may record unresolved findings under `.vv/findings/` and when? Keep review itself read-only.
   If the project opts in, document the write boundary, not a second copy of the ledger.
 
-Present what to keep, link, update, create and leave out. For each new guard, use
-[preventive checks](references/prevention.md) to propose the mechanism, cost and validation cases.
-Stop before writes until the scope is approved. Call out new dependencies, CI or permission changes
-and local skill registration for explicit approval. A setup request alone does not authorize
-enabling services, scheduling jobs, changing user configuration or publishing.
-Propose changes to product interfaces, access or infrastructure separately unless
-explicitly in scope.
+Present what to keep, link, update, create and leave out. For each proposed guardrail, show where it would run, what it would catch, what it would cost to maintain and how to test it.
+
+Stop before writes until the scope is approved. Call out new dependencies, CI or permission changes and local skill registration for explicit approval. A setup request alone does not authorize enabling services, scheduling jobs, changing user configuration or publishing. Propose changes to product interfaces, access or infrastructure separately unless explicitly in scope.
 
 ## 3. Build the approved path
 
