@@ -50,9 +50,7 @@ That question from *No Silver Bullet* and *Out of the Tar Pit* guides three choi
    mutation beats repeated copying when nobody observes intermediate state. Check aliases, shared
    writers and hidden I/O before calling it local. Separate a decision from its effects when
    doing so removes a real burden, not to manufacture layers.
-3. Before creating a second path, search for the responsibility under other names. Check
-   what the platform already handles. When replacing a known predecessor, inspect the
-   relevant operation there before assuming you need to rebuild it. If a
+3. Before creating a second path, search for the responsibility under other names. If a
    supported operation already fits the same contract and boundary, reuse it **on the first
    opportunity**. Extend its owner for a shared invariant. Keep independently changing concepts
    separate even if their current implementations look identical.
@@ -70,15 +68,6 @@ protocol or lets them combine operations in useful ways. A transaction can handl
 rollback; the application still says which writes belong together. Try one operation
 that breaks the pattern. Can you express it directly? Enforce a common shape when
 variation itself would violate a contract.
-
-For the first example others will copy, sketch a second operation with one different
-constraint. What must its author remember? If the same field is required for one operation
-and forbidden for another, try separate inputs before adding guards to every handler.
-Keep shared checks at the boundary that can enforce them. Don't build the second operation
-or a framework just to prove the point.
-
-After a correction, look for the same mistaken assumption elsewhere in the current change.
-Check a case where the original choice still makes sense before generalizing the fix.
 
 ## Go deeper only at the relevant decision
 

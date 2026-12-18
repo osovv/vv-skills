@@ -45,10 +45,8 @@ project's language. An existing project template takes precedence.
 ### Summary
 
 Explain the problem and the resulting change in one or two sentences. For a design
-change, say how callers' responsibilities change. When removing a capability, explain
-why keeping it was worse and who now owns any remaining risk. Include an experiment
-in the opening only if its result helps explain that decision. Follow immediately
-with a visual that captures the central idea:
+change, say how callers' responsibilities change. Follow
+immediately with a visual that captures the central idea:
 
 - Replacement or refactor: compare the previous and resulting structures.
 - New capability: show it in use.
