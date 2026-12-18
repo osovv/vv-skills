@@ -1,6 +1,6 @@
 ---
 name: vv-codebase-design
-description: Use before choosing data models, APIs, state ownership, queries, effects or module boundaries, including while implementing features, fixes and migrations. Design or simplify code from the caller's perspective. Skip mechanical edits. For a separate cleanup of finished work use vv-simplify.
+description: Use before choosing data models, APIs, state ownership, queries, effects or module boundaries, including while implementing features, fixes and migrations. Design or simplify code from the caller's perspective. Skip for mechanical edits. For a separate cleanup of finished work use vv-simplify.
 ---
 
 # Design for the next change
