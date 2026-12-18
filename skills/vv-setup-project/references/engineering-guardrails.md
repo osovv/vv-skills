@@ -8,7 +8,8 @@ Start with the project's toolchain. If no existing rule fits, consider a small p
 
 - **Dead code:** Use a tool like Knip to flag unused files and exports. Check for dynamic or external callers before deleting anything.
 - **Structural clones:** Use an existing structural clone detector or build a small one with a parser like `oxc-parser`. Let reviewers decide whether the matches should share an implementation.
-- **Project-specific rules:** Extend ESLint or Oxlint to flag calls that bypass an approved API. Use type-aware checks when the rule depends on the type of the receiver.
+- **Library wrappers:** Suppose `trackEvent()` checks the user's consent before sending analytics. Use ESLint’s `no-restricted-imports` to allow only the wrapper module to import `track` from the SDK. Point callers to `trackEvent()` in the error message.
+- **Custom rules:** If a built-in check can't express the rule, extend the project's linter. Use a type-aware check when two methods share a name but only one belongs to the restricted API.
 - **Missing files:** If Git ignores required translations, fix the ignore rule. A local pre-commit check can catch files missing from the index that remote CI will never see.
 
 ## Example: enforce dependency direction
