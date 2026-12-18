@@ -14,9 +14,7 @@ verification is not running the code; it is knowing what the right answer is.
 
 ## Agent-written tests and reward hacking
 
-An agent can optimize for the visible check instead of the requirement. This can
-happen even with a real integration test: the same misunderstanding can shape
-the fixture, implementation and assertions.
+You can satisfy the visible check and still miss the requirement. Even in a real integration test, the same misunderstanding can shape the fixture, implementation and assertions.
 
 1. State the obligation from the contract before choosing examples. Distinguish
    an approved example from a snapshot of today's behavior. A characterization

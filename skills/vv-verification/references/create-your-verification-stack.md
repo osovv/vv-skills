@@ -50,8 +50,7 @@ Read the repository before writing anything. Record what exists, not what you wi
   required to merge.
 - **Environments:** local, container, staging, production, sandboxes, required fixtures and
   access prerequisites. Record variable names, never credential values.
-- **Agent Harness:** tools the agent can use to operate and inspect a running product,
-  such as a CLI, browser or supported API. Trace the route from launch to cleanup.
+- **Agent Harness:** tools you can use to operate and inspect a running product, such as a CLI, browser or supported API. Trace the route from launch to cleanup.
 - **Observability:** logs, metrics, traces, screenshots, videos, and where they are stored.
 - **Deployment:** build, migration, rollout, rollback, and smoke procedure.
 - **Existing tests:** the directories, naming conventions, fixtures, and the tests that are known to
@@ -81,10 +80,7 @@ outcomes the suite doesn't anticipate.
 
 ## Design a live acceptance procedure
 
-Use the existing Agent Harness. Live means running the product, not using production.
-If the agent can't start, drive or inspect it, name the missing capability and
-propose the smallest setup change. For approved setup use `vv-setup-project` if
-available; otherwise extend the project's supported tools within scope.
+Use the existing Agent Harness. Live means running the product, not using production. If you can't start, drive or inspect it, name the missing capability and propose the smallest setup change. For approved setup use `vv-setup-project` if available; otherwise extend the project's supported tools within scope.
 
 Write a procedure another agent can repeat. When authorized, run it yourself:
 
@@ -131,8 +127,7 @@ Automated and live checks can overlap. Name the actual build, environment and ef
 
 ## Create the verification CLI
 
-Prefer thin CLI entry points over long prose. A command that produces evidence is testable,
-reusable, and cheaper for an agent than a wall of instructions.
+Prefer thin CLI entry points over long prose. You can test and reuse a command that produces evidence instead of repeating a long manual procedure.
 
 - Use the repository's own runner: package scripts, a Makefile or justfile, a scripts directory, or
   the language's standard task runner.

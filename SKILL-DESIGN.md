@@ -42,8 +42,9 @@ changes from one activity to another and a similar task where switching is unnec
 
 ## What belongs in the skill
 
-Use the body of `SKILL.md` for decisions the agent is likely to miss. There is no
-required template. Keep each rule in one place.
+In `SKILL.md` and its guides, address the reader directly. Write “Check the result” or “Can you verify it?” rather than “The agent should check the result.” Name a different actor when the distinction matters, such as an independent reviewer.
+
+Focus on decisions the reader is likely to miss. There is no required template. Keep each rule in one place.
 
 - Put permissions, protected content and approval stops **before** the actions they govern.
   A request for source in chat alone doesn't authorize a temporary file.

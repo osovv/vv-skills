@@ -32,7 +32,4 @@ recurring operation record how to select the target, bound the query, identify p
 results and interpret the output. Keep credentials, raw records and sensitive links
 out of shared artifacts.
 
-Validate the path against a known permitted observation in the intended environment.
-Can the agent distinguish a known event from an empty result, wrong target or refused
-request? If only a local substitute was exercised, name it and leave remote access
-unverified. Don't induce a live fault to demonstrate an alert.
+Validate the path against a known permitted observation in the intended environment. Can you distinguish a known event from an empty result, wrong target or refused request? If you exercised only a local substitute, name it and leave remote access unverified. Don't induce a live fault to demonstrate an alert.

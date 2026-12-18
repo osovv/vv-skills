@@ -71,7 +71,7 @@ interpretation.
 
 ## Negation: action vs topic
 
-Keep explicit limits on actions or disclosure. When a vague prohibition leaves the agent guessing what to deliver, describe the expected behavior instead.
+Keep explicit limits on actions or disclosure. When a vague prohibition leaves the recipient guessing what to deliver, describe the expected behavior instead.
 
 The examples below compare instructions for a short incident update. Customers report that photos won't load. The team has confirmed the symptom but not the cause.
 

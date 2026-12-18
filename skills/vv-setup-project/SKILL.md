@@ -13,7 +13,7 @@ Start read-only. Inspect the repository and current edits. Trace a representativ
 
 ### Setup checklist
 
-For a full setup, account for every row, including on repeat runs. These are questions for the agent to investigate, not an interview script or a list of files to create.
+For a full setup, account for every row, including on repeat runs. These are questions for you to investigate, not an interview script or a list of files to create.
 
 | Area | What can the next contributor do without the maintainer? |
 |---|---|
@@ -31,19 +31,15 @@ Use [project guidance](references/project-guidance.md) to locate existing answer
 
 ### Investigate missing capabilities
 
-For application setup, imagine the maintainer's terminal is gone. Can a fresh agent
-perform one real operation, inspect the effects and explain a failure? When the result
-raises a new question, can the agent vary an input or inspect the interesting state
-before it disappears? A scripted demo alone answers only the questions its author asked.
-Skip harness work for unrelated setup. Start with the most specific match. Open another
-guide only if a separate question remains:
+For application setup, start from the documented prerequisites without relying on the maintainer's terminal or this conversation. Can you perform one real operation, inspect the effects and explain a failure? Can you vary an input or inspect the relevant state before it disappears? A scripted demo alone answers only the questions its author asked.
+
+Skip harness work for unrelated setup. Start with the most specific match. Open another guide only if a separate question remains:
 
 - [Environment isolation](references/environment-isolation.md) — run multiple checkouts
   or tasks side by side without interference or resource exhaustion.
 - [Runtime feedback](references/runtime-feedback.md) — connect actions to live processes,
   browser events, logs and resulting state.
-- [Operational access](references/operational-access.md) — establish which deployment
-  and telemetry evidence an agent or operator can obtain in each environment.
+- [Operational access](references/operational-access.md) — establish which deployment and telemetry evidence you can obtain in each environment and what requires an operator.
 - [Agent harness](references/agent-harness.md) — when the missing capability is unclear
   or you need to choose between existing tools, instructions, a driver and a product change.
 
