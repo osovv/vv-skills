@@ -52,7 +52,9 @@ narrower request. Do not invent a spec when none was supplied.
 - **Code:** read each hunk in its enclosing operation. For each deletion or replacement, name the
   guarantee it provided and find its new owner. Trace callers, callees, failures and affected
   consumers, including unchanged code. Try a concrete input, state or ordering that would break
-  the contract. Check whether the tests would notice.
+  the contract. Check whether the tests would notice. When reviewing tests, use the
+  project's verification guidance. Could a test pass because it replaces the component
+  whose behavior is at risk? Distinguish a missing guarantee from a style preference.
 - **Reuse:** for each new responsibility, search by behavior, domain vocabulary and call sites,
   not just the new symbol. Compare the existing owner's contract, dependency direction, errors
   and lifecycle. An unnecessary **first** duplicate of an accessible, compatible implementation

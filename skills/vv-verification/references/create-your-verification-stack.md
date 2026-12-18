@@ -7,12 +7,8 @@
 - [Combine protections for one outcome](#combine-protections-for-one-outcome)
 - [Design a live acceptance procedure](#design-a-live-acceptance-procedure)
 - [Write VERIFICATION.md](#write-verificationmd)
-  - Commands
-  - Live acceptance
-  - Claim map
-  - Environments and fixtures
-  - Known gaps
-  - Maintenance
+  - [How to design checks](#how-to-design-checks)
+  - [How to use today's checks](#how-to-use-todays-checks)
 - [Create the verification CLI](#create-the-verification-cli)
 - [Decide whether a local skill adds value](#decide-whether-a-local-skill-adds-value)
 - [The smallest useful stack](#the-smallest-useful-stack)
@@ -22,7 +18,8 @@
 Map claims to evidence and make the checks runnable with the repository's existing tools.
 A working stack consists of:
 
-- `VERIFICATION.md` — claim → oracle → command or procedure → evidence → gap → owner.
+- A maintained map (`VERIFICATION.md` or equivalent) from claims to expectations,
+  commands or procedures, evidence, gaps and owners.
 - Runnable checks and a way to operate and inspect the product at the relevant boundaries.
   Existing commands and drivers can be sufficient.
 - A maintenance trigger and an owner for changes to each check and its documented contract.
@@ -112,59 +109,43 @@ by rote. Automation doesn't retire required live acceptance or human approval.
 ## Write VERIFICATION.md
 
 Use the project's existing verification location, otherwise `VERIFICATION.md` at the root.
-Adapt the example to the project's actual commands, owners and required gates. Omit irrelevant
-rows. A repeatable interaction can be a valid procedure without a command. For a
-required check with no usable path, write `missing` and describe the gap.
+For a small project a paragraph next to an existing README command can answer both
+questions below. Use actual project decisions and commands, not the example as a template.
 
-```markdown
-# Verification
+### How to design checks
 
-## Commands
+State the project's testing preferences as choices a contributor can apply to a new case.
+Keep the reason and the exception. For example:
 
-| Purpose | Command | Runtime | When required |
-|---|---|---|---|
-| Integration and contract tests | `<the CLI command>` | `<seconds>` | before merge |
-| Browser or end-to-end | `<the CLI command>` | `<seconds>` | nightly |
-| Smoke against staging | `<the CLI command>` | `<seconds>` | release |
-| Lint and types | `<the CLI command>` | `<seconds>` | before merge |
+> For persistence, exercise the public operation with real local storage. Read back through
+> a fresh instance so an in-memory copy can't hide a missed write. Test a standalone
+> conversion rule directly when storage doesn't affect the answer.
 
-## Live acceptance
+If using the Testing Trophy or fractal testing, explain the decision, not just the name.
+Which components work together in the test? What new failure can the next level expose?
+When simulating a remote service, say where the simulation begins and keep the real adapter
+in the test when its translation matters. Don't promote today's test limitations to policy.
 
-- When required and which build to use:
-- Approved environment, driver, isolated starting state and cleanup:
-- Consumer actions, expected observations and a distinguishing variation:
-- What to inspect if the result is unclear and where to keep sanitized evidence:
+### How to use today's checks
 
-## Claim map
+Start from the question, not a list of commands. For each material claim, identify its
+independent expectation, check, observable evidence, remaining gap, owner and required
+timing. Share common setup and ownership across entries. Link to maintained prerequisites,
+fixtures and evidence locations. Record variable names, never credentials.
 
-| Claim | Oracle | Command or procedure | Evidence | Residual gap | Owner |
-|---|---|---|---|---|---|
-| Callers use supported options | Declared option set | `<static check>` | Diagnostic on invalid choice | Runtime input | Settings |
-| Saved preference persists | Last saved selection | `<integration test>` | Fresh reader's value | Client wiring | Settings |
-| Visible choice survives restart | User's selection | Live acceptance: reopen the same profile | Before and after values | One client only | Settings |
-| A migration preserves existing rows | Migration test plus rehearsal on a copy | `<command>` | Row counts and checksum | Production data volume not reproduced | Data |
+Suppose a notebook team owns two checks. The local suite runs on every PR; the second
+check is required before releasing sync changes. An illustrative map:
 
-## Environments and fixtures
+| Question | Check and expected observation | What remains open |
+|---|---|---|
+| Does a saved edit survive restart? | Run `make test-storage` with a disposable profile. A fresh reader must return the submitted text. | The UI may not send the edit. |
+| Can an old reply hide an unsynced edit? | In the authorized sandbox, delay the reply for edit A, save B offline, then deliver A's reply. B must still appear as unsynced. Remove the disposable note afterwards. | This doesn't show that another device received B. |
 
-- Local:
-- CI:
-- Staging:
-- Sandbox providers:
-- Required variable names:
-
-## Known gaps
-
-- `<gap>` — why it exists, what would close it, and who owns it.
-
-## Maintenance
-
-- Stale-test review: `<cadence or trigger>`
-- Flaky-test quarantine: `<location>`
-- Mutation or kill-matrix audit: `<scope and cadence>`
-- Incident-to-regression rule: `<where the test is added>`
-
-Last reviewed: `<date>`
-```
+Automated and live checks can overlap. Name the actual build, environment and effects
+observed; a simulated success doesn't establish what the deployed service recorded.
+Link to a repeatable [live procedure](#design-a-live-acceptance-procedure) where needed.
+For a required check with no usable path, mark it **missing**. Say which observation is
+blocked, who owns the gap and what would close it. Don't invent a command or imply a pass.
 
 ## Create the verification CLI
 
