@@ -6,8 +6,12 @@ files to create. Propose changes at the maintained source and point readers ther
 | Reader's question | Default home if needed | Keep out |
 |---|---|---|
 | Before acting, where do I start? | `AGENTS.md` or the existing host entry point | Full checklists for every subsystem |
+| Who needs this product and why? | README introduction or product positioning | A feature inventory or rollout status |
+| Which outcome wins when two user needs compete? | Product principles | Implementation details or unconfirmed priorities |
+| Which terms must we distinguish? | Existing domain vocabulary or `GLOSSARY.md` | A dictionary of class names |
+| How do we make engineering trade-offs here? | `CONTRIBUTING.md` or local engineering guidance | Restrictions that only applied to one task |
 | Which local failures should a reviewer look for? | `REVIEW.md` or scoped review guidance | Generic review method, copied policies or command lists |
-| How do I establish this property? | `VERIFICATION.md` or an existing check map | A transcript of the last run |
+| How should I design a test or check a claim? | `VERIFICATION.md` or an existing check map | A transcript of the last run |
 | Which visual decisions actually govern this UI? | Existing design system or `DESIGN.md` | Invented preferences, non-UI projects |
 | Why can't this boundary be crossed? | Existing decision record, rarely `ARCHITECTURE.md` | Directory trees and implementation inventories |
 | Which confirmed problems still exist? | `.vv/findings/` when the first record is authorized | Closed records, speculative observations and routine logs |
@@ -17,33 +21,51 @@ cross-cutting constraint where it reaches implementers before they choose an app
 package-specific details to the narrowest reliable scope. If nested delivery is uncertain, provide
 an explicit pointer from the root. Resolve conflicting instructions rather than layering on a third.
 
-## Review policy
+## What makes guidance useful?
 
-For each project-specific rule identify **authority**, **scope or behavioral trigger**, **what
-failure looks like**, **obligation** (mandatory or advisory), **exceptions** and **evidence**.
-Say whether a mandatory rule protects the resulting state or forbids introducing a new violation.
-Do not silently grandfather a safety invariant. An apparent exception needs an authorized source.
+The seven examples below compare weak and useful guidance for the same product: a shared grocery list app.
 
-Example only. Confirm the contract and replace the illustrative references with actual project
-sources before adopting it. If a source or check is missing, record the gap instead of citing it.
+People in the same household can mark an item as bought or remove it because they no longer need it. Both actions take the item off the shared list, but only a purchase belongs in the history.
 
-```markdown
-## Tenant isolation — mandatory final-state invariant
+| Purpose | Avoid | Prefer |
+|---|---|---|
+| Positioning | “The app has shared lists and checkboxes.” | “A shared shopping list helps people in the same household see what’s still needed so they don’t buy the same item twice.” |
+| Product principle | “Move checked items to a History tab.” | “Keep the shopping list short without losing the record of what people bought.” |
+| Glossary | “A completed item is done.” | “*Bought* means someone purchased it. *Removed* means the household no longer needs it. Only bought items belong in purchase history.” |
+| Engineering preference | “Put all list actions in `ListController`.” | “Use the same purchase rule for a single tap and for ‘Mark all as bought’ so both update history the same way.” |
+| Agent entry point | “Before every change, check off an item on one phone and inspect the other.” | “Use `GLOSSARY.md` for domain terms and `VERIFICATION.md` to choose checks for a change.” |
+| Review | “Check that the list syncs correctly.” | “Look for ways a change to the shopping list could create a false purchase or erase a real one.” |
+| Verification | “Assert that tapping the checkbox calls `save`.” | “Mark an item as bought on one phone. On the other, verify it’s gone from the list and appears once in purchase history.” |
 
-Apply to tenant-owned reads, writes, shared caches, exports and jobs. Trace identity across
-boundaries even when the change is outside the data package. Another tenant's data must never
-be returned or modified. See the tenancy contract for the authorized administrative path.
-Evidence: VERIFICATION.md → Tenant isolation. If unavailable, report the missing proof.
+**Match the scope to the reader.** Keep project-wide decisions and pointers in the agent entry point. The two-phone scenario belongs with the checks for shared lists.
 
-## Query layout — advisory
+**Keep the decision, not just the example.** A redesign might replace the History tab with a search box. Shoppers should still be able to find yesterday’s purchases.
 
-For new selectors follow the data guide's naming examples. Don't block for spelling alone.
-Bypassing the repository boundary is governed by the separate mandatory dependency rule.
-```
+**Don't turn a temporary limit into policy.** “Only two shoppers in the pilot” doesn't mean “Never let a third person join a list.” Keep the limit with the pilot.
 
-Walk a root rule through a package change and a cross-cutting change outside the package. Local
-guidance can add detail, not silently relax an applicable mandatory rule. Treat old examples as
-evidence of practice, not authorization. Don't start a second policy just for VV.
+## What belongs in REVIEW.md?
+
+Start with the product and the consequences of failure. What would a skilled reviewer new to this project be likely to overlook? Check your answers against the project's contracts and agreed decisions. Don't infer policy from the current implementation.
+
+**Be specific about the risk, not the scenario.** Name the class of mistakes to look for. Let the reviewer choose how to investigate it in the change at hand.
+
+Compare these examples for a collaborative document editor. People can belong to several organizations with different permissions in each. They can keep editing offline and sync their changes when they reconnect.
+
+| Avoid | Prefer |
+|---|---|
+| “Never query more than one organization.” | “Check that permissions to read or edit documents in one organization don't grant the same rights in another.” |
+| “Clear the search cache when switching organizations.” | “Look for ways document content or metadata could leak across organizations.” |
+| “Retry pending edits when the WebSocket reconnects.” | “Look for ways concurrent edits or interruptions could silently lose or duplicate work.” |
+| “Make sure the editor is consistent.” | “Check that collaborators see the same document once their edits have synced.” |
+| “Check that queries are efficient.” | “Watch for work that grows disproportionately with document size or the number of collaborators.” |
+
+Before keeping a point, try it against a different implementation. Would it still matter after a rewrite? Could it reveal more than one defect? Would it discourage a legitimate change, such as an authorized view across organizations?
+
+Write a short list, one bullet per distinct risk. Combine overlapping points. Leave out the comparison table, severity labels, general review advice and lists of current bugs. Put repeatable test scenarios in the verification guide.
+
+## What belongs in VERIFICATION.md?
+
+Use `vv-verification` if available to design the project's verification strategy and write `VERIFICATION.md` or its existing equivalent. Otherwise, document how to design tests, run existing checks and interpret their results.
 
 ## Architecture and design
 

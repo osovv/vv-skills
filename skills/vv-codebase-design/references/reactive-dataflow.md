@@ -1,7 +1,8 @@
 # Derive relationships; write sequences as procedures
 
-Identify what the value means before choosing a reactive primitive. Follow the language and
-framework already used by the project. These examples use pseudocode, not a required signals API.
+Identify what the value means before choosing a reactive primitive. Follow the language and framework already used by the project.
+
+Compare the values and actions on a checkout page. Editing a quantity should update the subtotal immediately, but only pressing the order button should submit the order.
 
 | Meaning | Starting point | Counterexample to check |
 |---|---|---|
@@ -10,6 +11,8 @@ framework already used by the project. These examples use pseudocode, not a requ
 | User-editable draft | Independent state with an explicit reset or merge policy | A background refresh must not silently erase edits |
 | A command with ordered effects | Procedure triggered by the action | A recomputation must not submit an order twice |
 | History or an ordered stream | Events with explicit delivery and disposal semantics | Two identical events may both matter even if the latest value is unchanged |
+
+The following is pseudocode, not a required signals API.
 
 ```text
 subtotal = computed(() => sum(lines()))

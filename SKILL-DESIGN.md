@@ -42,8 +42,9 @@ changes from one activity to another and a similar task where switching is unnec
 
 ## What belongs in the skill
 
-Use the body of `SKILL.md` for decisions the agent is likely to miss. There is no
-required template. Keep each rule in one place.
+In `SKILL.md` and its guides, address the reader directly. Write “Check the result” or “Can you verify it?” rather than “The agent should check the result.” Name a different actor when the distinction matters, such as an independent reviewer.
+
+Focus on decisions the reader is likely to miss. There is no required template. Keep each rule in one place.
 
 - Put permissions, protected content and approval stops **before** the actions they govern.
   A request for source in chat alone doesn't authorize a temporary file.
@@ -52,9 +53,9 @@ required template. Keep each rule in one place.
 - Where several solutions are valid, give a default and explain when to choose differently.
   Don't make a preferred implementation or visual style a requirement.
 
-Skip general tutorials. Use examples to illustrate a decision, not to supply facts for the
-next task. Keep scored prompts out of examples. For conflicting instructions or unclear
-task boundaries, see [writing for agents](skills/vv-write-for-agents/SKILL.md).
+Skip general tutorials. Use examples to illustrate a decision, not to supply facts for the next task. Before a comparison table, say what the reader should compare and give enough context to understand the choices. Prefer one familiar situation across rows when showing several sides of the same decision. A lookup table needs no invented story.
+
+Keep scored prompts out of examples. For conflicting instructions or unclear task boundaries, see [writing for agents](skills/vv-write-for-agents/SKILL.md).
 
 ## Decide what to load
 

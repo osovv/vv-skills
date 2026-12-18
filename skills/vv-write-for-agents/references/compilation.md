@@ -71,9 +71,9 @@ interpretation.
 
 ## Negation: action vs topic
 
-Forbidding an action is an operational boundary — keep it. Forbidding a topic activates the
-forbidden concept; define the allowed subject instead. Pattern: target + allowed behavior +
-boundary.
+Forbidding an action is an operational boundary — keep it. Forbidding a topic activates the forbidden concept; define the allowed subject instead. Pattern: target + allowed behavior + boundary.
+
+These examples show how to replace a vague prohibition with a concrete instruction about uncertainty, report length or which facts to include.
 
 | Weak | Operational |
 |---|---|

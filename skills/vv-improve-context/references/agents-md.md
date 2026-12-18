@@ -33,6 +33,8 @@ preserves a permission boundary; shortening the file is not grounds to hide it.
 
 ## Review an existing file
 
+Compare edits to a project's standing instructions. A contributor fixing a typo and one preparing a release both see the same file, but only one needs the sign-off steps.
+
 | If a passage… | Smallest useful edit |
 |---|---|
 | Says “Before every edit, read the release manual” | If the manual applies only to release preparation, write “When preparing a release, use `docs/release.md` for the sign-off sequence.” Confirm that this narrower trigger preserves the actual policy. |

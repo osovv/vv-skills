@@ -209,6 +209,8 @@ Show the changed type or schema next to the code that relies on it.
 
 Align the arithmetic, then compare cases on both sides of the boundary.
 
+For example, a text editor used to move a word to the next line even when it fit exactly. Show how much room the line has, then compare where the word lands.
+
 ```text
 Page width                 640 px
 Left and right margins    − 64 px  (2 × 32)
@@ -217,8 +219,8 @@ Usable line width          576 px
 
 | Width after adding a word | Before: wrap at ≥ 576 px | After: wrap at > 576 px |
 |---|---|---|
-| 575 px | Keep | Keep |
-| 576 px | Wrap | Keep |
+| 575 px | Keep on this line | Keep on this line |
+| 576 px | Wrap | Keep on this line |
 | 577 px | Wrap | Wrap |
 
 ## Deliver

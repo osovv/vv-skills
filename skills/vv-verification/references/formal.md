@@ -22,9 +22,9 @@ failure modes and atomicity assumptions match what the real system can do.
 A statechart is a readable model of states, transitions, guards, and parallel regions. It is often
 the bridge between code and a formal model.
 
-A practical agent workflow:
+A practical workflow:
 
-1. Ask the agent to draw the statechart for the flow, from the code and the user-facing requirement.
+1. Draw the statechart for the flow from the code and the user-facing requirement.
 2. Review the statechart: are the states real, are the transitions complete, are the guards
    meaningful?
 3. Translate the statechart into TLA+ (or another model checker).

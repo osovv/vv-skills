@@ -60,7 +60,7 @@ boundaries to fit a diagram. Check that the lower tests really cover a case
 before relying on them. If a parent exposes a missed rule, reproduce it at
 the smallest stable boundary that owns it. Keep the composition check too.
 
-Example: an editor imports a document through a public decoder.
+Compare what can go wrong at three levels when a text editor opens a file. The user chooses how to decode the text, such as UTF-8. The editor passes that choice to the import command, which uses a public decoder library.
 
 | Boundary | Distinct obligation | Cases worth keeping |
 |---|---|---|

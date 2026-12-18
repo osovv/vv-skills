@@ -1,104 +1,46 @@
 ---
 name: vv-setup-project
-description: Sets up or extends a repository's engineering environment for agents. Use to establish project-specific review guidance, map verification methods, add preventive checks or build a harness to run and diagnose the application.
+description: Prepares a repository for agents to make and verify changes. Use to capture product and engineering principles, guide reviewers, map checks, prevent recurring mistakes or build a harness to run and diagnose the application.
 ---
 
 # Set up a project
 
-Start where an agent needs a human to take over. Is the operation missing, broken or
-just hard to find? Restore a working path from a real task to its checks. A folder of
-templates is not setup. Support partial setup and repeat runs without requiring a
-particular host, runner, sibling skill or VV plan.
+Prepare the repository so a new contributor can understand the product, make sound engineering decisions and verify their work without relying on the maintainer's memory. Find the gaps yourself and bring concrete proposals. Don't wait for the user to name the files or tools they need.
 
-## 1. Discover before asking
+## Understand the project
 
-Start read-only. Identify which parts of setup the user requested. Inspect the repository and
-current edits. Trace a representative change through its actual
-consumers. Find the project's entry instructions, packages, adopted decisions, public contracts,
-review and verification guides, tooling, CI gates, fixtures, and UI conventions if applicable.
-Check how the host discovers scoped instructions and local skills. Identify the maintained sources
-of generated files. Don't inspect private session stores or global config.
-Discovery grants no live access. Confirm the target and permitted operations before any
-probe. Keep credentials and sensitive payloads out of artifacts.
+Start read-only. Pick a representative change and follow it from the contributor's entry point through the code, its consumers, tests and CI. Inspect current edits, package rules, examples and relevant project history. Check which instructions and local skills the host actually delivers. Before any probe, confirm the target and permitted operations. Keep credentials and sensitive payloads out of artifacts.
 
-For application setup, imagine the maintainer's terminal is gone. Can a fresh agent
-perform one real operation, inspect the effects and explain a failure? When the result
-raises a new question, can the agent vary an input or inspect the interesting state
-before it disappears? A scripted demo alone answers only the questions its author asked.
-Skip harness work for unrelated setup. Start with the most specific match. Open another
-guide only if a separate question remains:
+Recover decisions the owner has already explained in the conversation or project materials. What did they choose, over what alternative, and why? Distinguish agreed policy from habits, workarounds and your own inferences. In an empty repository, start from the agreed goals and flag what you can't yet check.
 
-- [Environment isolation](references/environment-isolation.md) — run multiple checkouts
-  or tasks side by side without interference or resource exhaustion.
-- [Runtime feedback](references/runtime-feedback.md) — connect actions to live processes,
-  browser events, logs and resulting state.
-- [Operational access](references/operational-access.md) — establish which deployment
-  and telemetry evidence an agent or operator can obtain in each environment.
-- [Agent harness](references/agent-harness.md) — when the missing capability is unclear
-  or you need to choose between existing tools, instructions, a driver and a product change.
+## Setup checklist
 
-Return a short inventory: **area → existing owner → what works → missing protection**. Distinguish
-observed habits, intended policy, transitional code and debt. A second implementation may be a
-problem, not a new convention. For an empty repo, report only agreed decisions and what cannot
-be exercised yet. For an assessment-only request, stop here.
+For a full setup, consider every row, starting with project guidance. For a narrower request, skip unrelated rows. Read the guide for each applicable row before proposing changes.
 
-## 2. Establish policy and permission
+| What to check | What to read |
+|---|---|
+| Can a new contributor find the product goals, domain terms, engineering principles and review risks? | [Project guidance](references/project-guidance.md) |
+| Which recurring manual checks could a tool or small script automate? | [Engineering guardrails](references/engineering-guardrails.md) |
+| How do you design tests, choose checks and identify what still needs live acceptance? | `vv-verification` if available, otherwise the project's tests and runner |
+| Can you run a real operation, inspect its effects and diagnose a failure? | [Agent harness](references/agent-harness.md) |
+| Can concurrent tasks or checkouts interfere with each other? | [Environment isolation](references/environment-isolation.md) |
+| Can you trace an action through the running application, including background work? | [Runtime feedback](references/runtime-feedback.md) |
+| Which deployment and diagnostic evidence can you obtain without an operator? | [Operational access](references/operational-access.md) |
 
-Use [project guidance](references/project-guidance.md) to identify the owner of each proposed
-decision. For competing implementations, consult `vv-codebase-design` if available. Distinguish
-an adopted invariant from a design preference: don't turn the latter into a blocking check.
-Ask only about unresolved choices in scope, one at a time, with a concrete example and recommendation:
+## Propose improvements
 
-- Which failures must never happen? Which contracts or ownership boundaries are mandatory?
-- If two implementations compete, which one should future changes follow? Are there sanctioned
-  exceptions, and when do they expire?
-- What must run before delivery, what needs human judgment, and where may evidence be collected?
-- Who may record unresolved findings under `.vv/findings/` and when? Keep review itself read-only.
-  If the project opts in, document the write boundary, not a second copy of the ledger.
+Lead with the most consequential gap. Show the evidence, the decision or operation it affects and the smallest useful change. Draft key wording or show how a proposed tool would work, what it costs to maintain and how to test it. Group independent changes so the owner can accept them separately. Briefly account for what already works, what's unverified and what doesn't apply. A missing file alone isn't a gap.
 
-Present what to keep, link, update, create and leave out. For each new guard, use
-[preventive checks](references/prevention.md) to propose the mechanism, cost and validation cases.
-Stop before writes until the scope is approved. Call out new dependencies, CI or permission changes
-and local skill registration for explicit approval. A setup request alone does not authorize
-enabling services, scheduling jobs, changing user configuration or publishing.
-Propose changes to product interfaces, access or infrastructure separately unless
-explicitly in scope.
+For an assessment only, stop here. For unresolved design trade-offs, consult `vv-codebase-design` if available. Ask about remaining decisions one at a time, with a concrete example and recommendation. Don't turn a preference into a blocking rule. If the project uses `.vv/findings/`, clarify who may record findings and when. Review itself stays read-only.
 
-## 3. Build the approved path
+Wait for approval of the scope before writing. Get explicit approval for new dependencies, CI or permission changes and local skill registration. A setup request alone doesn't authorize enabling services, scheduling jobs, changing user configuration or publishing. Propose changes to product interfaces, access or infrastructure separately unless explicitly in scope.
 
-Apply only approved items. Edit maintained sources, not generated outputs. Preserve unrelated
-edits and existing equivalents. Keep one authority per decision.
-For an approved harness, implement the missing step in the project's toolchain.
-If a command works but nobody finds it, repair the entry point or nearest example.
-If it lacks a capability, prefer extending it over adding a parallel command.
+## Implement and verify
 
-1. Route agents from the existing entry point to applicable decisions **before** implementation.
-   Record review-specific risks and exceptions, not a copy of the universal review procedure.
-2. Implement the agreed protections in the project's toolchain, starting with the most
-   consequential gap. If a narrower API or type would require an unapproved product change,
-   propose it separately rather than widening setup.
-3. Map each claim to its independent expectation, command or procedure, observable result,
-   required timing, evidence location, known gap and owner. Wire commands into the existing
-   runner and agreed CI boundary. Use `vv-verification` for advanced stack design if available.
-   Never invent a command to fill the map.
-4. Offer a project-local skill only for a genuinely local multi-step operation (e.g. provisioning,
-   exercising and safely tearing down a sandbox) or explicit standalone distribution. Don't
-   generate copies of global review, verification or maintenance instructions.
+Apply only approved changes at the maintained source. Preserve unrelated edits and reuse existing guidance and tools. Offer a local skill only for a project-specific procedure that needs one or when standalone distribution is requested.
 
-## 4. Prove setup works
+- **Guidance:** Walk a relevant change and an unrelated one from the entry point without relying on this conversation. Show when a rule matters and when it can be skipped. Point test authors and reviewers to the same verification guide.
+- **Checks:** Connect approved checks to the existing runner and agreed CI gates. Run a known violation and a similar allowed case in isolation. Confirm the diagnostic and exit status distinguish them.
+- **Harness:** Run the documented operation on the intended build. Inspect the result, exercise a safe failure where relevant and clean up only resources you created.
 
-- Run the documented entry points from the stated starting state. Inspect results and artifact
-  paths. Exercise each new guard on an invalid case and a valid neighbor in a safe fixture.
-  Show that the failing case failed for the intended reason and the runner propagated the failure.
-- For a harness, actually perform the operation on the intended build, observe its result,
-  exercise a safe failure where relevant and clean up only resources owned by the run.
-  Check what the next agent receives, not just what exists on this machine.
-- Walk a representative change and an unrelated one from the contributor's entry point. Check
-  that applicable rules are discoverable and irrelevant procedures can be skipped. This checks
-  routing, not whether every model will follow it.
-- Reassess the same inputs: a second pass should not append duplicate headings, rules, commands
-  or skills. Preserve local decisions on reruns. If checks cannot run, report the exact gap;
-  no claim of working setup for that part.
-
-Report the resulting entry points, changes, observed checks, unverified areas and next decision.
-For later drift use `vv-improve-context` if installed, or the project's maintenance process.
+Check that repeating setup wouldn't duplicate rules, commands or skills. Report what changed, where to start, what you observed and what remains unverified. For later drift, use `vv-improve-context` if available or the project's maintenance process.

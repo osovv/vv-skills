@@ -5,6 +5,8 @@ check the source; when the source is silent, flag — do not resolve for the aut
 
 ## Leave as-is
 
+Suppose you're shortening a software release note. The examples below show which words carry a promise, a condition or uncertainty that the edit must preserve.
+
 | Span | Why |
 |---|---|
 | `The client may return stale data if the refresh fails.` | may = possibility, if = condition; deleting either changes the claim |
