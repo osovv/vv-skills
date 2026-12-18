@@ -1,6 +1,6 @@
 ---
 name: vv-dossier
-description: Use for a delivery demo, dossier or before/after report on a task, PR, feature or release by anyone. Plan baseline capture before edits if needed. Show human readers what changed and the evidence. Not a routine update, review or acceptance decision.
+description: Shows what a task, PR, feature or release delivered and the evidence behind it. Use for delivery demos, dossiers and before-and-after reports, including planning what to capture before edits. Not a routine status update.
 ---
 
 # Show what the work delivered

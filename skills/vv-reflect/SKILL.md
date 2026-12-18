@@ -1,6 +1,6 @@
 ---
 name: vv-reflect
-description: Use for a retrospective on how a session went. Turn corrections and recurring friction into proposed lessons, runbooks or guidance. Apply only individually approved proposals. For a report on what shipped use vv-dossier.
+description: Turns session evidence into proposed lessons, runbooks or project guidance. Use to reflect on how work went, what caused repeated corrections and what to do differently next time. Applies only individually approved proposals.
 ---
 
 # Reflect on a session

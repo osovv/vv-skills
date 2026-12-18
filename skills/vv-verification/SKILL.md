@@ -1,6 +1,6 @@
 ---
 name: vv-verification
-description: Use when designing or changing tests, including regression tests during a fix or feature. Reproduce defects, choose independent expectations or build a verification stack with static checks, live acceptance and formal methods. Use vv-verify to check a specific delivery and report evidence.
+description: Designs and builds tests and verification strategies. Use when writing regression tests during a fix, choosing how to test a feature, reproducing a defect or planning static checks, live acceptance or formal verification.
 ---
 
 # Design tests and verification

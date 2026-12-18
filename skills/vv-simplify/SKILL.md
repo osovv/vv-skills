@@ -1,6 +1,6 @@
 ---
 name: vv-simplify
-description: Use for a separate simplification pass on recently implemented work. Reconsider the solution, apply authorized simplifications and verify the original behavior requirements. For design during implementation or advice on an existing module use vv-codebase-design.
+description: Simplifies a recent implementation and verifies that required behavior survives. Use for a dedicated cleanup pass on finished work, not for initial design or a general refactor of an existing module.
 ---
 
 # Simplify a finished change

@@ -1,6 +1,6 @@
 ---
 name: vv-setup-project
-description: Set up or extend a repository for agents. Use for project-specific review guidance, a verification map, preventive checks or a harness to run and diagnose the application. Start with the missing capability. Setup is optional for other VV skills.
+description: Sets up or extends a repository's engineering environment for agents. Use to establish project-specific review guidance, map verification methods, add preventive checks or build a harness to run and diagnose the application.
 ---
 
 # Set up a project

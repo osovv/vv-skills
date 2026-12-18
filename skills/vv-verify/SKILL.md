@@ -1,6 +1,6 @@
 ---
 name: vv-verify
-description: Use to check a specific change before reporting it works, including after your own implementation or a correction. Run relevant checks, observe live behavior when needed and report evidence and gaps. For test design use vv-verification instead.
+description: Checks whether a specific change works as intended. Use before reporting completion or after a correction to run relevant checks, observe live behavior when needed and report evidence and gaps. Does not modify the product.
 ---
 
 # Verify the result

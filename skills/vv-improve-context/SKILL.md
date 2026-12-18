@@ -1,6 +1,6 @@
 ---
 name: vv-improve-context
-description: Use when project guidance drifts, agents miss existing instructions or maintainers keep correcting the same decisions. Trace rules, examples and links to the actual work. Propose repairs and verify approved changes. For new capabilities use vv-setup-project.
+description: Checks existing project instructions, skills, examples and linked guides against the repository. Use when guidance drifts, agents miss a rule or maintainers repeat a correction. Proposes repairs and verifies approved changes.
 ---
 
 # Review project guidance

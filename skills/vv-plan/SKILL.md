@@ -1,6 +1,6 @@
 ---
 name: vv-plan
-description: Use to turn an approved VV spec into a Markdown implementation plan with file contracts, task dependencies, acceptance criteria and verification steps. Not general planning advice. Stop before implementation.
+description: Turns an approved VV spec into a Markdown implementation plan with file contracts, dependencies, acceptance criteria and checks. Use for the planning stage of the VV workflow. Stops before implementation.
 ---
 
 # Write an implementation plan

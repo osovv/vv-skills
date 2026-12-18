@@ -1,6 +1,6 @@
 ---
 name: vv-audit
-description: Investigate an existing domain, system or codebase for defects, architectural drift and recurring failures across changes. Use for broad or adversarial audits. Report evidence without edits. For findings attributable to one change use vv-review.
+description: Investigates an existing subsystem or codebase for defects, architectural drift and recurring failures. Use for broad or adversarial audits that go beyond a single change. Reports findings and evidence without edits.
 ---
 
 # Audit a system
