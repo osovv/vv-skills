@@ -9,9 +9,11 @@ Treat “set up this project” as a request to assess the whole path from a con
 
 ## 1. Discover before asking
 
-Start read-only. Inspect the repository and current edits. Trace a representative change through its consumers. Check contracts, examples, tests and CI. Look at relevant project history when the reason for a choice is unclear. Find the maintained sources of generated files. Don't inspect private session stores or global config. Discovery grants no live access. Confirm the target and permitted operations before any probe. Keep credentials and sensitive payloads out of artifacts.
+Start read-only. Inspect the repository and current edits. Trace a representative change through its consumers. Check contracts, examples, tests and CI. Look at relevant project history when the reason for a choice is unclear. Find the maintained sources of generated files. Confirm the target and permitted operations before any probe. Keep credentials and sensitive payloads out of artifacts.
 
 ### Setup checklist
+
+For a full setup, read [project guidance](references/project-guidance.md) first. For a narrower request, read it when assessing or writing project instructions, product principles, a glossary or review guidance. Use the examples to decide what belongs in each document and what to leave out.
 
 For a full setup, account for every row, including on repeat runs. These are questions for you to investigate, not an interview script or a list of files to create.
 
@@ -27,7 +29,7 @@ For a full setup, account for every row, including on repeat runs. These are que
 | Operation | Start an isolated instance, exercise a real workflow, inspect effects, diagnose failure and clean up. |
 | Live acceptance | Identify which claims need a deployed system, what access is approved and what evidence is still missing. |
 
-Use [project guidance](references/project-guidance.md) to locate existing answers. For a judgment call, look for a choice the owner has already explained in the conversation or project materials. What did they prefer, over what alternative, and why? Check the next plausible case. Today's implementation shows what happens, not necessarily what should happen.
+For a judgment call, look for a choice the owner has already explained in the conversation or project materials. What did they prefer, over what alternative, and why? Check the next plausible case. Today's implementation shows what happens, not necessarily what should happen.
 
 ### Investigate missing capabilities
 
