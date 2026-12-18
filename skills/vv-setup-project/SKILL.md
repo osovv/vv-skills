@@ -15,47 +15,23 @@ Recover decisions the owner has already explained in the conversation or project
 
 ## Setup checklist
 
-For “set up this project,” investigate every area below, including on repeat runs. For a narrower request, follow only the relevant sections. A request for review guidance doesn't call for a product interview or a new test harness.
+For a full setup, consider every row, starting with project guidance. For a narrower request, skip unrelated rows. Read the guide for each applicable row before proposing changes.
 
-### Product and engineering guidance
-
-Read [project guidance](references/project-guidance.md) first. Use its examples to decide what belongs in the project and what to leave out.
-
-- Who needs the product, and what takes priority when goals conflict?
-- Which domain terms would lead to different behavior if confused?
-- Which engineering principles, exceptions and examples help you choose between plausible designs? Include UI conventions where relevant. For unresolved design trade-offs, consult `vv-codebase-design` if available.
-- Which risks would a skilled reviewer new to the product overlook?
-- Can you reach these decisions from the project's entry point before you need them?
-
-### Engineering guardrails
-
-Read [engineering guardrails](references/engineering-guardrails.md). Look for checks people repeat by hand in reviews, releases and past fixes. What could the API prevent or a tool detect? Consider a small custom rule, analyzer or script when no built-in check fits. Leave judgment calls to reviewers.
-
-### Verification
-
-Use `vv-verification` if available to assess the strategy and guide the design of checks. Otherwise, start from the project's tests and runner. Can you tell how to design a test, which checks a change requires and what a passing result leaves open? Identify claims that need live acceptance and any missing way to observe the result.
-
-### Agent harness
-
-Read [agent harness](references/agent-harness.md) to trace a real operation from the documented prerequisites to cleanup. Can you run it, inspect its effects, vary an input and diagnose a failure? If a working command is hard to find, improve the entry point. If a capability is missing, look for the smallest extension to the existing tools.
-
-### Environment isolation
-
-When tasks or checkouts may run concurrently, read [environment isolation](references/environment-isolation.md). Identify shared resources and decide what each run needs to isolate or use in sequence.
-
-### Runtime feedback
-
-When a result depends on a running process, read [runtime feedback](references/runtime-feedback.md). Trace the action to the right instance and the effect that proves it worked, including any background work.
-
-### Operational access
-
-When deployment or diagnostics matter, read [operational access](references/operational-access.md). Establish what evidence you can obtain in each environment and what requires an operator.
+| What to check | What to read |
+|---|---|
+| Can a new contributor find the product goals, domain terms, engineering principles and review risks? | [Project guidance](references/project-guidance.md) |
+| Which recurring manual checks could a tool or small script automate? | [Engineering guardrails](references/engineering-guardrails.md) |
+| How do you design tests, choose checks and identify what still needs live acceptance? | `vv-verification` if available, otherwise the project's tests and runner |
+| Can you run a real operation, inspect its effects and diagnose a failure? | [Agent harness](references/agent-harness.md) |
+| Can concurrent tasks or checkouts interfere with each other? | [Environment isolation](references/environment-isolation.md) |
+| Can you trace an action through the running application, including background work? | [Runtime feedback](references/runtime-feedback.md) |
+| Which deployment and diagnostic evidence can you obtain without an operator? | [Operational access](references/operational-access.md) |
 
 ## Propose improvements
 
 Lead with the most consequential gap. Show the evidence, the decision or operation it affects and the smallest useful change. Draft key wording or show how a proposed tool would work, what it costs to maintain and how to test it. Group independent changes so the owner can accept them separately. Briefly account for what already works, what's unverified and what doesn't apply. A missing file alone isn't a gap.
 
-For an assessment only, stop here. Otherwise, ask about unresolved decisions one at a time, with a concrete example and recommendation. Don't turn a preference into a blocking rule. If the project uses `.vv/findings/`, clarify who may record findings and when. Review itself stays read-only.
+For an assessment only, stop here. For unresolved design trade-offs, consult `vv-codebase-design` if available. Ask about remaining decisions one at a time, with a concrete example and recommendation. Don't turn a preference into a blocking rule. If the project uses `.vv/findings/`, clarify who may record findings and when. Review itself stays read-only.
 
 Wait for approval of the scope before writing. Get explicit approval for new dependencies, CI or permission changes and local skill registration. A setup request alone doesn't authorize enabling services, scheduling jobs, changing user configuration or publishing. Propose changes to product interfaces, access or infrastructure separately unless explicitly in scope.
 
