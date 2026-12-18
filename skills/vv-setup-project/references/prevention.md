@@ -1,39 +1,42 @@
 # Turn a review rule into a working check
 
-Start with an observed failure or an agreed invariant. Write down one change to reject and a
-similar valid one to keep. Choose a mechanism that can tell them apart.
+Start with a mistake a reviewer caught or a rule the team agreed on. What could prevent
+the mistake or catch it automatically next time?
 
-Each row compares a proposed safeguard with a case that defeats a simpler rule.
-For example, a shop rounds prices for display but must export exact amounts for accounting.
+## Example: what should the test check?
 
-| Problem | Candidate protection | Counterexample to a naive rule |
-|---|---|---|
-| Multiple owners of display rounding | Export one money API; restrict direct currency formatting outside its owner where the language allows | A machine-readable export uses exact minor units, not presentation rounding |
-| New cross-layer calls | Restrict package exports or check resolved imports, including aliases and re-exports | Tests may have a documented fixture boundary that production code cannot cross |
-| Tenant context lost in a worker | Require context when constructing the repository; exercise the real queue and storage in isolation | A check that only looks for a tenant parameter can pass while the cached result is shared |
-| A repeated error loses context | Provide one structured logging operation and check required fields at its boundary | A text search for `requestId` misses aliases and accepts the wrong value |
+In a shared shopping list app, a reviewer notices that removing an item records a purchase.
+The existing test passes because it only checks that the item disappears from the list.
 
-## Work through a rule
+Compare two actions, each starting with one item on the list and an empty purchase history:
 
-### Propose before changing anything
+- **Remove the item.** It leaves the list. The history stays empty.
+- **Mark it as bought.** It leaves the list. The history shows one purchase.
 
-1. Identify the actual owner, allowed consumers and narrow exceptions. If two APIs compete,
-   first resolve which is supported. If removing a bypass solves the problem, prefer that to
-   teaching every agent about it.
-2. Inspect the project's installed tooling. For syntax visible to a parser, try its native AST
-   selector or lint extension, scoped to the right packages. Match resolved symbols if local
-   aliases or shadowing matter. For behavior, target the real boundary. Don't confuse text
-   similarity with shared semantics.
-3. For a change-only rule, distinguish existing debt from new occurrences against the real base.
-   An allowlist of entire files can hide new violations. Don't weaken a final-state requirement
-   into "no new violations" without a policy decision.
+Check both results. The first case catches the original bug. The second catches a tempting
+but wrong fix: stop recording purchases altogether.
 
-### Validate the approved check
+## Propose a change before editing
 
-1. Make the diagnostic point to the supported alternative. Run a small fixture containing the
-   violation, a valid use by the owner and a valid neighbor. For a dependency rule, test both
-   direct and indirect imports. Check exit status and the reported reason. Restore only your
-   temporary changes and confirm the normal project command still works.
-2. Record what the check misses. A clone detector can miss a short semantic duplicate; an AST
-   selector can detect a known bypass but not independently reimplemented arithmetic. Leave
-   those judgment calls in review. Revisit after a missed defect, false alarm or contract change.
+1. Find where the rule belongs, who relies on it and which exceptions are allowed.
+   If two APIs compete, establish which one the project supports. Can the API itself
+   prevent the mistake? Prefer closing a bypass to asking every caller to avoid it.
+2. Choose a check that can see the mistake. For behavior, exercise the operation and
+   inspect its effects. For a forbidden dependency, use the project's linter or parser.
+   Check what each name refers to: an alias can hide a forbidden import and a local
+   name can look like one. Apply the rule only to packages it covers.
+3. Does the rule cover new violations or the whole result? For new violations, compare
+   with the actual base revision. Exempting an entire file can hide new problems in it.
+   Don't narrow an existing rule without the owner's approval.
+
+## Test the approved check
+
+Use a small, isolated example. Confirm the check rejects the mistake for the right
+reason and accepts both the supported use and a similar allowed case. For an import
+rule, try a direct import and one through a re-export. Check the exit status and make
+sure the error explains what to do instead. Remove only your temporary changes and
+confirm the project's normal command still works.
+
+Tell reviewers what still needs their judgment. An import rule can catch a call to a
+forbidden helper, but it won't catch someone rewriting the same logic from scratch.
+Revisit the check after a missed defect, a false alarm or a change to the rule.
