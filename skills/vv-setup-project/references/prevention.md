@@ -3,6 +3,9 @@
 Start with an observed failure or an agreed invariant. Write down one change to reject and a
 similar valid one to keep. Choose a mechanism that can tell them apart.
 
+Each row compares a proposed safeguard with a case that defeats a simpler rule.
+For example, a shop rounds prices for display but must export exact amounts for accounting.
+
 | Problem | Candidate protection | Counterexample to a naive rule |
 |---|---|---|
 | Multiple owners of display rounding | Export one money API; restrict direct currency formatting outside its owner where the language allows | A machine-readable export uses exact minor units, not presentation rounding |

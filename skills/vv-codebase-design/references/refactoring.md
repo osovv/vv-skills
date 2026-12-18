@@ -7,6 +7,10 @@ If the intended behavior is disputed, resolve it before turning today's output i
 
 ## Try both directions
 
+Compare when to share code and when to separate it. For example, a shop's cart and
+receipt may need the same discount rule even though they display prices differently.
+Sharing the calculation need not tie the two layouts together.
+
 | Symptom | Candidate move | When to do the reverse |
 |---|---|---|
 | Several callers reproduce a difficult rule | Move the decision to its existing owner or extract it once | Inline a helper that merely renames a single obvious expression and hides the flow |

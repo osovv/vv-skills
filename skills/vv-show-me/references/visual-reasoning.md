@@ -1,8 +1,9 @@
 # Choose what the reader should compare
 
-For “should we cache a price?”, try the same hypothetical rate change on two screens:
+To explain which price to display, compare two screens in a bike rental app.
+A customer booked a bike for $40. The shop now charges $45 for the same rental.
 
-| Reader | At booking | After a rate change | Which fact matters? |
+| Screen | At booking | After a rate change | Which fact matters? |
 |---|---|---|---|
 | Quote screen | $40 | $45 | What would a new booking cost? |
 | Signed receipt | $40 | $40 | What did this customer agree to? |

@@ -66,8 +66,8 @@ environment you cannot inspect.
 
 ## Combine protections for one outcome
 
-Start from an important outcome and work across the available levels. For example,
-a user selects a display preference and expects it to survive reopening:
+Compare which failures each check can catch for the same user action. For example,
+a reader switches a news app to dark mode and expects it to stay dark after reopening.
 
 | Protection | Failure it can reveal | What it leaves open |
 |---|---|---|
@@ -133,8 +133,10 @@ independent expectation, check, observable evidence, remaining gap, owner and re
 timing. Share common setup and ownership across entries. Link to maintained prerequisites,
 fixtures and evidence locations. Record variable names, never credentials.
 
-Suppose a notebook team owns two checks. The local suite runs on every PR; the second
-check is required before releasing sync changes. An illustrative map:
+This example separates two promises in a notes app: saving an edit on a phone and
+syncing it to other devices. A user can keep typing offline while an earlier edit
+is still being sent. The notes team runs the local suite on every PR and requires
+the sandbox check before releasing sync changes.
 
 | Question | Check and expected observation | What remains open |
 |---|---|---|

@@ -71,15 +71,17 @@ interpretation.
 
 ## Negation: action vs topic
 
-Forbidding an action is an operational boundary — keep it. Forbidding a topic activates the
-forbidden concept; define the allowed subject instead. Pattern: target + allowed behavior +
-boundary.
+Keep explicit limits on actions or disclosure. When a vague prohibition leaves the agent
+guessing what to deliver, describe the expected behavior instead.
+
+The examples below compare instructions for a short incident update. Customers report
+that photos won't load. The team has confirmed the symptom but not the cause.
 
 | Weak | Operational |
 |---|---|
-| Do not guess | State uncertainty or the narrowest explicit assumption |
-| Do not be verbose | Return at most five findings, each under five lines |
-| Do not mention database corruption | Describe the observed symptoms and their range only |
+| Do not guess | Say the cause is still unknown. |
+| Do not be verbose | Summarize the impact in two sentences. |
+| Do not imply the photos are gone | Report that photos won't load. Distinguish a display failure from confirmed data loss. |
 
 ## Pointer craft
 
