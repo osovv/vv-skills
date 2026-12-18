@@ -23,38 +23,39 @@ an explicit pointer from the root. Resolve conflicting instructions rather than 
 
 ## What makes guidance useful?
 
-Try the wording on the next change. A weak example may be true and still answer the wrong
-question. The examples below assume the team has confirmed the preferred guidance.
+Two people share a grocery list on their phones: one adds milk at home and the other
+checks it off at the store.
+
+Suppose the team wants to keep a history of purchases. Compare what each version
+tells the next contributor about that decision.
 
 | Purpose | Avoid | Prefer |
 |---|---|---|
-| Positioning: name the user and the problem | “Our app has offline maps, GPS and route export.” | “Trail crews need to find damaged sections and record repairs where there is no signal.” |
-| Product principle: resolve a trade-off | “Show the conflict dialog when two edits overlap.” | “Preserve both edits, even if the author has to reconcile them later.” |
-| Glossary: distinguish terms that change behavior | “A reservation is a booking record.” | “A *hold* blocks a seat until it expires. A *booking* guarantees the seat even after the hold deadline.” |
-| Engineering preference: explain what should vary independently | “Every importer must subclass `BaseImporter`.” | “Keep file parsing separate from catalog rules so adding a format doesn't change which items qualify.” |
-| Agent entry point: route the relevant task | “Read the release guide before every edit.” | “Before changing the public file format, check the compatibility examples in the release guide.” |
-| Review: name a failure the reviewer can provoke | “Check for race conditions.” | “Can a late sync acknowledgement mark a newer local edit as synced?” |
-| Verification: test the promise, not a private step | “Assert that the rename handler calls `save` once.” | “Rename a folder, reopen the workspace and find the original contents under the new name.” |
+| Positioning | “The app has shared lists and checkboxes.” | “People who shop for the same household need to know what’s still missing so they don’t both buy milk.” |
+| Product principle | “Move checked items to a History tab.” | “Keep the shopping list short without losing the record of what people bought.” |
+| Glossary | “A completed item is done.” | “*Bought* means someone purchased it. *Removed* means the household no longer needs it. Only bought items belong in purchase history.” |
+| Engineering preference | “Put all list actions in `ListController`.” | “Use the same purchase rule for a single tap and for ‘Mark all as bought’ so both update history the same way.” |
+| Agent entry point | “Read the sync guide before every edit.” | “Before changing what happens when someone checks off an item, read the two-phone examples in the sync guide.” |
+| Review | “Check that the list syncs correctly.” | “If one person removes milk because there’s still some in the fridge, could the other phone show it as a purchase?” |
+| Verification | “Assert that tapping the checkbox calls `save`.” | “Check off milk on one phone. On the other, verify it’s gone from the shopping list and appears once in purchase history.” |
 
-**Keep the decision, not just the example.** The product principle still helps when a
-background sync has no dialog to show. The dialog itself belongs in the UI requirements.
+**Keep the decision, not just the example.** A redesign might replace the History tab
+with a search box. Shoppers should still be able to find yesterday’s purchases.
 
-**Don't turn a temporary limit into policy.** “Leave import out of this release” doesn't
-mean “Never accept files.” Keep the exclusion with the release. If the lasting concern
-is untrusted input, confirm the actual safety requirement before writing a standing rule.
+**Don't turn a temporary limit into policy.** “Only two shoppers in the pilot” doesn't
+mean “Never let a third person join a list.” Keep the limit with the pilot.
 
-**Don't fill in the missing decision.** Offline editing alone doesn't tell you whether
-to keep both versions or let the last edit win. Show what each choice would lose and
-ask about that difference. Once settled, use the agreed terms in examples, tests and
-review questions. Link to the authoritative glossary rather than defining them again.
+**Don't fill in the missing decision.** A shared list alone doesn't imply purchase history.
+If all you know is that checked items disappear, ask whether shoppers need to look up
+past purchases. Use the agreed terms in examples, tests and review questions. Link to
+the authoritative glossary rather than defining them again.
 
 ## Review policy
 
 Start with what could go wrong for this product even after a rewrite. Check the risk
-against actual contracts, callers and protections. In the sync example, a reviewer can
-try two edits and delay the first response. Now try the control: with no second edit,
-the same acknowledgement should mark the first edit as synced. A blanket ban on
-processing late replies would break that case.
+against actual contracts, callers and protections. Try the same item with two actions:
+remove milk, then add it again and mark it bought. Both actions clear it from the list.
+Only the second should add a purchase. Checking the list alone would miss the mistake.
 
 If a check already prevents the failure, keep only the judgment the reviewer still needs.
 Don't turn current bugs into a permanent checklist.
