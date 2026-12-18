@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Skill descriptions now identify decisions that arise during a larger task, such as
+  choosing an API, writing regression tests and checking the finished change. Design
+  guidance now asks what a second caller would have to remember and whether a
+  correction applies elsewhere in the change. The VV planning workflow remains opt-in.
 - Specification interviews leave reversible local choices to the agent. A user can
   explicitly let the executor choose whether to delegate implementation. Neither
   plan approval nor permission to review alone grants that choice. Unanswered
