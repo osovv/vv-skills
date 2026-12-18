@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `vv-show-me` now shows how to choose a visual from the reader's question, including when a table hides timing and when an interactive view adds value.
 - Project setup now follows a checklist from product priorities to operational access. Each section points to the relevant guidance. The agent looks for manual checks worth automating, including with custom lint rules and repository scripts. Verification guidance separates test design from what today's checks prove.
 - Skill descriptions now identify decisions that arise during a larger task, such as
   choosing an API, writing regression tests and checking the finished change. Each

@@ -24,8 +24,7 @@ What should the reader be able to trace, predict or decide?
   and show what would settle an open question.
 - **What if something changes?** Let the reader vary one assumption and see its effect.
 
-For charts or interactive articles, see [visual reasoning](references/visual-reasoning.md).
-Skip it for a simple inline comparison.
+Read [visual reasoning](references/visual-reasoning.md) when choosing between visual formats, plotting data or designing an interaction. Skip it for a simple inline sketch or comparison when the format is clear.
 
 Read the visual alone. Do the arrows preserve conditions and uncertainty? “May happen”
 must still be optional. Don't invent causes or durations. Label simulations and examples.
