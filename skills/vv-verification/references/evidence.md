@@ -65,8 +65,7 @@ log line that says "ok" without the relevant values is not evidence.
 
 ## Evidence ledger
 
-Use a ledger for every material claim. It can live in the change description, the plan, the review,
-or a project `VERIFICATION.md`.
+Record evidence for each material claim with the change, plan or review. Keep repeatable methods and their limits in `VERIFICATION.md`, not a history of individual runs.
 
 | Field | Meaning |
 |---|---|
