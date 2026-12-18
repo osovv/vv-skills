@@ -1,6 +1,6 @@
 ---
 name: vv-ui-design-principles
-description: Design or audit UI for readability, accessibility, consistency with DESIGN.md and clusters of generic AI styling. Use for components, pages and design systems.
+description: Use when designing, building or auditing a UI, including a component added as part of a feature. Check readability, accessibility, consistency with DESIGN.md and clusters of generic AI styling. An audit alone does not authorize edits.
 ---
 
 # Design and audit interfaces

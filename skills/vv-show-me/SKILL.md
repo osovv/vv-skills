@@ -1,6 +1,6 @@
 ---
 name: vv-show-me
-description: Explain a concept, code path, design choice, research result or discussion visually. Use for “show me how”, diagrams, comparisons and interactive HTML explainers, even when nothing was built. For evidence of what a delivery actually did, use vv-dossier.
+description: Use for visual explanations of a concept, code path, design choice, research result or discussion. Show how something works or compare alternatives with a diagram or interactive explainer. For evidence of what a delivery actually did, use vv-dossier.
 ---
 
 # Show me how it works

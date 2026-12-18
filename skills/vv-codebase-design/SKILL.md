@@ -1,6 +1,6 @@
 ---
 name: vv-codebase-design
-description: Design code or discuss how to simplify an existing module. Use for domain models, state ownership, procedures and effects, queries, reactive dataflow, module boundaries, API reuse and migrations. Not a cleanup pass on just-finished work, visual design or a PR verdict.
+description: Use before choosing data models, APIs, state ownership, queries, effects or module boundaries, including while implementing features, fixes and migrations. Design or simplify code from the caller's perspective. Skip mechanical edits. For a separate cleanup of finished work use vv-simplify.
 ---
 
 # Design for the next change

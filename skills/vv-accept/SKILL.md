@@ -1,6 +1,6 @@
 ---
 name: vv-accept
-description: Use when asked whether a specific change or deliverable meets the original requirements and can be accepted. Decide from review findings, required checks and verification evidence. Not a fresh review or audit, or permission to fix or merge.
+description: Decide whether a delivery meets the original agreement. Use for an acceptance request or when you own the decision to mark a task complete. Reconcile review findings, required checks and evidence. Not a fresh review or permission to fix or merge.
 ---
 
 # Accept a delivery

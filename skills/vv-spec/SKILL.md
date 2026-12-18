@@ -1,6 +1,6 @@
 ---
 name: vv-spec
-description: Use when the user explicitly selects the VV specification workflow. Interview the user, compare approaches, and write a Markdown spec with optional design notes for approval.
+description: Use only when the user explicitly selects the VV specification workflow, not for ordinary design discussions. Interview the user, compare approaches and draft a Markdown spec with optional design notes. Stop for approval. Do not plan or implement.
 ---
 
 # Design a specification

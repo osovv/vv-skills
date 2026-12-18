@@ -1,6 +1,6 @@
 ---
 name: vv-pr
-description: Write or update a pull request title and illustrated description. Use whenever preparing a PR for review, also as part of a larger task. Not a code review or acceptance decision.
+description: Use whenever preparing or updating a PR for review, including during implementation. Write a title and illustrated description explaining why the change matters, what changed and how it was checked. Not a code review or acceptance decision.
 ---
 
 # Explain a change for review

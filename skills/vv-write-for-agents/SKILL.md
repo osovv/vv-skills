@@ -1,6 +1,6 @@
 ---
 name: vv-write-for-agents
-description: Write or audit instructions an agent executes, including delegation prompts, AGENTS.md, skills, spec and plan prose, runtime prompts and mid-session changes. Not human-facing prose.
+description: Use when drafting, revising or auditing instructions an agent will follow, even inside another task. Covers delegation, AGENTS.md, skill descriptions and bodies, specs, plans, runtime prompts and mid-session changes. Not prose for human readers.
 ---
 
 # Write for agents

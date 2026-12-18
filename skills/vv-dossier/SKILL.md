@@ -1,6 +1,6 @@
 ---
 name: vv-dossier
-description: Present the outcome of work with evidence for a human reader. Use for a dossier, delivery demo, before/after report or retrospective on a task, PR, feature or release by anyone. Not a routine completion message, a review or an acceptance decision.
+description: Use for a delivery demo, dossier or before/after report on a task, PR, feature or release by anyone. Plan baseline capture before edits if needed. Show human readers what changed and the evidence. Not a routine update, review or acceptance decision.
 ---
 
 # Show what the work delivered

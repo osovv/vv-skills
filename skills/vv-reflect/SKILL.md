@@ -1,6 +1,6 @@
 ---
 name: vv-reflect
-description: Reflect on a development session and propose durable lessons, runbooks or improvements to project instructions. Apply only individually approved proposals.
+description: Use for a retrospective on how a session went. Turn corrections and recurring friction into proposed lessons, runbooks or guidance. Apply only individually approved proposals. For a report on what shipped use vv-dossier.
 ---
 
 # Reflect on a session

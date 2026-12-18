@@ -1,6 +1,6 @@
 ---
 name: vv-improve-context
-description: Maintain project guidance after setup or drift. Check agent instructions, review rules, verification maps, skills and linked docs against the actual repository, then apply and verify approved changes.
+description: Use when project guidance drifts, agents miss existing instructions or maintainers keep correcting the same decisions. Trace rules, examples and links to the actual work. Propose repairs and verify approved changes. For new capabilities use vv-setup-project.
 ---
 
 # Review project guidance
