@@ -5,96 +5,66 @@ description: Prepares a repository for agents to make and verify changes. Use to
 
 # Set up a project
 
-Treat “set up this project” as a request to assess the whole path from a contributor's first decision to evidence that a change works. Don't ask the user to choose files or name the gaps first. For a narrower request, cover only the relevant items. Setting up review guidance doesn't require a product interview or a new test harness.
+Prepare the repository so a new contributor can understand the product, make sound engineering decisions and verify their work without relying on the maintainer's memory. Find the gaps yourself and bring concrete proposals. Don't wait for the user to name the files or tools they need.
 
-## 1. Discover before asking
+## Understand the project
 
-Start read-only. Inspect the repository and current edits. Trace a representative change through its consumers. Check contracts, examples, tests and CI. Look at relevant project history when the reason for a choice is unclear. Find the maintained sources of generated files. Confirm the target and permitted operations before any probe. Keep credentials and sensitive payloads out of artifacts.
+Start read-only. Pick a representative change and follow it from the contributor's entry point through the code, its consumers, tests and CI. Inspect current edits, package rules, examples and relevant project history. Check which instructions and local skills the host actually delivers. Before any probe, confirm the target and permitted operations. Keep credentials and sensitive payloads out of artifacts.
 
-### Setup checklist
+Recover decisions the owner has already explained in the conversation or project materials. What did they choose, over what alternative, and why? Distinguish agreed policy from habits, workarounds and your own inferences. In an empty repository, start from the agreed goals and flag what you can't yet check.
 
-For a full setup, read [project guidance](references/project-guidance.md) first. For a narrower request, read it when assessing or writing project instructions, product principles, a glossary or review guidance. Use the examples to decide what belongs in each document and what to leave out.
+## Setup checklist
 
-For a full setup, account for every row, including on repeat runs. These are questions for you to investigate, not an interview script or a list of files to create.
+For “set up this project,” investigate every area below, including on repeat runs. For a narrower request, follow only the relevant sections. A request for review guidance doesn't call for a product interview or a new test harness.
 
-| Area | What can the next contributor do without the maintainer? |
-|---|---|
-| Product | Identify who needs the product, why, and which outcome takes priority when goals conflict. |
-| Language | Distinguish domain terms whose confusion would change behavior. |
-| Entry point | Find the instructions, package rules and local skills the host actually delivers before acting. |
-| Engineering | Choose between plausible designs using agreed principles, exceptions and a sound example, including UI conventions where relevant. |
-| Review | Recognize costly failures specific to this product and distinguish a blocker from a preference. |
-| Engineering guardrails | Let tools catch recurring mistakes instead of relying on someone to spot them in every review. |
-| Verification | Design a meaningful test, run the right checks and explain what a passing result leaves open. |
-| Operation | Start an isolated instance, exercise a real workflow, inspect effects, diagnose failure and clean up. |
-| Live acceptance | Identify which claims need a deployed system, what access is approved and what evidence is still missing. |
+### Product and engineering guidance
 
-For a judgment call, look for a choice the owner has already explained in the conversation or project materials. What did they prefer, over what alternative, and why? Check the next plausible case. Today's implementation shows what happens, not necessarily what should happen.
+Read [project guidance](references/project-guidance.md) first. Use its examples to decide what belongs in the project and what to leave out.
 
-### Investigate missing capabilities
+- Who needs the product, and what takes priority when goals conflict?
+- Which domain terms would lead to different behavior if confused?
+- Which engineering principles, exceptions and examples help you choose between plausible designs? Include UI conventions where relevant. For unresolved design trade-offs, consult `vv-codebase-design` if available.
+- Which risks would a skilled reviewer new to the product overlook?
+- Can you reach these decisions from the project's entry point before you need them?
 
-When assessing or designing the project's verification strategy, use `vv-verification` if available. Otherwise, start from the project's existing checks and identify which claims they can and cannot establish.
+### Engineering guardrails
 
-Look for checks contributors repeat by hand in reviews, release instructions and past fixes. Use [engineering guardrails](references/engineering-guardrails.md) to explore what the project could prevent, reject or flag automatically. If no built-in rule fits, consider a small custom lint rule, analyzer or repository script. Don't wait for the user to suggest a tool.
+Read [engineering guardrails](references/engineering-guardrails.md). Look for checks people repeat by hand in reviews, releases and past fixes. What could the API prevent or a tool detect? Consider a small custom rule, analyzer or script when no built-in check fits. Leave judgment calls to reviewers.
 
-For application setup, start from the documented prerequisites without relying on the maintainer's terminal or this conversation. Can you perform one real operation, inspect the effects and explain a failure? Can you vary an input or inspect the relevant state before it disappears? A scripted demo alone answers only the questions its author asked.
+### Verification
 
-Skip harness work for unrelated setup. Start with the most specific match. Open another guide only if a separate question remains:
+Use `vv-verification` if available to assess the strategy and guide the design of checks. Otherwise, start from the project's tests and runner. Can you tell how to design a test, which checks a change requires and what a passing result leaves open? Identify claims that need live acceptance and any missing way to observe the result.
 
-- [Environment isolation](references/environment-isolation.md) — run multiple checkouts
-  or tasks side by side without interference or resource exhaustion.
-- [Runtime feedback](references/runtime-feedback.md) — connect actions to live processes,
-  browser events, logs and resulting state.
-- [Operational access](references/operational-access.md) — establish which deployment and telemetry evidence you can obtain in each environment and what requires an operator.
-- [Agent harness](references/agent-harness.md) — when the missing capability is unclear
-  or you need to choose between existing tools, instructions, a driver and a product change.
+### Agent harness
 
-Lead with the most consequential gap. For each gap show the evidence, the decision or operation it affects and the smallest proposed fix at its source. Group the rest briefly as covered, unverified or not applicable, with reasons. Missing files alone aren't gaps. For an empty repo, start from agreed goals and flag what cannot be exercised yet. For an assessment-only request, stop here.
+Read [agent harness](references/agent-harness.md) to trace a real operation from the documented prerequisites to cleanup. Can you run it, inspect its effects, vary an input and diagnose a failure? If a working command is hard to find, improve the entry point. If a capability is missing, look for the smallest extension to the existing tools.
 
-## 2. Establish policy and permission
+### Environment isolation
 
-Bring a proposal the owner can review. Draft the key wording in the conversation and show which decision it changes. Mark inferred priorities as proposals, not policy. Don't turn a preference into a blocking check. For competing implementations, consult `vv-codebase-design` if available. Ask only about unresolved choices in scope, one at a time, with a concrete example and recommendation:
+When tasks or checkouts may run concurrently, read [environment isolation](references/environment-isolation.md). Identify shared resources and decide what each run needs to isolate or use in sequence.
 
-- Which failures must never happen? Which contracts or ownership boundaries are mandatory?
-- If two implementations compete, which one should future changes follow? Are there sanctioned
-  exceptions, and when do they expire?
-- What must run before delivery, what needs human judgment, and where may evidence be collected?
-- Who may record unresolved findings under `.vv/findings/` and when? Keep review itself read-only.
-  If the project opts in, document the write boundary, not a second copy of the ledger.
+### Runtime feedback
 
-Present what to keep, link, update, create and leave out. For each proposed guardrail, show where it would run, what it would catch, what it would cost to maintain and how to test it.
+When a result depends on a running process, read [runtime feedback](references/runtime-feedback.md). Trace the action to the right instance and the effect that proves it worked, including any background work.
 
-Stop before writes until the scope is approved. Call out new dependencies, CI or permission changes and local skill registration for explicit approval. A setup request alone does not authorize enabling services, scheduling jobs, changing user configuration or publishing. Propose changes to product interfaces, access or infrastructure separately unless explicitly in scope.
+### Operational access
 
-## 3. Build the approved path
+When deployment or diagnostics matter, read [operational access](references/operational-access.md). Establish what evidence you can obtain in each environment and what requires an operator.
 
-Apply only approved items. Edit maintained sources, not generated outputs. Preserve unrelated
-edits and existing equivalents. Keep one authority per decision.
-For an approved harness, implement the missing step in the project's toolchain.
-If a command works but nobody finds it, repair the entry point or nearest example.
-If it lacks a capability, prefer extending it over adding a parallel command.
+## Propose improvements
 
-1. Route agents from the existing entry point to applicable decisions **before** implementation. Give reviewers project-specific failures to look for, not a copy of the review procedure. Point authors and reviewers of tests to the same verification guidance.
-2. Implement the agreed protections in the project's toolchain, starting with the most
-   consequential gap. If a narrower API or type would require an unapproved product change,
-   propose it separately rather than widening setup.
-3. Connect approved checks to the existing runner and agreed CI gates. Link to the project's verification guide from the contributor entry point. Report missing checks rather than inventing commands.
-4. Offer a project-local skill only for a genuinely local multi-step operation (e.g. provisioning,
-   exercising and safely tearing down a sandbox) or explicit standalone distribution. Don't
-   generate copies of global review, verification or maintenance instructions.
+Lead with the most consequential gap. Show the evidence, the decision or operation it affects and the smallest useful change. Draft key wording or show how a proposed tool would work, what it costs to maintain and how to test it. Group independent changes so the owner can accept them separately. Briefly account for what already works, what's unverified and what doesn't apply. A missing file alone isn't a gap.
 
-## 4. Prove setup works
+For an assessment only, stop here. Otherwise, ask about unresolved decisions one at a time, with a concrete example and recommendation. Don't turn a preference into a blocking rule. If the project uses `.vv/findings/`, clarify who may record findings and when. Review itself stays read-only.
 
-- Run the documented entry points from the stated starting state. Inspect results and artifact
-  paths. Exercise each new guard on an invalid case and a valid neighbor in a safe fixture.
-  Show that the failing case failed for the intended reason and the runner propagated the failure.
-- For a harness, actually perform the operation on the intended build, observe its result,
-  exercise a safe failure where relevant and clean up only resources owned by the run.
-  Check what the next agent receives, not just what exists on this machine.
-- Walk a representative change and an unrelated one from the contributor's entry point. Without relying on the setup conversation, show which guidance changes a decision, what mistake it helps catch and when it can be skipped. This checks the path, not whether every model will follow it.
-- Reassess the same inputs: a second pass should not append duplicate headings, rules, commands
-  or skills. Preserve local decisions on reruns. If checks cannot run, report the exact gap;
-  no claim of working setup for that part.
+Wait for approval of the scope before writing. Get explicit approval for new dependencies, CI or permission changes and local skill registration. A setup request alone doesn't authorize enabling services, scheduling jobs, changing user configuration or publishing. Propose changes to product interfaces, access or infrastructure separately unless explicitly in scope.
 
-Report the resulting entry points, changes, observed checks, unverified areas and next decision.
-For later drift use `vv-improve-context` if installed, or the project's maintenance process.
+## Implement and verify
+
+Apply only approved changes at the maintained source. Preserve unrelated edits and reuse existing guidance and tools. Offer a local skill only for a project-specific procedure that needs one or when standalone distribution is requested.
+
+- **Guidance:** Walk a relevant change and an unrelated one from the entry point without relying on this conversation. Show when a rule matters and when it can be skipped. Point test authors and reviewers to the same verification guide.
+- **Checks:** Connect approved checks to the existing runner and agreed CI gates. Run a known violation and a similar allowed case in isolation. Confirm the diagnostic and exit status distinguish them.
+- **Harness:** Run the documented operation on the intended build. Inspect the result, exercise a safe failure where relevant and clean up only resources you created.
+
+Check that repeating setup wouldn't duplicate rules, commands or skills. Report what changed, where to start, what you observed and what remains unverified. For later drift, use `vv-improve-context` if available or the project's maintenance process.

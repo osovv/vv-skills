@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- A general project setup request now covers nine areas, from product priorities to live acceptance. The agent looks for manual checks worth automating, including with custom lint rules and repository scripts. Verification guidance separates test design from what today's checks prove.
+- Project setup now follows a checklist from product priorities to operational access. Each section points to the relevant guidance. The agent looks for manual checks worth automating, including with custom lint rules and repository scripts. Verification guidance separates test design from what today's checks prove.
 - Skill descriptions now identify decisions that arise during a larger task, such as
   choosing an API, writing regression tests and checking the finished change. Each
   description stands alone. The VV planning workflow remains opt-in.
