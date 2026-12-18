@@ -21,41 +21,43 @@ cross-cutting constraint where it reaches implementers before they choose an app
 package-specific details to the narrowest reliable scope. If nested delivery is uncertain, provide
 an explicit pointer from the root. Resolve conflicting instructions rather than layering on a third.
 
-## From an owner decision to guidance
+## What makes guidance useful?
 
-Suppose a team builds a notebook for field researchers who lose connectivity. They would
-rather resolve a conflict later than lose an observation. The following answers belong
-to different readers, even if one short README holds all of them:
+Try the wording on the next change. A weak example may be true and still answer the wrong
+question. The examples below assume the team has confirmed the preferred guidance.
 
-- **Positioning:** Field researchers need to record observations where they happen, even
-  without a network connection.
-- **Product principle:** Preserve both edits when choosing a winner would discard fieldwork.
-  A conflict the researcher can resolve is preferable to silent loss.
-- **Vocabulary:** A *saved* observation survives a local restart. A *synced* observation
-  has also reached the shared notebook. A reader who confuses them might erase the only copy.
-- **Engineering preference:** Keep conflict resolution independent of transport so importing
-  a file and reconnecting to the network can use the same rule.
+| Purpose | Avoid | Prefer |
+|---|---|---|
+| Positioning: name the user and the problem | “Our app has offline maps, GPS and route export.” | “Trail crews need to find damaged sections and record repairs where there is no signal.” |
+| Product principle: resolve a trade-off | “Show the conflict dialog when two edits overlap.” | “Preserve both edits, even if the author has to reconcile them later.” |
+| Glossary: distinguish terms that change behavior | “A reservation is a booking record.” | “A *hold* blocks a seat until it expires. A *booking* guarantees the seat even after the hold deadline.” |
+| Engineering preference: explain what should vary independently | “Every importer must subclass `BaseImporter`.” | “Keep file parsing separate from catalog rules so adding a format doesn't change which items qualify.” |
+| Agent entry point: route the relevant task | “Read the release guide before every edit.” | “Before changing the public file format, check the compatibility examples in the release guide.” |
+| Review: name a failure the reviewer can provoke | “Check for race conditions.” | “Can a late sync acknowledgement mark a newer local edit as synced?” |
+| Verification: test the promise, not a private step | “Assert that the rename handler calls `save` once.” | “Rename a folder, reopen the workspace and find the original contents under the new name.” |
 
-These are illustrative decisions, not defaults. The principle also helps decide what to do
-when restoring a backup. It doesn't mandate a particular database or promise that recovery
-already works. If the owner only specified offline capture, propose the conflict policy
-as an open choice rather than inferring it.
+**Keep the decision, not just the example.** The product principle still helps when a
+background sync has no dialog to show. The dialog itself belongs in the UI requirements.
 
-Keep a term when confusing it with another changes behavior. Use the agreed words in
-examples, tests and review questions. If the team already has an authoritative glossary,
-link to it. Don't maintain a second definition.
+**Don't turn a temporary limit into policy.** “Leave import out of this release” doesn't
+mean “Never accept files.” Keep the exclusion with the release. If the lasting concern
+is untrusted input, confirm the actual safety requirement before writing a standing rule.
+
+**Don't fill in the missing decision.** Offline editing alone doesn't tell you whether
+to keep both versions or let the last edit win. Show what each choice would lose and
+ask about that difference. Once settled, use the agreed terms in examples, tests and
+review questions. Link to the authoritative glossary rather than defining them again.
 
 ## Review policy
 
 Start with what could go wrong for this product even after a rewrite. Check the risk
-against actual contracts, callers and protections. Write the shortest prompt that directs
-attention to the failure. For the notebook: “Can a late sync acknowledgement mark a newer
-local edit as synced?” A reviewer can try two edits and delay the first response.
-“Check for races” gives no such lead.
+against actual contracts, callers and protections. In the sync example, a reviewer can
+try two edits and delay the first response. Now try the control: with no second edit,
+the same acknowledgement should mark the first edit as synced. A blanket ban on
+processing late replies would break that case.
 
-Try a legitimate neighboring change. An explicit discard is different from silent loss.
-Avoid forbidding both. If a check already prevents the failure, keep only the judgment
-the reviewer still needs. Don't turn current bugs into a permanent checklist.
+If a check already prevents the failure, keep only the judgment the reviewer still needs.
+Don't turn current bugs into a permanent checklist.
 
 For each project-specific rule identify **authority**, **scope or behavioral trigger**, **what
 failure looks like**, **obligation** (mandatory or advisory), **exceptions** and **evidence**.
