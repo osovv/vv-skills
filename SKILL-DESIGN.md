@@ -13,8 +13,8 @@ Start with a request and the result the user wants. Then change one detail that
 should lead the agent to choose differently. If an existing skill already covers
 that choice, improve it before adding another.
 
-The [architecture workbench](docs/product/architecture-workbench.md) tracks open
-questions about where one skill ends and another begins.
+The [product workbench](docs/product/workbench.md) maps current capabilities,
+gaps and open questions about where one skill ends and another begins.
 
 Sometimes both solutions work and the user prefers one. Explain why and when to
 make an exception. For example, a team might prefer to define a rounding rule once
