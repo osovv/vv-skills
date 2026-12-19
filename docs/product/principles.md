@@ -10,11 +10,15 @@ I want VV Skills to be opinionated wherever there's room for engineering judgmen
 
 ## Meet the project where it is
 
-I want to use VV Skills in an existing project without reorganizing it first. During setup, I expect the agent to find out what reviewers need to know about this particular project. If the team already documents that knowledge, build on it. If nobody has written it down, I want the agent to make a strong case for adding `REVIEW.md` and show me what it would put there.
+I want VV Skills to be useful from the day I join a project, even when the code looks nothing like what I'd write myself. I shouldn't have to reorganize the project first.
+
+## Propose improvements without waiting to be asked
+
+When an agent spots a problem I haven't noticed, I want it to explain what it costs us and propose a concrete improvement.
 
 ## Today's code is tomorrow's example
 
-When two solutions work, I ask which one I'd rather see the next agent copy.
+Every time an agent follows a precedent, it leaves another example for the next agent to find. I want agents to consider what would happen if their solution became the usual way of doing things across the project.
 
 ## Make the skill unnecessary
 
