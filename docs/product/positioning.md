@@ -1,13 +1,13 @@
 # Why I build VV Skills
 
-I can give two agents the same task and get two changes that pass every test. One leaves the next agent a working example to follow. The other leaves me explaining the same mistake again tomorrow.
+When I'm working through a difficult design decision with an agent, I often ask it to use `vv-codebase-design` and read [my essay](../../ENGINEERING_PHILOSOPHY.md). I want it to understand how I think about software.
 
-I built VV Skills for engineers who let agents write most of the code and still have to live with the decisions those agents make. I want to take my engineering judgment from one project to another without giving the same speech every time I open a session.
+That's why I built VV Skills. I want to take my engineering judgment from one project to another without giving the same speech every time I open a session.
 
-Some of that judgment belongs in the project. If I keep telling agents how to check whether a change worked, I'd rather give the project a command that checks it.
+Once we've worked out how to solve a problem in a project, I want the next agent to be able to see how we solved it and why, just by looking at the repository.
 
 Some decisions are new. A requirement changes, and a design that served us well now gets in the way. That's when I want an agent that understands why I liked the old design well enough to argue for replacing it.
 
-My ambition is for a project to need less help from VV Skills with every session, even if the next session starts this afternoon.
+With each session, I want the project to need VV Skills a little less. My ideal outcome is that the next agent doesn't need them at all.
 
-[Product principles](principles.md) · [Engineering philosophy](../../ENGINEERING_PHILOSOPHY.md)
+[Product principles](principles.md)
