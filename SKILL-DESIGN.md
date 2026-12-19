@@ -1,7 +1,10 @@
 # Designing a VV skill
 
-Use the [engineering philosophy](ENGINEERING_PHILOSOPHY.md) to settle design
-preferences. Keep the relevant choice and reason in the installed skill; never
+Use the [product principles](docs/product/principles.md) to decide what a skill
+should help users accomplish, and the [engineering philosophy](ENGINEERING_PHILOSOPHY.md)
+to settle engineering preferences.
+
+Keep the relevant choice and reason in the installed skill; never
 make an agent using the skill fetch contributor material. The essay doesn't
 ship with the skills. For more sources, see the
 [design reading notes](skills/vv-codebase-design/references/sources.md).
