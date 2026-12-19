@@ -15,6 +15,8 @@ I prefer a readable procedure to a class per step, tests of real collaborators
 to mocks of private methods, and a working command to another reminder in `AGENTS.md`.
 Those preferences guide open choices. They don't override your project's rules.
 
+[Why I build VV Skills](docs/product/positioning.md) · [Product principles](docs/product/principles.md)
+
 ## Installation
 
 Run this in your repository and select the skills you need:
