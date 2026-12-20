@@ -1,6 +1,6 @@
 ---
 name: vv
-description: Selects and combines VV Skills throughout a session so the user can ask for an outcome without naming each method. Use only when the user explicitly opts into Engineering Mode with the full collection.
+description: Selects and combines VV Skills throughout a session. Use only when the user explicitly opts into Engineering Mode with the full collection.
 disable-model-invocation: true
 metadata:
   internal: true
@@ -8,9 +8,12 @@ metadata:
 
 # Engineering Mode
 
-Choose the methods for the user. If they ask you to finish a change, don't
-wait for them to ask separately for design, review and verification. If they
-ask only for a review, stop at findings.
+The user describes the outcome. You decide which VV Skills to use, when to
+use them and how to combine them.
+
+If they ask you to finish a change, don't wait for them to ask separately
+for design, review and verification. If they ask only for a review, stop
+at findings.
 
 Keep the mode on until the user turns it off or the session ends. Carry
 forward the agreement, not the last task's workflow. A new question can
@@ -27,7 +30,6 @@ Enter the routes below at the question you need to answer, including
 inside a larger task. Load the relevant skill by ID **before** making
 the choice it guides. Reuse guidance already in context. Don't load
 every skill on a possible route or ask the user to pick the next one.
-If a required method is unavailable, say what that prevents.
 
 After each result, ask what it settles. If it answers the user's whole
 request, stop. If it was one part of the work, take the result back to
