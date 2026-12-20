@@ -45,7 +45,7 @@ People in the same household can mark an item as bought or remove it because the
 
 ## What belongs in REVIEW.md?
 
-Start with the product and the consequences of failure. What would a skilled reviewer new to this project be likely to overlook? Check your answers against the project's contracts and agreed decisions. Don't infer policy from the current implementation.
+Start with the product and the consequences of failure. What would a skilled reviewer new to this project be likely to overlook? Use the project's contracts and agreed decisions to establish what should happen. For what happens today, trace the relevant code and tests. Prefer that evidence over documentation, which can lag behind. Don't infer policy from the current implementation.
 
 **Be specific about the risk, not the scenario.** Name the class of mistakes to look for. Let the reviewer choose how to investigate it in the change at hand.
 
