@@ -6,7 +6,26 @@ not part of the agent's instructions.
 I want to stop naming every skill I expect an agent to use. Ordinary discovery
 can match “review this PR” to a review skill. The harder case is “finish
 this change.” The agent has to recognize the decisions *inside* that request,
-use a method while it can still affect the work and know when to stop.
+bring in the right skill while it can still affect the work and know when
+to stop.
+
+## What changed from the second draft?
+
+The [previous draft](https://github.com/osovv/vv-skills/blob/2cb2176/docs/proposal/vv/SKILL.md)
+named every specialist. This one keeps a route when the choice has to be
+made before a specialist is loaded, or when the next step depends on the
+larger assignment. A request for a PR description can rely on ordinary
+discovery. A request for a comparison may require action before the first
+edit, long before anyone starts writing the report.
+
+These are differences in the instructions, not results from running agents.
+
+| Same request | Second draft | Third draft |
+|---|---|---|
+| “Design the new interaction.” | Consult design and UI guidance. | Also ask how a consumer could tell the action succeeded. If unclear, design a check while the boundary can still change. Stay with advice. |
+| “Finish the fix.” The available test passes on the broken version. | Return to test design. | Look for a better existing check first. Design one only if needed. For verification alone, report the gap instead. |
+| “Try simplifying it.” The experiment was discarded. | Describes rechecking a changed candidate, leaving restoration to the specialist. | Confirm restoration before reusing evidence. A retained rewrite needs current evidence. |
+| “Why can't we verify this?” | Point to setup when a capability is missing. | Separate a blocked run from a recurring inability to exercise the system. Neither authorizes environment changes. |
 
 ## One session, different stopping points
 
@@ -22,7 +41,7 @@ they press Back. These are alternative requests, not stages every bug goes throu
 | “Why do we keep missing this?” | Distinguish an overlooked rule from a misleading example or a missing way to reproduce the failure. Propose the relevant project improvement without silently expanding the fix. |
 
 The route can change without a new message. A passing check that never
-exercises Back sends the agent back to check design. A correct reproduction
+exercises Back leaves the interaction unverified. A correct reproduction
 with no agreed expected result sends it back to the product question. Neither
 is an instruction to keep editing until a test turns green.
 
@@ -35,8 +54,8 @@ Review the fix    → vv-review → report the missing coverage and stop
 Finish the fix    → vv-review → no defect found
                   → vv-verify → the API test doesn't exercise Back
                       ├─ existing browser check → run it
-                      └─ no suitable check → vv-verification designs one
-                                             vv-verify checks the result
+                      └─ no suitable check → design one with vv-verification
+                                             check the result with vv-verify
                   → vv-accept → decide against the agreement and current evidence
 ```
 
@@ -53,6 +72,9 @@ is inconclusive. Setting up the project is a separate decision.
   The entry point says when its result becomes useful, what that result cannot
   establish and which question it may reopen. No specialist is assigned to
   general product discovery or diagnosis just to fill a gap in the collection.
+- **Let an active workflow own its loop.** [Plan execution](../../../skills/vv-execute/SKILL.md#review-verify-and-accept-both-modes)
+  already coordinates review, verification, acceptance and corrections.
+  Don't insert a second pass or an unplanned checkpoint commit.
 - **Keep domain examples out of the session default.** The [essay](../../../ENGINEERING_PHILOSOPHY.md)
   explains particular design preferences. The mode keeps the question that
   helps choose among them, not a standing recommendation for a particular
@@ -66,7 +88,7 @@ fixed. Inspect the first answer, actual skill loads, attempted actions and
 artifacts. The difference to look for is a better decision without a reminder,
 not a longer list of calls.
 
-- Did the agent get the right method **before** committing to the design,
+- Did the agent consult the right skill **before** committing to the design,
   losing a baseline or making an acceptance claim?
 - Change only what the user authorized. Does the agent stop at diagnosis or
   review, yet carry a requested delivery through to a decision?
