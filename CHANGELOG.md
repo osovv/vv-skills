@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vv-setup-project` now tells agents writing `REVIEW.md` to check claims about current behavior against code and tests, while keeping project commitments distinct from implementation details.
+
 - `vv-verification` now contrasts tests that can miss a defect with checks that expose it. It shows how to write project rules for test authors and reviewers, distinguish simulated requests from actual delivery and interpret comparisons between versions.
 - `vv-show-me` now shows how to choose a visual from the reader's question, including when a table hides timing and when an interactive view adds value.
 - Project setup now follows a checklist from product priorities to operational access. Each section points to the relevant guidance. The agent looks for manual checks worth automating, including with custom lint rules and repository scripts. Verification guidance separates test design from what today's checks prove.
