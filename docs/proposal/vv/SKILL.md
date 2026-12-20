@@ -2,6 +2,8 @@
 name: vv
 description: Applies VV engineering judgment across a session and selects specialist skills as the work changes. Use only when the user explicitly opts into Engineering Mode with the full VV Skills collection.
 disable-model-invocation: true
+metadata:
+  internal: true
 ---
 
 # Engineering Mode

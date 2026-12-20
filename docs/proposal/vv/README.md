@@ -1,10 +1,11 @@
 # Reviewing the Engineering Mode prototype
 
-[Read the proposed skill](SKILL.prototype.md) as the only text the agent would
-receive on entry. This note is for contributors. The prototype isn't installed.
-Its filename keeps it out of searches for `SKILL.md`, including recursive ones.
+[Read the proposed skill](SKILL.md) as the only text the agent would
+receive on entry. This note is for contributors. The proposal is outside
+the shipped `skills/` collection. The draft-only `metadata.internal` flag
+keeps it out of default Skills CLI discovery even with `--full-depth`.
 
-The [workbench](../workbench.md#collection-architecture-under-consideration)
+The [workbench](../../product/workbench.md#collection-architecture-under-consideration)
 describes three ways into the collection. Only the explicit session entry
 changes here. I want to be able to switch from discussing an idea to building
 it without telling the agent which engineering practices to use each time.
