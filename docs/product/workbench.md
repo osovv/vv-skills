@@ -88,7 +88,7 @@ These are independent reasons to reach for the collection, not a sequence of req
 
 The working name for the optional engineering mode is `vv`. It isn't an installed command. I want it to help the agent [focus on the decision at hand](principles.md#respect-the-agents-attention), recognize when the question changes and leave unrelated guidance out of the way.
 
-The [first prototype](../proposal/vv/README.md) assumes the full collection is installed. Individual skills remain independently usable. Installing the collection doesn't mean reading every skill on every task.
+The [prototype](../proposal/vv/README.md) assumes the full collection is installed. Individual skills remain independently usable. Installing the collection doesn't mean reading every skill on every task.
 
 ```text
 Ordinary request ──► Host discovery ─────┐
