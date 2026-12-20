@@ -1,6 +1,6 @@
 {
   "name": "vv-skills",
-  "version": "0.3.0-dev.7",
+  "version": "0.3.0-dev.8",
   "description": "Opinionated engineering skills for code the next agent can find, change and verify.",
   "author": { "name": "osovv" },
   "repository": "https://github.com/osovv/vv-skills",

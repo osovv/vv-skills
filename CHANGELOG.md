@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `vv-review` now asks what must eventually happen and whether separate reads can combine facts that never held together.
 - `vv-setup-project` now tells agents writing `REVIEW.md` to check claims about current behavior against code and tests, while keeping project commitments distinct from implementation details.
 
 - `vv-verification` now contrasts tests that can miss a defect with checks that expose it. It shows how to write project rules for test authors and reviewers, distinguish simulated requests from actual delivery and interpret comparisons between versions.
