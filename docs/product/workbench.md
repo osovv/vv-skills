@@ -86,7 +86,7 @@ These are independent reasons to reach for the collection, not a sequence of req
 
 ## Collection architecture under consideration
 
-The working name for the optional engineering mode is `vv`. It isn't an installed command. The design question is how much guidance it should add when the user hasn't named a specialist skill.
+The working name for the optional engineering mode is `vv`. It isn't an installed command. I want it to help the agent [focus on the decision at hand](principles.md#respect-the-agents-attention), recognize when the question changes and leave unrelated guidance out of the way.
 
 ```text
 Ordinary request ──► Host discovery ─────┐
@@ -102,7 +102,8 @@ When considering a gap, the first question in [skill design](../../SKILL-DESIGN.
 
 ## Open decisions
 
-- What should explicit engineering mode add beyond automatic discovery? How much of the philosophy should it carry when only part of the collection is installed?
+- When should the mode bring in a specialist skill or a deeper explanation of the engineering philosophy? When would that distract from the task?
+- How much guidance should the mode provide on its own when only part of the collection is installed?
 - Which activities need an independent entry point? Where would composing existing skills or improving their descriptions be enough?
 - How should product exploration, prototyping and requirements relate to a specification for one change?
 - Which parts of data visualization belong with observability, and which also matter for explanations and reports?
