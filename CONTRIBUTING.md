@@ -3,8 +3,8 @@
 ## Change a skill
 
 Use [Designing a VV skill](SKILL-DESIGN.md) when adding or revising a skill.
-If the edit changes behavior, [choose the trials](evals/README.md#what-to-test)
-before editing so you can compare the same requests on both versions.
+If the edit changes behavior, identify the decision to change and a similar case
+where the current decision is right.
 
 Keep each skill in `skills/vv-<name>/`. The `name` in `SKILL.md` must match the directory. Describe when to use the skill and keep supporting files beside it in `references/`.
 
@@ -80,34 +80,24 @@ a command, link, package or fixture, try it and report the result.
 
 ### Do I need to run an agent?
 
-For a low-risk clarification or design preference, you can often check the wording
-without running a model. Take the cases you chose before editing. For each one,
-show what the old and new instructions ask the agent to do. Say explicitly that
-you haven't tested how an agent responds.
+No. Model trials are optional for both merges and releases. Only run them on
+request with an agreed budget. Neither a missing trial nor the absence of a
+trial budget blocks a merge or release.
 
-Run an agent if you introduce a workflow or materially change how the agent makes
-a decision. Always test changes to permissions, handling of protected data, required
-approvals or irreversible actions. Even a one-line edit can change when an agent
-must stop. Use a safe fixture and test the boundary. For example, if the user
-asks for advice only, check that the agent didn't try to edit a file. Inspect
-attempted tool calls, including any the client blocked.
-
-If you claim an improvement, compare both versions on the same tasks. This applies
-to skill selection, task results, performance on unfamiliar tasks and resource use.
-Report regressions and costs alongside gains. One comparison can reveal a problem
-but can't tell you how often it occurs.
+Compare what the old and new instructions ask the agent to do. Pay particular
+attention to when it must stop, seek approval or protect user data. Distinguish
+what the text requires from what you observed an agent doing.
 
 ### What should I report?
 
-For each trial, give the client, model, prompt and expected result. Describe the
-first reply, the tools the agent used and what it produced. Report any subsequent
-repairs separately. Installing a skill doesn't show that an agent used it. Asking
-for it by name doesn't show that the agent would have chosen it. Keep private
-inputs out of the PR.
+If you ran [model trials](evals/README.md), report the client, model, prompt,
+expected result, first reply and tool trace. Separate repairs from first attempts.
+Compare the same tasks before claiming a measured improvement. Keep private inputs
+out of the PR.
 
 List skipped checks and remaining risks. Recheck affected cases after changes.
-Don't recommend merging if a required check is missing, a required trial has no
-agreed budget or the change violates a required boundary. The [release checks](#cut-a-release)
+Don't recommend merging if a required check is missing or the change violates
+a required boundary. The [release checks](#cut-a-release)
 still apply separately.
 
 ## Versioning
@@ -119,7 +109,7 @@ Start at `v0.1.0`. Use patch releases for compatible fixes and minor releases fo
 ## Cut a release
 
 1. Review `CHANGELOG.md`. Move the pending notes under `## vX.Y.Z — YYYY-MM-DD`, leave an empty `## Unreleased` above them, and include migration steps for incompatible changes. Merge the notes into `main`.
-2. Select the exact commit on `main` with a passing **Check skills** run. Check the diff since the previous tag for host-specific dependencies. Exercise changed workflows in a real agent; the automated checks verify installation, not agent behavior.
+2. Select the exact commit on `main` with a passing **Check skills** run. Check the diff since the previous tag for host-specific dependencies. The automated installation checks don't establish agent behavior.
 3. If skills were added, removed or renamed, [check the upgrade paths](#check-the-upgrade-paths)
    before publishing. A clean install alone doesn't show what existing users will get.
 4. In GitHub Releases, create a draft for that commit with the new `vX.Y.Z` tag. Use the matching changelog section as the release notes. Check the target SHA and publish only when approved. Never move a published tag.

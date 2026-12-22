@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `vv-execute` recognizes when a worker or reviewer cannot proceed without requiring a status label. A completed review that finds a defect still goes through validation.
+
 - `vv-review` now asks what must eventually happen and whether separate reads can combine facts that never held together.
 - `vv-setup-project` now tells agents writing `REVIEW.md` to check claims about current behavior against code and tests, while keeping project commitments distinct from implementation details.
 
