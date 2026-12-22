@@ -12,6 +12,14 @@ I want VV Skills to be opinionated wherever there's room for engineering judgmen
 
 I don't need to teach a capable model everything it already knows. I want to direct its attention to the decisions, risks and trade-offs it might otherwise overlook. Every instruction competes with the problem I'm asking it to solve.
 
+## Protect the floor. Keep the ceiling open.
+
+I want the strongest models I use to surprise me with solutions I wouldn't have thought of. I also want to trust every model I support with the fundamentals of professional engineering.
+
+I define what good work must accomplish and what the agent must never compromise. I leave room for a better way to get there.
+
+When a model needs more guidance, I check what that guidance costs a model that already succeeds.
+
 ## Meet the project where it is
 
 I want VV Skills to be useful from the day I join a project, even when the code looks nothing like what I'd write myself. I shouldn't have to reorganize the project first.
