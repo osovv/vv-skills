@@ -7,9 +7,9 @@ Keep contributor tools, trial prompts, scorecards and generated answers outside 
   in the collection, read the [product positioning](docs/product/positioning.md) and
   [product principles](docs/product/principles.md).
 - Before adding or revising a skill, read [SKILL-DESIGN.md](SKILL-DESIGN.md).
-  For a behavior change, [choose trials](evals/README.md#what-to-test) before editing.
-- Keep expected answers out of the evaluated agent's context. Don't run model trials
-  without an agreed budget. Inspect the first answer and tool trace before grading repairs.
+  For a behavior change, identify the decision that should change and one that should stay the same.
+- Model trials are optional. Run them only when requested with an agreed budget.
+  Follow the [evaluation guide](evals/README.md) if you run them.
 - Run the [local checks](CONTRIBUTING.md#local-checks). Use the
   [PR criteria](CONTRIBUTING.md#before-recommending-a-merge) before recommending a merge.
 - For the root `README.md`, follow the [reader conventions](CONTRIBUTING.md#keep-the-readme-useful-to-a-first-time-reader).

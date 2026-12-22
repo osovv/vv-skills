@@ -6,10 +6,10 @@ Keep scorecards, worked answers, other variants and evaluator feedback out of it
 
 ## What to test
 
-Before changing a skill's behavior, choose a request it should handle, a mistake it should catch
-and a similar case it should accept. The [merge criteria](../CONTRIBUTING.md#before-recommending-a-merge)
-explain when you need to run a model. For optional trials, ask what you'd do differently
-if the trial failed. If the outcome wouldn't affect your decision, skip the run.
+[Model trials are optional](../CONTRIBUTING.md#do-i-need-to-run-an-agent).
+For a requested trial, choose a request the skill should handle, a mistake it should
+catch and a similar case it should accept. Ask what you'd do differently if the
+trial failed. If the outcome wouldn't affect your decision, skip the run.
 
 | Question | Probe |
 |---|---|
