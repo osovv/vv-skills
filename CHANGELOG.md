@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `vv-write-for-agents` now distinguishes drafting a prompt for the user from preparing and sending an already authorized subagent assignment.
 - `vv-execute` recognizes when a worker or reviewer cannot proceed without requiring a status label. A completed review that finds a defect still goes through validation.
 
 - `vv-review` now asks what must eventually happen and whether separate reads can combine facts that never held together.
