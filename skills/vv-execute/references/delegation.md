@@ -8,12 +8,11 @@ fresh context. Supply the working directory, pinned starting state and:
 - Every criterion, applicable invariant and required check. Ask for the observed result
   against each criterion.
 - Allowed files, restrictions and exclusions, including unrelated changes to preserve.
-- Return status, changed files, evidence and unresolved concerns. If blocked or missing
-  context, name the obstacle or decision needed and stop.
+- Report the outcome, changed files, evidence and unresolved concerns. If you cannot
+  proceed, name the missing context, obstacle or decision needed and stop.
 - Challenge a faulty premise in the assignment. Show the caller or counterexample,
   suggest a local alternative and flag any decision outside the worker's authority.
 
-Let the worker finish its local edit, test and fix cycle. Read the actual changes and
-evidence even on `DONE`. For `DONE_WITH_CONCERNS`, classify concerns against the contract;
-an observation alone doesn't justify another pass. For a hard stop return to the owner
-with the missing context, alternative approach or plan change needed.
+Let the worker finish its local edit, test and fix cycle. Inspect the actual changes and
+evidence even when the worker reports success. Classify concerns against the contract
+regardless of the report format. An observation alone doesn't justify another pass.

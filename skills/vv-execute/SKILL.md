@@ -103,7 +103,7 @@ stop converging.
 Only for this mode, read [worker handoff](references/delegation.md) before dispatch.
 Workers implement. Keep architecture, code inspection, evidence checks, acceptance and
 final synthesis here. If a worker challenges your design, test the counterexample against
-the contract before insisting on your approach. `DONE` isn't acceptance.
+the contract before insisting on your approach. A completion report isn't acceptance.
 
 ## Review, verify and accept (both modes)
 
@@ -112,9 +112,12 @@ Use available named skills for a requested pass or when a decision needs more de
 reload instructions already in context. Honor every check and independent pass due under
 the plan, user request or project policy.
 
-A worker or reviewer returning `NEEDS_CONTEXT` or `BLOCKED` is a hard stop: diagnose
-from the report and changed code, don't redispatch unchanged, and ask the user for an
-explicit decision. Never count a failed, missing or cancelled review as approval.
+If a worker or reviewer reports they cannot proceed, treat it as a hard stop,
+whether in plain language, structured output or a `NEEDS_CONTEXT` or `BLOCKED` status.
+Diagnose the obstacle from the report and any changes already made. Don't redispatch
+unchanged. Ask the user for an explicit decision. If a reviewer completed the review
+and found a blocking defect, validate the finding instead. Never count a failed,
+missing or cancelled review as approval.
 
 1. **Review (`vv-review`).** Inspect the actual delta against the task and preserved contracts.
    For independent review give a fresh read-only reviewer the base, candidate, scope, criteria,
