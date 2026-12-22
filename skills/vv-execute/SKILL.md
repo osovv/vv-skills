@@ -112,12 +112,14 @@ Use available named skills for a requested pass or when a decision needs more de
 reload instructions already in context. Honor every check and independent pass due under
 the plan, user request or project policy.
 
-If a worker or reviewer reports they cannot proceed, treat it as a hard stop,
-whether in plain language, structured output or a `NEEDS_CONTEXT` or `BLOCKED` status.
-Diagnose the obstacle from the report and any changes already made. Don't redispatch
-unchanged. Ask the user for an explicit decision. If a reviewer completed the review
-and found a blocking defect, validate the finding instead. Never count a failed,
-missing or cancelled review as approval.
+Stop if a worker or reviewer cannot proceed. Treat `NEEDS_CONTEXT`, `BLOCKED`
+and equivalent reports in any format as hard stops. Diagnose the obstacle from
+the report and any changes already made, then ask the user for an explicit
+decision. Don't repeat the same assignment unchanged.
+
+A reviewer who completes the review and finds a blocking defect has finished the
+assignment. Validate the finding. Never count a failed, missing or cancelled review
+as approval.
 
 1. **Review (`vv-review`).** Inspect the actual delta against the task and preserved contracts.
    For independent review give a fresh read-only reviewer the base, candidate, scope, criteria,
