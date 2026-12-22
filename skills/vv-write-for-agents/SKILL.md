@@ -1,6 +1,6 @@
 ---
 name: vv-write-for-agents
-description: Writes or audits instructions an agent will follow. Use when drafting or revising delegation prompts, AGENTS.md, skills, specs, plans or runtime instructions, including mid-session changes and instructions embedded in a larger task.
+description: Writes or audits instructions an agent will follow. Use when preparing assignments for subagents or writing and revising prompts, AGENTS.md, skills, specs, plans or runtime instructions, including instructions embedded in a larger task or changed mid-session.
 ---
 
 # Write for agents
@@ -11,7 +11,10 @@ Give a fresh recipient a self-contained assignment or exact references they can 
 
 ## Deliver the requested kind of work
 
-- **Compile:** return the prompt. Never perform the task it assigns.
+- **Compile:** when the prompt is the deliverable, return it. Don't perform the
+  task it assigns or send it to a subagent.
+- **Delegate:** for an already authorized handoff, write the assignment for the
+  receiving agent and dispatch it.
 - **Revise:** read the whole document, map active rules and make the smallest justified
   edits. Name the behavior each changes. Preserve triggers, permissions, commands and
   completion criteria unless changing them is the task. No edits is valid; say why.
