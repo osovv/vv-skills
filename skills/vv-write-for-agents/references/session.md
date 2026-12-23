@@ -45,8 +45,8 @@ It's not a memory system. A restatement carries only the authority of its source
 Restate when: several requirements were revised, the model returns rejected ideas, old and new scope
 mix, references turn ambiguous, or the current task cannot be stated without retelling history.
 
-Keep source IDs and mark assumptions. Preserve user corrections and the scope of each
-permission. Don't turn a proposal into a requirement or silently rewrite history.
+Keep source IDs and mark assumptions. Preserve user corrections, the status of each
+decision and the scope of delegated authority. Never silently rewrite history.
 
 ## One authoritative location
 
