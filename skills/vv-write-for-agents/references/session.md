@@ -38,14 +38,15 @@ Omit the operations the turn does not need.
 
 History answers "how did we get here"; state answers "what is true and active now".
 
-A current-state block (`<SESSION-STATE-V4>` with the active objective, active constraints, accepted
-decisions, assumptions, open questions, current task) is an authoritative restatement inside the
-visible context, not a memory system.
+Use a current-state block (`<SESSION-STATE-V4>`) to restate the active objective, constraints,
+accepted decisions, assumptions, open questions and current task in the visible context.
+It's not a memory system. A restatement carries only the authority of its sources.
 
 Restate when: several requirements were revised, the model returns rejected ideas, old and new scope
 mix, references turn ambiguous, or the current task cannot be stated without retelling history.
 
-Restatement keeps source IDs and marks assumptions; it never silently rewrites history.
+Keep source IDs and mark assumptions. Preserve user corrections and the scope of each
+permission. Don't turn a proposal into a requirement or silently rewrite history.
 
 ## One authoritative location
 
