@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## v0.3.0 — 2026-12-23
+
+The collection stays at 21 skills. No skill was added, removed or renamed, and the
+required tools, approval steps, and the paths and formats of saved work are unchanged.
+
+### What's changed
+
 - `vv-write-for-agents` now asks agents restating session state to preserve user corrections, decision status and the scope of delegated authority.
 - `vv-write-for-agents` now distinguishes drafting a prompt for the user from preparing and sending an already authorized subagent assignment.
 - `vv-execute` recognizes when a worker or reviewer cannot proceed without requiring a status label. A completed review that finds a defect still goes through validation.
