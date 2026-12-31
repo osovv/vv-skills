@@ -20,6 +20,7 @@ For a full setup, consider every row, starting with project guidance. For a narr
 | What to check | What to read |
 |---|---|
 | Can a new contributor find the product goals, domain terms, engineering principles and review risks? | [Project guidance](references/project-guidance.md) |
+| For a UI project, can someone place a new action, choose a supported component variant and check it in context? | [Design decisions](references/project-guidance.md#design-decisions) |
 | Which recurring manual checks could a tool or small script automate? | [Engineering guardrails](references/engineering-guardrails.md) |
 | How do you design tests, choose checks and identify what still needs live acceptance? | `vv-verification` if available, otherwise the project's tests and runner |
 | Can you run a real operation, inspect its effects and diagnose a failure? | [Agent harness](references/agent-harness.md) |

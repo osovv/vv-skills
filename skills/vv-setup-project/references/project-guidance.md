@@ -12,7 +12,7 @@ files to create. Propose changes at the maintained source and point readers ther
 | How do we make engineering trade-offs here? | `CONTRIBUTING.md` or local engineering guidance | Restrictions that only applied to one task |
 | Which local failures should a reviewer look for? | `REVIEW.md` or scoped review guidance | Generic review method, copied policies or command lists |
 | How should I design a test or check a claim? | `VERIFICATION.md` or an existing check map | A transcript of the last run |
-| Which visual decisions actually govern this UI? | Existing design system or `DESIGN.md` | Invented preferences, non-UI projects |
+| What governs interaction and appearance here? | Existing design system, UX guidance or `DESIGN.md` | Copied token lists, invented preferences |
 | Why can't this boundary be crossed? | Existing decision record, rarely `ARCHITECTURE.md` | Directory trees and implementation inventories |
 | Which confirmed problems still exist? | `.vv/findings/` when the first record is authorized | Closed records, speculative observations and routine logs |
 
@@ -75,7 +75,28 @@ allowed dependency direction, why the boundary exists and what change should tri
 Link to enforcement or a decision record. No classes, functions, file maps, current call chains,
 roadmaps or lists of services to synchronize. If a reader can regenerate it from code, omit it.
 
-For UI work, use the closest governing design decisions within the package, then project defaults.
-If available, use `vv-ui-design-principles` for discovery. Only propose missing guidance based on
-shipped or approved tokens, interaction decisions and constraints. Confirm with the owner before
-writing; don't legitimize a deviation by changing the guide.
+### Design decisions
+
+For UI projects, trace a representative change from the entry points used by
+contributors and automated tasks. Can each find the same decisions without a
+particular skill installed? Start with package guidance, then project defaults.
+Use `vv-ui-design-principles` for discovery if available. Otherwise follow the
+project's UX rules, component definitions and shipped examples.
+
+For example, consider adding an action to a list item. Find what determines
+whether it deserves space on every row, which component variant fits and how to
+see it in a populated list. If the path breaks, propose a fix where it broke:
+
+- **Judgment:** put the agreed trade-off and a legitimate exception with the
+  product or interaction guidance. Leave the choice to review when it depends
+  on how people use the feature.
+- **Reuse:** point from the component to an example showing when to choose each
+  variant. Prefer an existing definition over copying values into `DESIGN.md`.
+- **Prevention:** if callers repeatedly override a size that the row owns,
+  consider letting the row select the variant. Propose a check only if it can
+  reject the mistake while allowing other layouts to use different sizes.
+- **Verification:** find a reproducible screen state and the comparison that
+  would reveal a mismatch. A preview in isolation may miss clipping in the list.
+
+Base proposals on shipped behavior and confirmed decisions. Don't turn an
+accidental override into policy. Get approval before changing guidance or enforcement.
