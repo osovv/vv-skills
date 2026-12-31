@@ -8,8 +8,8 @@ report the check as not verified instead of inventing a number.
 
 ## Typography
 
-- Body text starts at 16px. Check the actual rendered size on a phone-width viewport, not just the
-  CSS variable.
+- Body copy starts at 16px. Check rendered text at phone width. Distinguish reading
+  passages from short control labels by what people read, not the element name.
 - Line height sits near 1.5 for body copy; serif faces and long measures get slightly more. Tight
   leading below 1.4 makes paragraphs hard to track.
 - Measure is 65–75 characters per line (hard ceiling around 80). Serif body may run slightly longer.
@@ -53,7 +53,10 @@ report the check as not verified instead of inventing a number.
   landmarks (`header`, `nav`, `main`, `footer`).
 - Keyboard: every interactive element is reachable in a sensible order, and focus is always visible
   (a focus ring with at least 3:1 contrast against its surroundings).
-- Touch targets are at least 44px on their smallest side, with spacing between adjacent targets.
+- Touch targets are at least 44px on their smallest side, with space between targets.
+  This applies to the area that responds to touch, not the visible shape. Prefer a
+  supported compact variant with enough hit area. If targets won't fit side by side,
+  change the spacing or arrangement rather than letting one intercept another's taps.
 - Form fields have visible labels (not placeholder-only), and errors are announced next to the field
   with a repair instruction.
 - Images that carry meaning have descriptive alt text; decorative images use empty alt.
@@ -109,3 +112,6 @@ browser only when tooling is available; label anything you could not execute as 
 7. Layout at 375px — inspect fixed widths, overflow, and min-width rules; confirm in a browser when
    available.
 8. Empty, loading, and error states — inspect the components; confirm in a browser when available.
+9. Adjacent controls — compare visible bounds with peers. Check the effective target
+   dimensions and test near facing edges on a touch layout. Each tap inside a target
+   should reach only its intended control. A screenshot can't establish this.

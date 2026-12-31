@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `vv-ui-design-principles` now weighs new controls against existing workflows, distinguishes extensions from redesigns and checks visible dimensions separately from touch targets.
+- `vv-setup-project` now checks whether contributors can find and apply UI decisions, from choosing an interaction to verifying it on a populated screen.
+
 ## v0.3.0 — 2026-12-23
 
 The collection stays at 21 skills. No skill was added, removed or renamed, and the

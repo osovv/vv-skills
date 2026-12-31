@@ -1,96 +1,54 @@
-# DESIGN.md: the project design system
-
-DESIGN.md is the project-owned record of its design decisions. The skill's audit checks choices
-against it before falling back to generic taste rules. It is plain markdown, edited by humans and
-agents together.
+# Find the governing design decisions
 
 ## Discovery
 
-Walk upward from the file you are editing, staying inside the current package, and stop at the first
-hit:
+Follow project instructions for the surface you're changing. Look for `DESIGN.md`
+from the file's directory up to the package root, nearest first. Then check
+`docs/DESIGN.md` or `.design/DESIGN.md` in that package, then the repository's
+root `DESIGN.md` for defaults. Ask which guide governs if equally specific guides
+disagree on the same decision.
 
-1. `DESIGN.md` in the directory of the code being edited or its nearest ancestor within the package
-   — monorepo packages own their own file, and the closest file is the one that governs this work.
-2. `docs/DESIGN.md` or `.design/DESIGN.md` inside the package, as fallbacks when the package has no
-   root file.
-3. The repository-root `DESIGN.md`, which supplies project-wide defaults when the package itself has
-   no file.
+Look beyond the filename. A product rule can explain when an action belongs in a
+workflow, a component API can constrain its variants, and a working example can
+show how they fit together. Follow the maintained source for each decision. A
+shipped example is evidence of current behavior, not permission to override a rule.
 
-If two candidate files sit at the same level with overlapping scope, ask the user which one governs
-instead of guessing. If none exists, follow the missing-file procedure below.
+## Resolve conflicts
 
-## What the file documents
+1. Apply the quality floor for accessibility, visibility, hit targets and legibility.
+   If the brief or system asks for less, flag the conflict and seek confirmation.
+   Without confirmation, keep the floor. Check that the rules govern the same
+   property first: a compact symbol can have a generous touch target.
+2. Follow the governing design decisions where they apply. If the brief contradicts
+   one, state the conflict and let the user decide. Apply a confirmed exception to
+   this work only. Propose a system change separately.
+3. Use the brief where the system leaves a choice open. Generic preferences come
+   last. A familiar font or color isn't a defect.
 
-A useful DESIGN.md stays short — roughly 40 to 80 lines — and contains only decisions that shipped
-or are about to ship:
+During planning and audit, compare choices with the governing rules. Report a
+deviation as `chosen value or behavior → supported alternative or proposed extension`.
+Fix it within the authorized scope or ask about extending the system. Flag stale
+guidance rather than silently updating it to match the implementation.
 
-- **Voice** — three sentences on how the product talks: tone, formality, what it never says.
-- **Typefaces** — each family, its role (display, body, mono, data), and its fallback stack.
-- **Palette** — 4 to 8 named colors as hex values with roles (surface, text, muted, accent, success,
-  warning, danger), plus any state variants.
-- **Type scale** — the allowed sizes and weights, with the role of each step.
-- **Radii** — the allowed corner radii and which element types use them.
-- **Spacing** — the scale, and the gap conventions between elements and sections.
-- **Borders and elevation** — the border widths and the shadow set, or an explicit "no shadows"
-  decision.
-- **Motion** — durations, easing, and which moments are allowed to animate.
-- **Imagery** — what kind of images belong (product screenshots, photography, illustration) and what
-  is forbidden.
-- **Do-nots** — product-specific traps, for example "never purple gradients; our brand accent is X"
-  or "numbers are always tabular".
+## When a decision is missing
 
-## Validating against it
+If existing sources answer the question, use them even without `DESIGN.md`. If a
+recurring choice has no clear home, propose the smallest addition to the maintained
+source. For a new system without a guide, propose a short `DESIGN.md` based on the
+plan. Show key decisions and ask before writing. If declined, keep working from the
+brief and available sources and name what remains undecided.
 
-During the plan and audit phases, compare every choice to DESIGN.md:
+Record only shipped or approved decisions. Include the reason and the condition
+that would change the choice. Link to living examples and definitions instead of
+copying a component inventory or token values. Cover only what's decided:
 
-- A font family, color value, type size, radius, shadow, or duration outside the documented system
-  is a finding, even if it looks good.
-- Report the deviation as `chosen value → documented value or proposed addition`, and either fix it
-  or ask for the system to be extended.
-- Never silently add a token to the file to justify a choice. Additions are proposed, with a reason,
-  and confirmed.
-- A documented decision wins over the skill's generic preferences. If DESIGN.md says "Inter
-  everywhere", Inter is correct; the audit does not relitigate it.
-- The quality floor outranks a documented decision that asks for less than it: apply the Precedence
-  section.
-- If a documented decision contradicts the brief, do not choose between them: apply the Precedence
-  section.
+- **Interaction:** which tasks take priority, where people make related choices,
+  and when an action needs direct access.
+- **Composition:** which patterns and variants go together, how density changes
+  with context, and where to see representative states.
+- **Visual language:** voice, typography, palette roles, spacing, radii, borders,
+  elevation, motion and imagery. If the guide owns a value, give its role and value.
+- **Exceptions:** what to avoid, why and what to do instead.
 
-## When it is missing: propose creating it
-
-Do not invent a design system on the fly, and do not write the file without asking.
-
-1. Finish the token plan for the current work first: named palette, typefaces and roles, layout
-   intent, signature element.
-2. Propose creating DESIGN.md seeded from that plan, with the section skeleton above filled only
-   with the tokens this build actually uses.
-3. Show the draft (or its outline plus key values) and ask for confirmation; on approval, write it
-   and mention the path in the report.
-4. If the user declines, proceed with the brief alone and record in the audit report that DESIGN.md
-   is absent and the choices are unanchored.
-
-A proposal that claims more than the project has decided is worse than no file: leave unknown
-sections out rather than filling them with defaults.
-
-## Precedence
-
-1. The quality floor — accessibility, visible content, hit targets, legibility.
-   - A requirement, not a style preference.
-   - If the brief or a documented decision asks for less than the floor — contrast below AA, body
-     text smaller than 16px, hidden content, missing focus — report the conflict and confirm; absent
-     confirmation, implement the floor-compliant version.
-2. DESIGN.md, where it covers the decision.
-3. The brief's explicit direction, where DESIGN.md is silent or explicitly defers.
-4. This skill's generic rules and defaults.
-
-The skill never overrides an explicit brief ask to satisfy a generic preference.
-
-Where DESIGN.md and the brief disagree, say so in one sentence and let the user decide; apply the
-brief for this piece of work only if the user confirms, and propose the DESIGN.md update separately
-instead of rewriting it during the task.
-
-## Keeping it current
-
-After the build, list the decisions that actually shipped — new tokens, changed radii, a new motion
-rule — and propose appending them. Stale files teach the next audit the wrong rules; an out-of-date
-DESIGN.md is a finding in its own right.
+After a build, identify new decisions that shipped and propose any needed updates
+at their source. Don't turn an isolated exception into a default.
